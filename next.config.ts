@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   serverExternalPackages: ["node:sqlite"],
+  outputFileTracingIncludes: {
+    "/**": ["./data/shopmitra.db"],
+  },
   async headers() {
     return [
       {

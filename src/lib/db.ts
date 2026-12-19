@@ -2,8 +2,10 @@ import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 
-const DB_DIR = path.join(process.cwd(), "data");
-const DB_PATH = path.join(DB_DIR, "shopmitra.db");
+const SOURCE_DB_DIR = path.join(process.cwd(), "data");
+const SOURCE_DB_PATH = path.join(SOURCE_DB_DIR, "shopmitra.db");
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const DB_PATH = IS_VERCEL ? "/tmp/shopmitra.db" : SOURCE_DB_PATH;
 
 declare global {
   var __shopmitraDb: DatabaseSync | undefined;
@@ -12,8 +14,12 @@ declare global {
 
 export function getDb(): DatabaseSync {
   if (!globalThis.__shopmitraDb) {
-    if (!fs.existsSync(DB_DIR)) {
-      fs.mkdirSync(DB_DIR, { recursive: true });
+    if (IS_VERCEL) {
+      if (!fs.existsSync(DB_PATH) && fs.existsSync(SOURCE_DB_PATH)) {
+        fs.copyFileSync(SOURCE_DB_PATH, DB_PATH);
+      }
+    } else if (!fs.existsSync(SOURCE_DB_DIR)) {
+      fs.mkdirSync(SOURCE_DB_DIR, { recursive: true });
     }
     const db = new DatabaseSync(DB_PATH);
     db.exec("PRAGMA journal_mode = WAL;");
