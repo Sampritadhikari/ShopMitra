@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  --sm-emerald: #064e3b;
+  --sm-emerald-dark: #053e2f;
+  --sm-emerald-light: #047857;
+  --sm-gold: #c68b28;
+  --sm-gold-bright: #d4af37;
+  --sm-gold-soft: #fef3c7;
+  --sm-obsidian: #0f1c18;
+  --sm-canvas: #f1f4f3;
+  --sm-surface: #ffffff;
+  --sm-border: #e2e8e5;
+  --sm-ink: #111827;
+  --sm-muted: #5b6662;
+}
+
+body {
+  background-color: var(--sm-canvas);
+  color: var(--sm-ink);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Clean custom scrollbars for Flipkart-style horizontal shelves */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

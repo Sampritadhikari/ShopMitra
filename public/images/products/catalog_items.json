@@ -1,0 +1,3331 @@
+{
+  "smartphones": [
+    {
+      "image": "/images/products/smartphones.jpg",
+      "brand": "Apple",
+      "model": "iPhone 16 Pro 5G",
+      "priceRange": [
+        109900,
+        144900
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-2.jpg",
+      "brand": "Apple",
+      "model": "iPhone 5s",
+      "priceRange": [
+        14450,
+        22950
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-3.jpg",
+      "brand": "Apple",
+      "model": "iPhone 6",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-4.jpg",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro",
+      "priceRange": [
+        79475,
+        126225
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-5.jpg",
+      "brand": "Apple",
+      "model": "iPhone 13 Pro",
+      "priceRange": [
+        79475,
+        126225
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-6.jpg",
+      "brand": "Apple",
+      "model": "iPhone X",
+      "priceRange": [
+        65025,
+        103275
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-7.jpg",
+      "brand": "Oppo",
+      "model": "Oppo A57",
+      "priceRange": [
+        18062,
+        28687
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-8.jpg",
+      "brand": "Oppo",
+      "model": "Oppo F19 Pro Plus",
+      "priceRange": [
+        28900,
+        45900
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-9.jpg",
+      "brand": "Oppo",
+      "model": "Oppo K1",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-10.jpg",
+      "brand": "Oppo",
+      "model": "Oppo K1",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-11.jpg",
+      "brand": "Realme",
+      "model": "Realme C35",
+      "priceRange": [
+        10837,
+        17212
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-12.jpg",
+      "brand": "Realme",
+      "model": "Realme X",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-13.jpg",
+      "brand": "Realme",
+      "model": "Realme X",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-14.jpg",
+      "brand": "Realme",
+      "model": "Realme XT",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-15.jpg",
+      "brand": "Realme",
+      "model": "Realme XT",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-16.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S7",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-17.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S7",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/smartphones-18.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy S8",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    }
+  ],
+  "feature-phones": [
+    {
+      "image": "/images/products/feature-phones.jpg",
+      "brand": "Nokia",
+      "model": "105 Classic 4G UPI Keypad Phone",
+      "priceRange": [
+        1299,
+        1999
+      ]
+    },
+    {
+      "image": "/images/products/feature-phones-5.jpg",
+      "brand": "Feature",
+      "model": "Feature phone",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-4.jpg",
+      "brand": "JioPhone",
+      "model": "JioPhone",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-6.jpg",
+      "brand": "Nokia",
+      "model": "Nokia 1100",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-3.jpg",
+      "brand": "Nokia",
+      "model": "Nokia 3310 (2017)",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-7.jpg",
+      "brand": "Nokia",
+      "model": "Nokia 6300",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-8.jpg",
+      "brand": "Nokia",
+      "model": "Nokia 8110",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/feature-phones-v9.jpg",
+      "brand": "Nokia",
+      "model": "Nokia 2720 Flip 4G",
+      "priceRange": null
+    }
+  ],
+  "tablets": [
+    {
+      "image": "/images/products/tablets.jpg",
+      "brand": "Apple",
+      "model": "iPad Air M2 Liquid Retina + Stylus",
+      "priceRange": [
+        54900,
+        79900
+      ]
+    },
+    {
+      "image": "/images/products/tablets-2.jpg",
+      "brand": "Apple",
+      "model": "iPad Mini 2021 Starlight",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    },
+    {
+      "image": "/images/products/tablets-3.jpg",
+      "brand": "Apple",
+      "model": "iPad Mini 2021 Starlight",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    },
+    {
+      "image": "/images/products/tablets-4.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Tab S8 Plus Grey",
+      "priceRange": [
+        43350,
+        68850
+      ]
+    },
+    {
+      "image": "/images/products/tablets-5.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Tab S8 Plus Grey",
+      "priceRange": [
+        43350,
+        68850
+      ]
+    },
+    {
+      "image": "/images/products/tablets-6.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Tab White",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/tablets-7.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Tab White",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/tablets-9.jpg",
+      "brand": "IPad",
+      "model": "IPad Air",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/tablets-10.jpg",
+      "brand": "IPad",
+      "model": "IPad Mini",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/tablets-8.jpg",
+      "brand": "IPad",
+      "model": "IPad Pro",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/tablets-11.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Tab S9",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/tablets-12.jpg",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Pad 5",
+      "priceRange": null
+    }
+  ],
+  "mobile-accessories": [
+    {
+      "image": "/images/products/mobile-accessories.jpg",
+      "brand": "Anker",
+      "model": "65W GaN Prime Charger & Braided Power Combo",
+      "priceRange": [
+        2499,
+        4499
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-2.jpg",
+      "brand": "Amazon",
+      "model": "Amazon Echo Plus",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-3.jpg",
+      "brand": "Amazon",
+      "model": "Amazon Echo Plus",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-4.jpg",
+      "brand": "Apple",
+      "model": "Apple Airpower Wireless Charger",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-5.jpg",
+      "brand": "Apple",
+      "model": "Apple Airpower Wireless Charger",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-6.jpg",
+      "brand": "Apple",
+      "model": "Apple iPhone Charger",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-7.jpg",
+      "brand": "Apple",
+      "model": "Apple iPhone Charger",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-8.jpg",
+      "brand": "Apple",
+      "model": "Apple MagSafe Battery Pack",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-9.jpg",
+      "brand": "Apple",
+      "model": "Apple MagSafe Battery Pack",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-10.jpg",
+      "brand": "Apple",
+      "model": "iPhone 12 Silicone Case with MagSafe Plum",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-11.jpg",
+      "brand": "Apple",
+      "model": "iPhone 12 Silicone Case with MagSafe Plum",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-12.jpg",
+      "brand": "GadgetMaster",
+      "model": "Selfie Lamp with iPhone",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-13.jpg",
+      "brand": "GadgetMaster",
+      "model": "Selfie Lamp with iPhone",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-14.jpg",
+      "brand": "ProVision",
+      "model": "TV Studio Camera Pedestal",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    },
+    {
+      "image": "/images/products/mobile-accessories-15.jpg",
+      "brand": "ProVision",
+      "model": "TV Studio Camera Pedestal",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    }
+  ],
+  "audio": [
+    {
+      "image": "/images/products/audio.jpg",
+      "brand": "Sony",
+      "model": "WH-1000XM5 Champagne ANC Headphones & TWS",
+      "priceRange": [
+        22990,
+        31990
+      ]
+    },
+    {
+      "image": "/images/products/audio-2.jpg",
+      "brand": "Apple",
+      "model": "Apple Airpods",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/audio-3.jpg",
+      "brand": "Apple",
+      "model": "Apple Airpods",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/audio-4.jpg",
+      "brand": "Apple",
+      "model": "Apple AirPods Max Silver",
+      "priceRange": [
+        39737,
+        63112
+      ]
+    },
+    {
+      "image": "/images/products/audio-5.jpg",
+      "brand": "Apple",
+      "model": "Apple AirPods Max Silver",
+      "priceRange": [
+        39737,
+        63112
+      ]
+    },
+    {
+      "image": "/images/products/audio-6.jpg",
+      "brand": "Apple",
+      "model": "Apple HomePod Mini Cosmic Grey",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/audio-7.jpg",
+      "brand": "Apple",
+      "model": "Apple HomePod Mini Cosmic Grey",
+      "priceRange": [
+        7225,
+        11475
+      ]
+    },
+    {
+      "image": "/images/products/audio-8.jpg",
+      "brand": "Beats",
+      "model": "Beats Flex Wireless Earphones",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/audio-9.jpg",
+      "brand": "Beats",
+      "model": "Beats Flex Wireless Earphones",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/audio-10.jpg",
+      "brand": "TechGear",
+      "model": "Monopod",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/audio-11.jpg",
+      "brand": "TechGear",
+      "model": "Monopod",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/audio-12.jpg",
+      "brand": "SnapTech",
+      "model": "Selfie Stick Monopod",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/audio-13.jpg",
+      "brand": "SnapTech",
+      "model": "Selfie Stick Monopod",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/audio-14.jpg",
+      "brand": "AirPods",
+      "model": "AirPods",
+      "priceRange": null
+    }
+  ],
+  "smartwatches": [
+    {
+      "image": "/images/products/smartwatches.jpg",
+      "brand": "Samsung",
+      "model": "Galaxy Watch Ultra Titanium AMOLED",
+      "priceRange": [
+        29999,
+        54999
+      ]
+    },
+    {
+      "image": "/images/products/smartwatches-2.jpg",
+      "brand": "Apple",
+      "model": "Apple Watch Series 4 Gold",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/smartwatches-3.jpg",
+      "brand": "Apple",
+      "model": "Apple Watch Series 4 Gold",
+      "priceRange": [
+        25287,
+        40162
+      ]
+    },
+    {
+      "image": "/images/products/smartwatches-4.jpg",
+      "brand": "Apple",
+      "model": "Apple Watch",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-5.jpg",
+      "brand": "Apple",
+      "model": "Apple Watch Ultra",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-7.jpg",
+      "brand": "Garmin",
+      "model": "Garmin Forerunner",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-11.jpg",
+      "brand": "Huawei",
+      "model": "Huawei Watch",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-9.jpg",
+      "brand": "Pebble",
+      "model": "Pebble (watch)",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-8.jpg",
+      "brand": "Samsung",
+      "model": "Samsung Galaxy Watch",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/smartwatches-12.jpg",
+      "brand": "Xiaomi",
+      "model": "Xiaomi Mi Band",
+      "priceRange": null
+    }
+  ],
+  "air-conditioners": [
+    {
+      "image": "/images/products/air-conditioners.jpg",
+      "brand": "Daikin",
+      "model": "1.5 Ton 5 Star Dual Inverter Split AC",
+      "priceRange": [
+        36990,
+        48990
+      ]
+    },
+    {
+      "image": "/images/products/air-conditioners-2.jpg",
+      "brand": "Air",
+      "model": "Air conditioning",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/air-conditioners-5.jpg",
+      "brand": "Heat",
+      "model": "Heat pump",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/air-conditioners-10.jpg",
+      "brand": "General Gold",
+      "model": "1.5 Ton T3 Inverter Split AC with Remote",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/air-conditioners-x5.jpg",
+      "brand": "Blue Star",
+      "model": "Blue Star Tower Air Cooler",
+      "priceRange": null
+    }
+  ],
+  "washing-machines": [
+    {
+      "image": "/images/products/washing-machines.jpg",
+      "brand": "Bosch",
+      "model": "8kg AI EcoSilence Front Load Washing Machine",
+      "priceRange": [
+        32990,
+        45990
+      ]
+    },
+    {
+      "image": "/images/products/washing-machines-3.jpg",
+      "brand": "Clothes",
+      "model": "Clothes dryer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-4.jpg",
+      "brand": "Dishwasher",
+      "model": "Dishwasher",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-8.jpg",
+      "brand": "Induction",
+      "model": "Induction cooking",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-5.jpg",
+      "brand": "Microwave",
+      "model": "Microwave oven",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-7.jpg",
+      "brand": "Robotic",
+      "model": "Robotic vacuum cleaner",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-6.jpg",
+      "brand": "Vacuum",
+      "model": "Vacuum cleaner",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/washing-machines-2.jpg",
+      "brand": "Washing",
+      "model": "Washing machine",
+      "priceRange": null
+    }
+  ],
+  "makeup-fragrances": [
+    {
+      "image": "/images/products/makeup-fragrances.jpg",
+      "brand": "Essence",
+      "model": "Essence Mascara Lash Princess",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-2.jpg",
+      "brand": "Essence",
+      "model": "Essence Mascara Lash Princess",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-3.jpg",
+      "brand": "Glamour Beauty",
+      "model": "Eyeshadow Palette with Mirror",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-4.jpg",
+      "brand": "Glamour Beauty",
+      "model": "Eyeshadow Palette with Mirror",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-5.jpg",
+      "brand": "Velvet Touch",
+      "model": "Powder Canister",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-6.jpg",
+      "brand": "Velvet Touch",
+      "model": "Powder Canister",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-7.jpg",
+      "brand": "Chic Cosmetics",
+      "model": "Red Lipstick",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-8.jpg",
+      "brand": "Chic Cosmetics",
+      "model": "Red Lipstick",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-9.jpg",
+      "brand": "Nail Couture",
+      "model": "Red Nail Polish",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-10.jpg",
+      "brand": "Nail Couture",
+      "model": "Red Nail Polish",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-11.jpg",
+      "brand": "Calvin Klein",
+      "model": "Calvin Klein CK One",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-12.jpg",
+      "brand": "Calvin Klein",
+      "model": "Calvin Klein CK One",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-13.jpg",
+      "brand": "Chanel",
+      "model": "Chanel Coco Noir Eau De",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-14.jpg",
+      "brand": "Chanel",
+      "model": "Chanel Coco Noir Eau De",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-15.jpg",
+      "brand": "Dior",
+      "model": "Dior J'adore",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-16.jpg",
+      "brand": "Dior",
+      "model": "Dior J'adore",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-17.jpg",
+      "brand": "Dolce & Gabbana",
+      "model": "Dolce Shine Eau de",
+      "priceRange": [
+        5057,
+        8032
+      ]
+    },
+    {
+      "image": "/images/products/makeup-fragrances-18.jpg",
+      "brand": "Dolce & Gabbana",
+      "model": "Dolce Shine Eau de",
+      "priceRange": [
+        5057,
+        8032
+      ]
+    }
+  ],
+  "bedroom": [
+    {
+      "image": "/images/products/bedroom.jpg",
+      "brand": "Annibale Colombo",
+      "model": "Annibale Colombo Bed",
+      "priceRange": [
+        137275,
+        218025
+      ]
+    },
+    {
+      "image": "/images/products/bedroom-2.jpg",
+      "brand": "Annibale Colombo",
+      "model": "Annibale Colombo Bed",
+      "priceRange": [
+        137275,
+        218025
+      ]
+    },
+    {
+      "image": "/images/products/bedroom-3.jpg",
+      "brand": "Furniture Co.",
+      "model": "Bedside Table African Cherry",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/bedroom-4.jpg",
+      "brand": "Furniture Co.",
+      "model": "Bedside Table African Cherry",
+      "priceRange": [
+        21675,
+        34425
+      ]
+    },
+    {
+      "image": "/images/products/bedroom-5.jpg",
+      "brand": "Bed",
+      "model": "Bed",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-8.jpg",
+      "brand": "Bunk",
+      "model": "Bunk bed",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-12.jpg",
+      "brand": "Duvet",
+      "model": "Duvet",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-9.jpg",
+      "brand": "Four-poster",
+      "model": "Four-poster bed",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-10.jpg",
+      "brand": "Futon",
+      "model": "Futon",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-6.jpg",
+      "brand": "Mattress",
+      "model": "Mattress",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-7.jpg",
+      "brand": "Memory",
+      "model": "Memory foam",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/bedroom-11.jpg",
+      "brand": "Pillow",
+      "model": "Pillow",
+      "priceRange": null
+    }
+  ],
+  "living-room": [
+    {
+      "image": "/images/products/living-room.jpg",
+      "brand": "Annibale Colombo",
+      "model": "Annibale Colombo Sofa",
+      "priceRange": [
+        180625,
+        286875
+      ]
+    },
+    {
+      "image": "/images/products/living-room-2.jpg",
+      "brand": "Annibale Colombo",
+      "model": "Annibale Colombo Sofa",
+      "priceRange": [
+        180625,
+        286875
+      ]
+    },
+    {
+      "image": "/images/products/living-room-3.jpg",
+      "brand": "Knoll",
+      "model": "Knoll Saarinen Executive Conference Chair",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    },
+    {
+      "image": "/images/products/living-room-4.jpg",
+      "brand": "Knoll",
+      "model": "Knoll Saarinen Executive Conference Chair",
+      "priceRange": [
+        36125,
+        57375
+      ]
+    },
+    {
+      "image": "/images/products/living-room-5.jpg",
+      "brand": "Bath Trends",
+      "model": "Wooden Bathroom Sink With Mirror",
+      "priceRange": [
+        57800,
+        91800
+      ]
+    },
+    {
+      "image": "/images/products/living-room-6.jpg",
+      "brand": "Bath Trends",
+      "model": "Wooden Bathroom Sink With Mirror",
+      "priceRange": [
+        57800,
+        91800
+      ]
+    },
+    {
+      "image": "/images/products/living-room-9.jpg",
+      "brand": "Bookcase",
+      "model": "Bookcase",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/living-room-7.jpg",
+      "brand": "Couch",
+      "model": "Couch",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/living-room-11.jpg",
+      "brand": "Dining",
+      "model": "Dining table",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/living-room-10.jpg",
+      "brand": "Ottoman",
+      "model": "Ottoman",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/living-room-8.jpg",
+      "brand": "Recliner",
+      "model": "Recliner",
+      "priceRange": null
+    }
+  ],
+  "snacks-beverages": [
+    {
+      "image": "/images/products/snacks-beverages.jpg",
+      "brand": "Apple",
+      "model": "Apple",
+      "priceRange": [
+        144,
+        229
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-2.jpg",
+      "brand": "Ice",
+      "model": "Ice Cream",
+      "priceRange": [
+        399,
+        634
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-3.jpg",
+      "brand": "Juice",
+      "model": "Juice",
+      "priceRange": [
+        289,
+        459
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-4.jpg",
+      "brand": "Kiwi",
+      "model": "Kiwi",
+      "priceRange": [
+        178,
+        283
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-5.jpg",
+      "brand": "Lemon",
+      "model": "Lemon",
+      "priceRange": [
+        126,
+        201
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-6.jpg",
+      "brand": "Mulberry",
+      "model": "Mulberry",
+      "priceRange": [
+        357,
+        567
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-7.jpg",
+      "brand": "Nescafe",
+      "model": "Nescafe Coffee",
+      "priceRange": [
+        578,
+        918
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-8.jpg",
+      "brand": "Strawberry",
+      "model": "Strawberry",
+      "priceRange": [
+        289,
+        459
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-9.jpg",
+      "brand": "Water",
+      "model": "Water",
+      "priceRange": [
+        126,
+        201
+      ]
+    },
+    {
+      "image": "/images/products/snacks-beverages-10.jpg",
+      "brand": "Assam",
+      "model": "Assam tea",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/snacks-beverages-11.jpg",
+      "brand": "Darjeeling",
+      "model": "Darjeeling tea",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/snacks-beverages-14.jpg",
+      "brand": "Dark",
+      "model": "Dark chocolate",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/snacks-beverages-13.jpg",
+      "brand": "Espresso",
+      "model": "Espresso",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/snacks-beverages-12.jpg",
+      "brand": "Instant",
+      "model": "Instant coffee",
+      "priceRange": null
+    }
+  ],
+  "staples": [
+    {
+      "image": "/images/products/staples.jpg",
+      "brand": "Cooking",
+      "model": "Cooking Oil",
+      "priceRange": [
+        357,
+        567
+      ]
+    },
+    {
+      "image": "/images/products/staples-2.jpg",
+      "brand": "Cucumber",
+      "model": "Cucumber",
+      "priceRange": [
+        126,
+        201
+      ]
+    },
+    {
+      "image": "/images/products/staples-3.jpg",
+      "brand": "Green",
+      "model": "Green Bell Pepper",
+      "priceRange": [
+        126,
+        201
+      ]
+    },
+    {
+      "image": "/images/products/staples-4.jpg",
+      "brand": "Green",
+      "model": "Green Chili Pepper",
+      "priceRange": [
+        126,
+        201
+      ]
+    },
+    {
+      "image": "/images/products/staples-5.jpg",
+      "brand": "Potatoes",
+      "model": "Potatoes",
+      "priceRange": [
+        161,
+        256
+      ]
+    },
+    {
+      "image": "/images/products/staples-6.jpg",
+      "brand": "Red",
+      "model": "Red Onions",
+      "priceRange": [
+        144,
+        229
+      ]
+    },
+    {
+      "image": "/images/products/staples-7.jpg",
+      "brand": "Rice",
+      "model": "Rice",
+      "priceRange": [
+        433,
+        688
+      ]
+    },
+    {
+      "image": "/images/products/staples-11.jpg",
+      "brand": "Almond",
+      "model": "Almond",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-8.jpg",
+      "brand": "Basmati",
+      "model": "Basmati",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-14.jpg",
+      "brand": "Black",
+      "model": "Black pepper",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-12.jpg",
+      "brand": "Cashew",
+      "model": "Cashew",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-9.jpg",
+      "brand": "Dal",
+      "model": "Dal",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-10.jpg",
+      "brand": "Mustard",
+      "model": "Mustard oil",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/staples-13.jpg",
+      "brand": "Turmeric",
+      "model": "Turmeric",
+      "priceRange": null
+    }
+  ],
+  "dairy-breakfast": [
+    {
+      "image": "/images/products/dairy-breakfast.jpg",
+      "brand": "Eggs",
+      "model": "Eggs",
+      "priceRange": [
+        212,
+        337
+      ]
+    },
+    {
+      "image": "/images/products/dairy-breakfast-2.jpg",
+      "brand": "Honey",
+      "model": "Honey Jar",
+      "priceRange": [
+        501,
+        796
+      ]
+    },
+    {
+      "image": "/images/products/dairy-breakfast-3.jpg",
+      "brand": "Milk",
+      "model": "Milk",
+      "priceRange": [
+        255,
+        405
+      ]
+    },
+    {
+      "image": "/images/products/dairy-breakfast-4.jpg",
+      "brand": "Protein",
+      "model": "Protein Powder",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/dairy-breakfast-13.jpg",
+      "brand": "Almond",
+      "model": "Almond milk",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-10.jpg",
+      "brand": "Butter",
+      "model": "Butter",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-5.jpg",
+      "brand": "Ghee",
+      "model": "Ghee",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-9.jpg",
+      "brand": "Honey",
+      "model": "Honey",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-7.jpg",
+      "brand": "Muesli",
+      "model": "Muesli",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-6.jpg",
+      "brand": "Oatmeal",
+      "model": "Oatmeal",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-12.jpg",
+      "brand": "Paneer",
+      "model": "Paneer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-8.jpg",
+      "brand": "Peanut",
+      "model": "Peanut butter",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/dairy-breakfast-11.jpg",
+      "brand": "Yogurt",
+      "model": "Yogurt",
+      "priceRange": null
+    }
+  ],
+  "household-cleaning": [
+    {
+      "image": "/images/products/household-cleaning.jpg",
+      "brand": "Tissue",
+      "model": "Tissue Paper Box",
+      "priceRange": [
+        178,
+        283
+      ]
+    },
+    {
+      "image": "/images/products/household-cleaning-10.jpg",
+      "brand": "Air",
+      "model": "Air freshener",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-5.jpg",
+      "brand": "Bleach",
+      "model": "Bleach",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-6.jpg",
+      "brand": "Cleaning",
+      "model": "Cleaning agent",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-3.jpg",
+      "brand": "Dishwashing",
+      "model": "Dishwashing liquid",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-4.jpg",
+      "brand": "Hand",
+      "model": "Hand sanitizer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-2.jpg",
+      "brand": "Laundry",
+      "model": "Laundry detergent",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-8.jpg",
+      "brand": "Microfiber",
+      "model": "Microfiber",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-7.jpg",
+      "brand": "Mop",
+      "model": "Mop",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/household-cleaning-9.jpg",
+      "brand": "Paper",
+      "model": "Paper towel",
+      "priceRange": null
+    }
+  ],
+  "home-decor": [
+    {
+      "image": "/images/products/home-decor.jpg",
+      "brand": "Decoration",
+      "model": "Decoration Swing",
+      "priceRange": [
+        4335,
+        6885
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-2.jpg",
+      "brand": "Decoration",
+      "model": "Decoration Swing",
+      "priceRange": [
+        4335,
+        6885
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-3.jpg",
+      "brand": "Family",
+      "model": "Family Tree Photo Frame",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-4.jpg",
+      "brand": "Family",
+      "model": "Family Tree Photo Frame",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-5.jpg",
+      "brand": "House",
+      "model": "House Showpiece Plant",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-6.jpg",
+      "brand": "House",
+      "model": "House Showpiece Plant",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-7.jpg",
+      "brand": "Plant",
+      "model": "Plant Pot",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-8.jpg",
+      "brand": "Plant",
+      "model": "Plant Pot",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-9.jpg",
+      "brand": "Table",
+      "model": "Table Lamp",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/home-decor-10.jpg",
+      "brand": "Table",
+      "model": "Table Lamp",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    }
+  ],
+  "kitchen-dining": [
+    {
+      "image": "/images/products/kitchen-dining.jpg",
+      "brand": "Bamboo",
+      "model": "Bamboo Spatula",
+      "priceRange": [
+        578,
+        918
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-2.jpg",
+      "brand": "Bamboo",
+      "model": "Bamboo Spatula",
+      "priceRange": [
+        578,
+        918
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-3.jpg",
+      "brand": "Black",
+      "model": "Black Aluminium Cup",
+      "priceRange": [
+        433,
+        688
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-4.jpg",
+      "brand": "Black",
+      "model": "Black Aluminium Cup",
+      "priceRange": [
+        433,
+        688
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-5.jpg",
+      "brand": "Black",
+      "model": "Black Whisk",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-6.jpg",
+      "brand": "Black",
+      "model": "Black Whisk",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-7.jpg",
+      "brand": "Boxed",
+      "model": "Boxed Blender",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-8.jpg",
+      "brand": "Boxed",
+      "model": "Boxed Blender",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-9.jpg",
+      "brand": "Carbon",
+      "model": "Carbon Steel Wok",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-10.jpg",
+      "brand": "Carbon",
+      "model": "Carbon Steel Wok",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-11.jpg",
+      "brand": "Chopping",
+      "model": "Chopping Board",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-12.jpg",
+      "brand": "Chopping",
+      "model": "Chopping Board",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-13.jpg",
+      "brand": "Citrus",
+      "model": "Citrus Squeezer Yellow",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-14.jpg",
+      "brand": "Citrus",
+      "model": "Citrus Squeezer Yellow",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-15.jpg",
+      "brand": "Egg",
+      "model": "Egg Slicer",
+      "priceRange": [
+        501,
+        796
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-16.jpg",
+      "brand": "Egg",
+      "model": "Egg Slicer",
+      "priceRange": [
+        501,
+        796
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-17.jpg",
+      "brand": "Electric",
+      "model": "Electric Stove",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/kitchen-dining-18.jpg",
+      "brand": "Electric",
+      "model": "Electric Stove",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    }
+  ],
+  "laptops": [
+    {
+      "image": "/images/products/laptops.jpg",
+      "brand": "Apple",
+      "model": "Apple MacBook Pro 14 Inch Space Grey",
+      "priceRange": [
+        144500,
+        229500
+      ]
+    },
+    {
+      "image": "/images/products/laptops-2.jpg",
+      "brand": "Apple",
+      "model": "Apple MacBook Pro 14 Inch Space Grey",
+      "priceRange": [
+        144500,
+        229500
+      ]
+    },
+    {
+      "image": "/images/products/laptops-3.jpg",
+      "brand": "Asus",
+      "model": "Asus Zenbook Pro Dual Screen Laptop",
+      "priceRange": [
+        130050,
+        206550
+      ]
+    },
+    {
+      "image": "/images/products/laptops-4.jpg",
+      "brand": "Asus",
+      "model": "Asus Zenbook Pro Dual Screen Laptop",
+      "priceRange": [
+        130050,
+        206550
+      ]
+    },
+    {
+      "image": "/images/products/laptops-5.jpg",
+      "brand": "Huawei",
+      "model": "Huawei Matebook X Pro",
+      "priceRange": [
+        101150,
+        160650
+      ]
+    },
+    {
+      "image": "/images/products/laptops-6.jpg",
+      "brand": "Huawei",
+      "model": "Huawei Matebook X Pro",
+      "priceRange": [
+        101150,
+        160650
+      ]
+    },
+    {
+      "image": "/images/products/laptops-7.jpg",
+      "brand": "Lenovo",
+      "model": "Lenovo Yoga 920",
+      "priceRange": [
+        79475,
+        126225
+      ]
+    },
+    {
+      "image": "/images/products/laptops-8.jpg",
+      "brand": "Lenovo",
+      "model": "Lenovo Yoga 920",
+      "priceRange": [
+        79475,
+        126225
+      ]
+    },
+    {
+      "image": "/images/products/laptops-9.jpg",
+      "brand": "Dell",
+      "model": "New DELL XPS 13 9300 Laptop",
+      "priceRange": [
+        108375,
+        172125
+      ]
+    },
+    {
+      "image": "/images/products/laptops-10.jpg",
+      "brand": "Dell",
+      "model": "New DELL XPS 13 9300 Laptop",
+      "priceRange": [
+        108375,
+        172125
+      ]
+    },
+    {
+      "image": "/images/products/laptops-13.jpg",
+      "brand": "Dell",
+      "model": "Dell XPS",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/laptops-11.jpg",
+      "brand": "MacBook",
+      "model": "MacBook Air",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/laptops-12.jpg",
+      "brand": "MacBook",
+      "model": "MacBook Pro",
+      "priceRange": null
+    }
+  ],
+  "mens-clothing": [
+    {
+      "image": "/images/products/mens-clothing.jpg",
+      "brand": "Fashion Trends",
+      "model": "Blue & Black Check Shirt",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-2.jpg",
+      "brand": "Fashion Trends",
+      "model": "Blue & Black Check Shirt",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-3.jpg",
+      "brand": "Gigabyte",
+      "model": "Gigabyte Aorus Men Tshirt",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-4.jpg",
+      "brand": "Gigabyte",
+      "model": "Gigabyte Aorus Men Tshirt",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-5.jpg",
+      "brand": "Classic Wear",
+      "model": "Man Plaid Shirt",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-6.jpg",
+      "brand": "Classic Wear",
+      "model": "Man Plaid Shirt",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-7.jpg",
+      "brand": "Casual Comfort",
+      "model": "Man Short Sleeve Shirt",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-8.jpg",
+      "brand": "Casual Comfort",
+      "model": "Man Short Sleeve Shirt",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-9.jpg",
+      "brand": "Urban Chic",
+      "model": "Men Check Shirt",
+      "priceRange": [
+        2023,
+        3213
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-10.jpg",
+      "brand": "Urban Chic",
+      "model": "Men Check Shirt",
+      "priceRange": [
+        2023,
+        3213
+      ]
+    },
+    {
+      "image": "/images/products/mens-clothing-14.jpg",
+      "brand": "Blazer",
+      "model": "Blazer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/mens-clothing-13.jpg",
+      "brand": "Dress",
+      "model": "Dress shirt",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/mens-clothing-11.jpg",
+      "brand": "Kurta",
+      "model": "Kurta",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/mens-clothing-12.jpg",
+      "brand": "Nehru",
+      "model": "Nehru jacket",
+      "priceRange": null
+    }
+  ],
+  "footwear": [
+    {
+      "image": "/images/products/footwear.jpg",
+      "brand": "Nike",
+      "model": "Nike Air Jordan 1 Red And Black",
+      "priceRange": [
+        10837,
+        17212
+      ]
+    },
+    {
+      "image": "/images/products/footwear-2.jpg",
+      "brand": "Nike",
+      "model": "Nike Air Jordan 1 Red And Black",
+      "priceRange": [
+        10837,
+        17212
+      ]
+    },
+    {
+      "image": "/images/products/footwear-3.jpg",
+      "brand": "Nike",
+      "model": "Nike Baseball Cleats",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/footwear-4.jpg",
+      "brand": "Nike",
+      "model": "Nike Baseball Cleats",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/footwear-5.jpg",
+      "brand": "Puma",
+      "model": "Puma Future Rider Trainers",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/footwear-6.jpg",
+      "brand": "Puma",
+      "model": "Puma Future Rider Trainers",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/footwear-7.jpg",
+      "brand": "Off White",
+      "model": "Sports Sneakers Off White & Red",
+      "priceRange": [
+        8670,
+        13770
+      ]
+    },
+    {
+      "image": "/images/products/footwear-8.jpg",
+      "brand": "Off White",
+      "model": "Sports Sneakers Off White & Red",
+      "priceRange": [
+        8670,
+        13770
+      ]
+    },
+    {
+      "image": "/images/products/footwear-9.jpg",
+      "brand": "Off White",
+      "model": "Sports Sneakers Off White Red",
+      "priceRange": [
+        7947,
+        12622
+      ]
+    },
+    {
+      "image": "/images/products/footwear-10.jpg",
+      "brand": "Off White",
+      "model": "Sports Sneakers Off White Red",
+      "priceRange": [
+        7947,
+        12622
+      ]
+    },
+    {
+      "image": "/images/products/footwear-11.jpg",
+      "brand": "Comfort Trends",
+      "model": "Black & Brown Slipper",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/footwear-12.jpg",
+      "brand": "Comfort Trends",
+      "model": "Black & Brown Slipper",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/footwear-13.jpg",
+      "brand": "Calvin Klein",
+      "model": "Calvin Klein Heel Shoes",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/footwear-14.jpg",
+      "brand": "Calvin Klein",
+      "model": "Calvin Klein Heel Shoes",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/footwear-15.jpg",
+      "brand": "Fashion Diva",
+      "model": "Golden Shoes Woman",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/footwear-16.jpg",
+      "brand": "Fashion Diva",
+      "model": "Golden Shoes Woman",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/footwear-17.jpg",
+      "brand": "Pampi",
+      "model": "Pampi Shoes",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/footwear-18.jpg",
+      "brand": "Pampi",
+      "model": "Pampi Shoes",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    }
+  ],
+  "fashion-accessories": [
+    {
+      "image": "/images/products/fashion-accessories.jpg",
+      "brand": "Fashion Timepieces",
+      "model": "Brown Leather Belt Watch",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-2.jpg",
+      "brand": "Fashion Timepieces",
+      "model": "Brown Leather Belt Watch",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-3.jpg",
+      "brand": "Longines",
+      "model": "Longines Master Collection",
+      "priceRange": [
+        108375,
+        172125
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-4.jpg",
+      "brand": "Longines",
+      "model": "Longines Master Collection",
+      "priceRange": [
+        108375,
+        172125
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-5.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Cellini Date Black Dial",
+      "priceRange": [
+        650250,
+        1032750
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-6.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Cellini Date Black Dial",
+      "priceRange": [
+        650250,
+        1032750
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-7.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Cellini Moonphase",
+      "priceRange": [
+        939250,
+        1491750
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-8.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Cellini Moonphase",
+      "priceRange": [
+        939250,
+        1491750
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-9.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Datejust",
+      "priceRange": [
+        794750,
+        1262250
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-10.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Datejust",
+      "priceRange": [
+        794750,
+        1262250
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-11.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Submariner Watch",
+      "priceRange": [
+        1011500,
+        1606500
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-12.jpg",
+      "brand": "Rolex",
+      "model": "Rolex Submariner Watch",
+      "priceRange": [
+        1011500,
+        1606500
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-13.jpg",
+      "brand": "Fashion Shades",
+      "model": "Black Sun Glasses",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-14.jpg",
+      "brand": "Fashion Shades",
+      "model": "Black Sun Glasses",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-15.jpg",
+      "brand": "Fashion Shades",
+      "model": "Classic Sun Glasses",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-16.jpg",
+      "brand": "Fashion Shades",
+      "model": "Classic Sun Glasses",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-17.jpg",
+      "brand": "Fashion Shades",
+      "model": "Green and Black Glasses",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    },
+    {
+      "image": "/images/products/fashion-accessories-18.jpg",
+      "brand": "Fashion Shades",
+      "model": "Green and Black Glasses",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    }
+  ],
+  "skincare-grooming": [
+    {
+      "image": "/images/products/skincare-grooming.jpg",
+      "brand": "Attitude",
+      "model": "Attitude Super Leaves Hand Soap",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-2.jpg",
+      "brand": "Attitude",
+      "model": "Attitude Super Leaves Hand Soap",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-3.jpg",
+      "brand": "Olay",
+      "model": "Olay Ultra Moisture Shea Butter Body Wash",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-4.jpg",
+      "brand": "Olay",
+      "model": "Olay Ultra Moisture Shea Butter Body Wash",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-5.jpg",
+      "brand": "Vaseline",
+      "model": "Vaseline Men Body and Face Lotion",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-6.jpg",
+      "brand": "Vaseline",
+      "model": "Vaseline Men Body and Face Lotion",
+      "priceRange": [
+        722,
+        1147
+      ]
+    },
+    {
+      "image": "/images/products/skincare-grooming-10.jpg",
+      "brand": "Electric",
+      "model": "Electric shaver",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/skincare-grooming-9.jpg",
+      "brand": "Hair",
+      "model": "Hair dryer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/skincare-grooming-8.jpg",
+      "brand": "Moisturizer",
+      "model": "Moisturizer",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/skincare-grooming-11.jpg",
+      "brand": "Razor",
+      "model": "Razor",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/skincare-grooming-7.jpg",
+      "brand": "Sunscreen",
+      "model": "Sunscreen",
+      "priceRange": null
+    }
+  ],
+  "sports-fitness": [
+    {
+      "image": "/images/products/sports-fitness.jpg",
+      "brand": "American",
+      "model": "American Football",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-2.jpg",
+      "brand": "American",
+      "model": "American Football",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-3.jpg",
+      "brand": "Baseball",
+      "model": "Baseball Ball",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-4.jpg",
+      "brand": "Baseball",
+      "model": "Baseball Ball",
+      "priceRange": [
+        646,
+        1026
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-5.jpg",
+      "brand": "Baseball",
+      "model": "Baseball Glove",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-6.jpg",
+      "brand": "Baseball",
+      "model": "Baseball Glove",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-7.jpg",
+      "brand": "Basketball",
+      "model": "Basketball",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-8.jpg",
+      "brand": "Basketball",
+      "model": "Basketball",
+      "priceRange": [
+        1079,
+        1714
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-9.jpg",
+      "brand": "Basketball",
+      "model": "Basketball Rim",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-10.jpg",
+      "brand": "Basketball",
+      "model": "Basketball Rim",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-11.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Ball",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-12.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Ball",
+      "priceRange": [
+        935,
+        1485
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-13.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Bat",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-14.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Bat",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-15.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Helmet",
+      "priceRange": [
+        3247,
+        5157
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-16.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Helmet",
+      "priceRange": [
+        3247,
+        5157
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-17.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Wicket",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/sports-fitness-18.jpg",
+      "brand": "Cricket",
+      "model": "Cricket Wicket",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    }
+  ],
+  "womens-clothing": [
+    {
+      "image": "/images/products/womens-clothing.jpg",
+      "brand": "Blue",
+      "model": "Blue Frock",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-2.jpg",
+      "brand": "Blue",
+      "model": "Blue Frock",
+      "priceRange": [
+        2167,
+        3442
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-3.jpg",
+      "brand": "Girl",
+      "model": "Girl Summer Dress",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-4.jpg",
+      "brand": "Girl",
+      "model": "Girl Summer Dress",
+      "priceRange": [
+        1445,
+        2295
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-5.jpg",
+      "brand": "Gray",
+      "model": "Gray Dress",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-6.jpg",
+      "brand": "Gray",
+      "model": "Gray Dress",
+      "priceRange": [
+        2524,
+        4009
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-7.jpg",
+      "brand": "Short",
+      "model": "Short Frock",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-8.jpg",
+      "brand": "Short",
+      "model": "Short Frock",
+      "priceRange": [
+        1802,
+        2862
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-9.jpg",
+      "brand": "Tartan",
+      "model": "Tartan Dress",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-10.jpg",
+      "brand": "Tartan",
+      "model": "Tartan Dress",
+      "priceRange": [
+        2890,
+        4590
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-11.jpg",
+      "brand": "Black",
+      "model": "Black Women's Gown",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-12.jpg",
+      "brand": "Black",
+      "model": "Black Women's Gown",
+      "priceRange": [
+        9392,
+        14917
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-13.jpg",
+      "brand": "Corset",
+      "model": "Corset Leather With Skirt",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-14.jpg",
+      "brand": "Corset",
+      "model": "Corset Leather With Skirt",
+      "priceRange": [
+        6502,
+        10327
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-15.jpg",
+      "brand": "Corset",
+      "model": "Corset With Black Skirt",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-16.jpg",
+      "brand": "Corset",
+      "model": "Corset With Black Skirt",
+      "priceRange": [
+        5780,
+        9180
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-17.jpg",
+      "brand": "Dress",
+      "model": "Dress Pea",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    },
+    {
+      "image": "/images/products/womens-clothing-18.jpg",
+      "brand": "Dress",
+      "model": "Dress Pea",
+      "priceRange": [
+        3612,
+        5737
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "image": "/images/products/cameras-9.jpg",
+      "brand": "Camera",
+      "model": "Camera lens",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-2.jpg",
+      "brand": "Canon",
+      "model": "Canon EOS 100D",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras.jpg",
+      "brand": "Canon",
+      "model": "Canon EOS R5",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-5.jpg",
+      "brand": "DJI",
+      "model": "DJI Osmo",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-4.jpg",
+      "brand": "Fujifilm",
+      "model": "Fujifilm X-T5",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-6.jpg",
+      "brand": "Instax",
+      "model": "Instax",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-8.jpg",
+      "brand": "Mirrorless",
+      "model": "Mirrorless camera",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-7.jpg",
+      "brand": "Nikon",
+      "model": "Nikon D3500",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/cameras-10.jpg",
+      "brand": "Tripod",
+      "model": "Tripod (photography)",
+      "priceRange": null
+    }
+  ],
+  "televisions": [
+    {
+      "image": "/images/products/televisions-6.jpg",
+      "brand": "Flat-panel",
+      "model": "Flat-panel display",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/televisions-3.jpg",
+      "brand": "LED-backlit",
+      "model": "LED-backlit LCD",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/televisions-2.jpg",
+      "brand": "OLED",
+      "model": "OLED",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/televisions.jpg",
+      "brand": "Smart",
+      "model": "Smart TV",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/televisions-5.jpg",
+      "brand": "Television",
+      "model": "Television set",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/televisions-x6.jpg",
+      "brand": "Sony",
+      "model": "Sony Bravia Plasma Cinema TV",
+      "priceRange": null
+    }
+  ],
+  "refrigerators": [
+    {
+      "image": "/images/products/refrigerators.jpg",
+      "brand": "Refrigerator",
+      "model": "Refrigerator",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/refrigerators-3.jpg",
+      "brand": "Smart",
+      "model": "Smart refrigerator",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/refrigerators-2.jpg",
+      "brand": "Whirlpool",
+      "model": "Whirlpool Corporation",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/refrigerators-x4.jpg",
+      "brand": "Haier",
+      "model": "Haier Compact Mini Fridge",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/refrigerators-x5.jpg",
+      "brand": "LG",
+      "model": "LG Commercial Beverage Cooler",
+      "priceRange": null
+    }
+  ],
+  "toys-baby": [
+    {
+      "image": "/images/products/toys-baby-6.jpg",
+      "brand": "Action",
+      "model": "Action figure",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-4.jpg",
+      "brand": "Baby",
+      "model": "Baby transport",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-7.jpg",
+      "brand": "Model",
+      "model": "Model car",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-3.jpg",
+      "brand": "Rubik's",
+      "model": "Rubik's Cube",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-2.jpg",
+      "brand": "Teddy",
+      "model": "Teddy bear",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-8.jpg",
+      "brand": "Toy",
+      "model": "Toy train",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-x7.jpg",
+      "brand": "Hasbro",
+      "model": "Classic Board Game Family Set",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-x8.jpg",
+      "brand": "Funskool",
+      "model": "Soft Plush Bear Toy",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-x9.jpg",
+      "brand": "LEGO",
+      "model": "Wooden Jigsaw Puzzle Kit",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/toys-baby-x10.jpg",
+      "brand": "Hot Wheels",
+      "model": "Die-Cast Racing Track",
+      "priceRange": null
+    }
+  ],
+  "stationery": [
+    {
+      "image": "/images/products/stationery-2.jpg",
+      "brand": "Ballpoint",
+      "model": "Ballpoint pen",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-5.jpg",
+      "brand": "Colored",
+      "model": "Colored pencil",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery.jpg",
+      "brand": "Fountain",
+      "model": "Fountain pen",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-4.jpg",
+      "brand": "Notebook",
+      "model": "Notebook",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-3.jpg",
+      "brand": "Scientific",
+      "model": "Scientific calculator",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-7.jpg",
+      "brand": "Sketchbook",
+      "model": "Sketchbook",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-8.jpg",
+      "brand": "Stapler",
+      "model": "Stapler",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/stationery-6.jpg",
+      "brand": "Watercolor",
+      "model": "Watercolor painting",
+      "priceRange": null
+    }
+  ],
+  "auto-accessories": [
+    {
+      "image": "/images/products/auto-accessories-7.jpg",
+      "brand": "Air",
+      "model": "Air compressor",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-4.jpg",
+      "brand": "Alloy",
+      "model": "Alloy wheel",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-3.jpg",
+      "brand": "Car",
+      "model": "Car seat",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-2.jpg",
+      "brand": "Dashcam",
+      "model": "Dashcam",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-8.jpg",
+      "brand": "Headlamp",
+      "model": "Headlamp",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories.jpg",
+      "brand": "Motorcycle",
+      "model": "Motorcycle helmet",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-5.jpg",
+      "brand": "Roof",
+      "model": "Roof rack",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/auto-accessories-6.jpg",
+      "brand": "Tire",
+      "model": "Tire",
+      "priceRange": null
+    }
+  ],
+  "two-wheelers": [
+    {
+      "image": "/images/products/two-wheelers-4.jpg",
+      "brand": "Bajaj",
+      "model": "Bajaj Chetak",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-6.jpg",
+      "brand": "Electric",
+      "model": "Electric motorcycles and scooters",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-2.jpg",
+      "brand": "Honda",
+      "model": "Honda Activa",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-7.jpg",
+      "brand": "Motorcycle",
+      "model": "Motorcycle",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-3.jpg",
+      "brand": "Royal",
+      "model": "Royal Enfield Classic",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-10.jpg",
+      "brand": "Royal",
+      "model": "Royal Enfield Himalayan",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers.jpg",
+      "brand": "Vespa",
+      "model": "Vespa",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/two-wheelers-5.jpg",
+      "brand": "Yamaha",
+      "model": "Yamaha YZF-R15",
+      "priceRange": null
+    }
+  ],
+  "fiction-books": [
+    {
+      "image": "/images/products/fiction-books.jpg",
+      "brand": "Dune",
+      "model": "Dune",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/fiction-books-3.jpg",
+      "brand": "Pride",
+      "model": "Pride and Prejudice",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/fiction-books-5.jpg",
+      "brand": "Sherlock",
+      "model": "Sherlock Holmes",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/fiction-books-2.jpg",
+      "brand": "The",
+      "model": "The Alchemist",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/fiction-books-4.jpg",
+      "brand": "The",
+      "model": "The Great Gatsby",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/fiction-books-v6.jpg",
+      "brand": "Ben Jonson",
+      "model": "The Alchemist, 1612",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v7.jpg",
+      "brand": "Luke Wallin",
+      "model": "In the shadow of the wind",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v8.jpg",
+      "brand": "Chitra Banerjee Divakaruni",
+      "model": "The Palace of Illusions",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v9.jpg",
+      "brand": "Alex Michaelides",
+      "model": "The Silent Patient",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v10.jpg",
+      "brand": "Khaled Hosseini",
+      "model": "The Kite Runner",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v11.jpg",
+      "brand": "Amor Towles",
+      "model": "A Gentleman in Moscow",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v12.jpg",
+      "brand": "Delia Owens",
+      "model": "Where the Crawdads Sing",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v13.jpg",
+      "brand": "Frank Herbert",
+      "model": "Dune",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v14.jpg",
+      "brand": "Matt Haig",
+      "model": "The Midnight Library",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v15.jpg",
+      "brand": "Andy Weir",
+      "model": "Project Hail Mary",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v16.jpg",
+      "brand": "Madeline Miller",
+      "model": "Circe",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/fiction-books-v17.jpg",
+      "brand": "Markus Zusak",
+      "model": "The Book Thief",
+      "priceRange": [
+        249,
+        1299
+      ]
+    }
+  ],
+  "non-fiction": [
+    {
+      "image": "/images/products/non-fiction-2.jpg",
+      "brand": "Meditations",
+      "model": "Meditations",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/non-fiction-v3.jpg",
+      "brand": "Henry Clay Lindgren",
+      "model": "The psychology of money",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v4.jpg",
+      "brand": "Cal Newport",
+      "model": "Deep Work",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v5.jpg",
+      "brand": "Peter A. Thiel",
+      "model": "Zero to One",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v6.jpg",
+      "brand": "Eric Ries",
+      "model": "The Lean Startup",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v7.jpg",
+      "brand": "Adam Grant",
+      "model": "Think Again",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v8.jpg",
+      "brand": "Mark Manson",
+      "model": "The Subtle Art of Not Giving a F*ck",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v9.jpg",
+      "brand": "H\u00e9ctor Garc\u00eda",
+      "model": "Ikigai",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v10.jpg",
+      "brand": "Robert T. Kiyosaki",
+      "model": "Rich Dad, Poor Dad",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v11.jpg",
+      "brand": "Yuval Noah Harari",
+      "model": "Sapiens",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v12.jpg",
+      "brand": "Daniel Kahneman",
+      "model": "Thinking, Fast and Slow",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v13.jpg",
+      "brand": "Phil Knight",
+      "model": "Shoe Dog",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/non-fiction-v14.jpg",
+      "brand": "James Clear",
+      "model": "Atomic Habits",
+      "priceRange": [
+        249,
+        1299
+      ]
+    }
+  ],
+  "exam-prep": [
+    {
+      "image": "/images/products/exam-prep-2.jpg",
+      "brand": "Dictionary",
+      "model": "Dictionary",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/exam-prep-3.jpg",
+      "brand": "Oxford",
+      "model": "Oxford English Dictionary",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/exam-prep.jpg",
+      "brand": "Textbook",
+      "model": "Textbook",
+      "priceRange": null
+    },
+    {
+      "image": "/images/products/exam-prep-v5.jpg",
+      "brand": "Thomas H. Cormen",
+      "model": "Introduction to Algorithms third Edition by Cormen, Thomas H.; Leiserson, Charles E.; Rivest, Ronald L.; published by The MIT Press Hardcover",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/exam-prep-v6.jpg",
+      "brand": "MTG Editorial Board",
+      "model": "Objective NCERT at your FINGERTIPS for NEET-AIIMS - Biology",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/exam-prep-v7.jpg",
+      "brand": "Goh Cheng Leong",
+      "model": "Certificate physical and human geography",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/exam-prep-v8.jpg",
+      "brand": "Norman Lewis",
+      "model": "Word Power Made Easy",
+      "priceRange": [
+        249,
+        1299
+      ]
+    },
+    {
+      "image": "/images/products/exam-prep-v9.jpg",
+      "brand": "Penguin India",
+      "model": "Indian Polity for Civil Services Examinations by M Laxmikanth",
+      "priceRange": [
+        249,
+        1299
+      ]
+    }
+  ]
+}
