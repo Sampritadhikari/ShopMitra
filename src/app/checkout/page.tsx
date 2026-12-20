@@ -25,6 +25,20 @@ import {
 import { useShop, type AddressUI } from "@/context/ShopContext";
 import { formatINR } from "@/lib/format";
 import type { ProductRow } from "@/lib/catalog";
+import {
+  PaymentGatewayModal,
+  type GatewayPayMethod,
+  type GatewaySessionData,
+  type VerifiedPaymentResult,
+} from "@/components/PaymentGatewayModal";
+
+interface ActiveCouponOption {
+  code: string;
+  title: string;
+  discount_type: string;
+  discount_value: number;
+  min_order: number;
+}
 
 const INDIAN_STATES = [
   "Karnataka",
@@ -77,6 +91,7 @@ function CheckoutContent() {
   });
 
   // Coupons & Coins
+  const [availableCoupons, setAvailableCoupons] = useState<ActiveCouponOption[]>([]);
   const [couponInput, setCouponInput] = useState("");
   const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; discount: number; title: string } | null>(null);
   const [couponErr, setCouponErr] = useState("");
@@ -89,7 +104,7 @@ function CheckoutContent() {
   const [upiId, setUpiId] = useState("aarav@okhdfcbank");
   const [upiVerified, setUpiVerified] = useState(false);
 
-  const [cardNumber, setCardNumber] = useState("4532 8910 2234 9941");
+  const [cardNumber, setCardNumber] = useState("4242 4242 4242 4242");
   const [cardExpiry, setCardExpiry] = useState("08/29");
   const [cardCvv, setCardCvv] = useState("428");
   const [selectedBank, setSelectedBank] = useState("HDFC Bank");
@@ -100,9 +115,21 @@ function CheckoutContent() {
   const [codChallenge, setCodChallenge] = useState("742");
   const [codInput, setCodInput] = useState("");
 
-  // 3D Secure / UPI Authorization Modal
-  const [gatewayModal, setGatewayModal] = useState<{ open: boolean; otp: string }>({ open: false, otp: "" });
+  // Live Razorpay / ShopMitra SecurePay Gateway Session State
+  const [gatewayModalOpen, setGatewayModalOpen] = useState(false);
+  const [gatewaySession, setGatewaySession] = useState<GatewaySessionData | null>(null);
   const [placing, setPlacing] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/coupons")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.coupons)) {
+          setAvailableCoupons(d.coupons);
+        }
+      })
+      .catch(() => {});
+  }, []);
   const [placedOrder, setPlacedOrder] = useState<{
     order_number: string;
     awb_number: string;
@@ -235,7 +262,7 @@ function CheckoutContent() {
     }
   };
 
-  const submitFinalOrder = async () => {
+  const submitFinalOrder = async (verifiedPayment?: VerifiedPaymentResult) => {
     if (!user) {
       setAuthModalOpen(true);
       return;
@@ -259,6 +286,8 @@ function CheckoutContent() {
           couponCode: appliedCoupon?.code || "",
           useCoins,
           paymentMethod: payMethod,
+          gatewayOrderId: verifiedPayment?.gatewayOrderId || "",
+          gatewayPaymentId: verifiedPayment?.gatewayPaymentId || "",
         }),
       });
       const data = await res.json();
@@ -266,7 +295,8 @@ function CheckoutContent() {
         showToast(data.error || "Order failed");
         return;
       }
-      setGatewayModal({ open: false, otp: "" });
+      setGatewayModalOpen(false);
+      setGatewaySession(null);
       setPlacedOrder({
         ...data.order,
         earnedCoins: data.earnedCoins || 25,
@@ -277,20 +307,51 @@ function CheckoutContent() {
     }
   };
 
-  const initiatePayment = () => {
+  const initiatePayment = async () => {
+    if (!user) {
+      setAuthModalOpen(true);
+      return;
+    }
     if (payMethod === "COD") {
       if (codInput.trim() !== codChallenge) {
         showToast(`Please enter the 3-digit confirmation code: ${codChallenge}`);
         return;
       }
-      submitFinalOrder();
+      await submitFinalOrder();
       return;
     }
     if (payMethod === "UPI" && upiMode === "vpa" && !upiId.includes("@")) {
       showToast("Enter a valid UPI ID (e.g. name@okaxis)");
       return;
     }
-    setGatewayModal({ open: true, otp: "459820" });
+
+    setPlacing(true);
+    try {
+      const res = await fetch("/api/payments/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "shop",
+          method: payMethod,
+          buyNowItem: buyNowProduct
+            ? { productId: buyNowProduct.id, variant: buyNowVariant, quantity: buyNowQty }
+            : null,
+          couponCode: appliedCoupon?.code || "",
+          useCoins,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || "Unable to start payment gateway session");
+        return;
+      }
+      setGatewaySession(data);
+      setGatewayModalOpen(true);
+    } catch {
+      showToast("Payment gateway connection error");
+    } finally {
+      setPlacing(false);
+    }
   };
 
   if (placedOrder) {
@@ -677,14 +738,15 @@ function CheckoutContent() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Tag className="w-4 h-4 text-[#064E3B]" />
                     <span className="text-xs font-bold text-gray-800">Apply Promo Code:</span>
-                    {["MITRA500", "CROWN10", "FIRST200", "FESTIVE15"].map((code) => (
+                    {availableCoupons.map((cp) => (
                       <button
-                        key={code}
+                        key={cp.code}
                         type="button"
-                        onClick={() => applyCoupon(code)}
+                        onClick={() => applyCoupon(cp.code)}
+                        title={cp.title}
                         className="px-2 py-0.5 rounded border border-dashed border-[#064E3B]/50 bg-white hover:bg-emerald-50 text-[11px] font-bold text-[#064E3B] cursor-pointer"
                       >
-                        {code}
+                        {cp.code}
                       </button>
                     ))}
                   </div>
@@ -1074,66 +1136,31 @@ function CheckoutContent() {
         </div>
       </div>
 
-      {/* Simulated 3D-Secure / UPI Gateway Authorization Modal */}
-      {gatewayModal.open && (
-        <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
-          <div className="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-200">
-            <div className="bg-[#064E3B] text-white px-5 py-4 flex items-center justify-between">
-              <div>
-                <div className="text-[11px] uppercase tracking-wider text-[#E5C158] font-bold">
-                  ShopMitra Secure Pay Gateway
-                </div>
-                <div className="text-sm font-bold mt-0.5">
-                  {payMethod === "UPI"
-                    ? `${upiMode === "app" ? upiApp : upiId} Authorization`
-                    : payMethod === "NETBANKING"
-                    ? `${selectedBank} NetBanking`
-                    : "3D-Secure Bank Verification"}
-                </div>
-              </div>
-              <Lock className="w-5 h-5 text-[#E5C158]" />
-            </div>
-
-            <div className="p-5 space-y-4 text-xs">
-              <div className="flex justify-between p-3 rounded bg-gray-50 border border-gray-200">
-                <span className="text-gray-600">Merchant: <strong>ShopMitra India</strong></span>
-                <span className="font-extrabold text-sm text-gray-900">{formatINR(pricing.totalPayable)}</span>
-              </div>
-
-              <div className="p-3 rounded bg-amber-50 border border-amber-200 text-amber-900">
-                Simulated 2FA Authorization OTP: <strong className="tracking-widest">459820</strong> (Auto-filled)
-              </div>
-
-              <div>
-                <label className="block font-semibold text-gray-600 mb-1">Enter Bank / UPI Authorization PIN or OTP</label>
-                <input
-                  type="text"
-                  value={gatewayModal.otp}
-                  onChange={(e) => setGatewayModal({ ...gatewayModal, otp: e.target.value })}
-                  className="w-full border border-gray-300 rounded px-3 py-2 text-center text-base font-bold tracking-[0.35em] outline-none focus:border-[#064E3B]"
-                />
-              </div>
-
-              <div className="flex gap-2.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setGatewayModal({ open: false, otp: "" })}
-                  className="flex-1 py-2.5 rounded border border-gray-300 text-gray-700 font-bold cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={placing || gatewayModal.otp.length < 4}
-                  onClick={submitFinalOrder}
-                  className="flex-1 py-2.5 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold cursor-pointer"
-                >
-                  {placing ? "Processing..." : "Authorize & Pay"}
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Real Razorpay / ShopMitra SecurePay Payment Gateway Modal */}
+      {payMethod !== "COD" && (
+        <PaymentGatewayModal
+          open={gatewayModalOpen}
+          session={gatewaySession}
+          method={payMethod as GatewayPayMethod}
+          initialDetails={{
+            upiMode: upiMode === "vpa" ? "vpa" : "qr",
+            upiApp,
+            upiId,
+            cardNumber,
+            expiry: cardExpiry,
+            cvv: cardCvv,
+            bankName: selectedBank,
+            emiTenure: `${emiTenure} Months No-Cost`,
+            walletProvider: walletBrand,
+          }}
+          onClose={() => {
+            setGatewayModalOpen(false);
+            setGatewaySession(null);
+          }}
+          onSuccess={async (verified) => {
+            await submitFinalOrder(verified);
+          }}
+        />
       )}
     </div>
   );

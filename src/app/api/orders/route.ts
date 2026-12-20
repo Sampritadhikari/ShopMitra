@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { computeAuthoritativeShopTotals } from "@/lib/payment";
 import {
   assertSameOrigin,
   checkRateLimit,
@@ -94,86 +95,25 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Please select a valid saved delivery address" }, { status: 400 });
   }
 
-  let lineItems: Array<{
-    product_id: number;
-    slug: string;
-    title: string;
-    brand: string;
-    image: string;
-    variant: string;
-    quantity: number;
-    price: number;
-    mrp: number;
-    seller_name: string;
-    is_open_box_eligible: number;
-    delivery_days: number;
-    stock: number;
-  }> = [];
-
-  if (body.buyNowItem && body.buyNowItem.productId) {
-    const p = db
-      .prepare("SELECT * FROM products WHERE id = ? AND active = 1")
-      .get(Number(body.buyNowItem.productId)) as ((typeof lineItems)[0] & { id: number }) | undefined;
-    if (!p) return NextResponse.json({ error: "Product unavailable" }, { status: 404 });
-    const qty = Math.min(5, Math.max(1, Math.round(Number(body.buyNowItem.quantity || 1))));
-    if (p.stock < qty) return NextResponse.json({ error: "Insufficient stock" }, { status: 400 });
-    lineItems = [
-      {
-        ...p,
-        product_id: p.id,
-        variant: sanitizeText(body.buyNowItem.variant || "Standard", 60),
-        quantity: qty,
-      },
-    ];
-  } else {
-    lineItems = db
-      .prepare(
-        `SELECT c.product_id, c.variant, c.quantity, p.slug, p.title, p.brand, p.image,
-                p.price, p.mrp, p.seller_name, p.is_open_box_eligible, p.delivery_days, p.stock
-         FROM cart_items c JOIN products p ON p.id = c.product_id
-         WHERE c.user_id = ? AND p.active = 1`
-      )
-      .all(user.id) as typeof lineItems;
+  const totals = computeAuthoritativeShopTotals(db, user, {
+    buyNowItem: body.buyNowItem || null,
+    couponCode: body.couponCode,
+    useCoins: Boolean(body.useCoins),
+  });
+  if (totals.error) {
+    return NextResponse.json({ error: totals.error }, { status: totals.status || 400 });
   }
 
-  if (lineItems.length === 0) {
-    return NextResponse.json({ error: "Your cart is empty" }, { status: 400 });
-  }
-
-  for (const it of lineItems) {
-    if (it.quantity < 1 || it.quantity > 10 || it.price <= 0) {
-      return NextResponse.json({ error: "Invalid cart quantity or item pricing" }, { status: 400 });
-    }
-  }
-
-  const subtotal = lineItems.reduce((acc, it) => acc + it.price * it.quantity, 0);
-  const deliveryFee = subtotal >= 499 ? 0 : 40;
-  const platformFee = 5;
-
-  let discountTotal = 0;
-  let appliedCoupon = "";
-  const couponCode = sanitizeText(body.couponCode, 24).toUpperCase();
-  if (couponCode) {
-    const coupon = db
-      .prepare("SELECT * FROM coupons WHERE code = ? AND active = 1")
-      .get(couponCode) as
-      | { code: string; discount_type: string; discount_value: number; min_order: number; max_discount: number }
-      | undefined;
-    if (coupon && subtotal >= coupon.min_order) {
-      appliedCoupon = coupon.code;
-      discountTotal =
-        coupon.discount_type === "flat"
-          ? coupon.discount_value
-          : Math.min(coupon.max_discount, Math.round((subtotal * coupon.discount_value) / 100));
-    }
-  }
-
-  let coinsUsed = 0;
-  if (body.useCoins && user.mitra_coins > 0) {
-    coinsUsed = Math.min(user.mitra_coins, Math.floor(subtotal * 0.1));
-  }
-
-  const totalAmount = Math.max(1, subtotal - discountTotal - coinsUsed + deliveryFee + platformFee);
+  const {
+    lineItems,
+    subtotal,
+    deliveryFee,
+    platformFee,
+    discountTotal,
+    appliedCoupon,
+    coinsUsed,
+    totalAmount,
+  } = totals;
 
   const paymentMethod = sanitizeText(body.paymentMethod || "UPI", 20).toUpperCase();
   const allowedMethods = ["UPI", "CARD", "NETBANKING", "EMI", "WALLET", "COD"];
@@ -182,10 +122,17 @@ export async function POST(req: NextRequest) {
   }
 
   const isCod = paymentMethod === "COD";
+  const gatewayOrderId = sanitizeText(body.gatewayOrderId, 80);
+  const gatewayPaymentId = sanitizeText(body.gatewayPaymentId, 80);
+  if (!isCod && (!gatewayOrderId || !gatewayPaymentId)) {
+    return NextResponse.json(
+      { error: "Online payment requires gateway verification before placing order." },
+      { status: 402 }
+    );
+  }
+
   const paymentStatus = isCod ? "COD_PENDING" : "PAID";
-  const paymentRef = isCod
-    ? `COD-${crypto.randomInt(100000, 1000000)}`
-    : `${paymentMethod}-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
+  const paymentRef = isCod ? `COD-${crypto.randomInt(100000, 1000000)}` : gatewayPaymentId;
 
   const isOpenBox = lineItems.some((it) => it.is_open_box_eligible === 1) ? 1 : 0;
   const obdOtp = isOpenBox ? String(crypto.randomInt(1000, 10000)) : "";
@@ -199,8 +146,35 @@ export async function POST(req: NextRequest) {
   const orderNumber = `SM${Date.now().toString().slice(-8)}${crypto.randomInt(10, 99)}`;
   const awbNumber = `MKPC${crypto.randomInt(10000000, 100000000)}`;
 
-  db.exec("BEGIN TRANSACTION;");
+  db.exec("BEGIN IMMEDIATE;");
   try {
+    let verifiedTxId: number | null = null;
+    if (!isCod) {
+      const tx = db
+        .prepare(
+          "SELECT id, amount_inr, status, order_number, gateway_payment_id FROM payment_transactions WHERE gateway_order_id = ? AND user_id = ?"
+        )
+        .get(gatewayOrderId, user.id) as
+        | { id: number; amount_inr: number; status: string; order_number: string; gateway_payment_id: string }
+        | undefined;
+
+      if (!tx || tx.status !== "CAPTURED" || tx.gateway_payment_id !== gatewayPaymentId || tx.order_number) {
+        db.exec("ROLLBACK;");
+        return NextResponse.json(
+          { error: "Payment transaction not captured or already redeemed." },
+          { status: 402 }
+        );
+      }
+      if (tx.amount_inr !== totalAmount) {
+        db.exec("ROLLBACK;");
+        return NextResponse.json(
+          { error: `Payment amount mismatch (paid ₹${tx.amount_inr}, order ₹${totalAmount}).` },
+          { status: 400 }
+        );
+      }
+      verifiedTxId = tx.id;
+    }
+
     const orderRes = db
       .prepare(
         `INSERT INTO orders (
@@ -261,6 +235,12 @@ export async function POST(req: NextRequest) {
       "ShopMitra Cloud",
       "Checkout Gateway"
     );
+
+    if (verifiedTxId !== null) {
+      db.prepare(
+        "UPDATE payment_transactions SET order_number = ?, updated_at = datetime('now') WHERE id = ?"
+      ).run(orderNumber, verifiedTxId);
+    }
 
     if (!body.buyNowItem) {
       db.prepare("DELETE FROM cart_items WHERE user_id = ?").run(user.id);

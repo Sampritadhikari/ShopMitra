@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -69,10 +69,11 @@ export function ProductDetailClient({
 
   const [activeImg, setActiveImg] = useState(gallery[0] || product.image);
   const [selectedVariant, setSelectedVariant] = useState(variants[0] || "Standard");
-  const [pinInput, setPinInput] = useState(pincode || "560038");
+  const [pinInput, setPinInput] = useState(pincode || "700001");
   const [pinStatus, setPinStatus] = useState<string | null>(
-    `Delivery in ${product.delivery_days} days to ${pincode || "560038"} | Free`
+    `Delivery in ${product.delivery_days} days to ${pincode || "700001"} | Free`
   );
+  const [checkingPin, setCheckingPin] = useState(false);
 
   const [reviews, setReviews] = useState<ReviewItem[]>(initialReviews);
   const [questions, setQuestions] = useState<QuestionItem[]>(initialQuestions);
@@ -85,22 +86,76 @@ export function ProductDetailClient({
   const isWished = wishlistIds.includes(product.id);
   const emiMonthly = Math.max(199, Math.round(product.price / 9));
 
-  const checkPincode = (e: React.FormEvent) => {
-    e.preventDefault();
-    const clean = pinInput.replace(/\D/g, "").slice(0, 6);
+  const checkLiveServiceability = async (targetPin: string, syncContext: boolean) => {
+    const clean = targetPin.replace(/\D/g, "").slice(0, 6);
     if (clean.length !== 6) {
       setPinStatus("Please enter a valid 6-digit Indian Pincode");
       return;
     }
-    setPincode(clean);
-    const est = new Date(Date.now() + product.delivery_days * 86400000).toLocaleDateString("en-IN", {
-      weekday: "short",
-      day: "numeric",
-      month: "short",
-    });
-    setPinStatus(
-      `Delivery by ${est} to ${clean} • ${product.price >= 499 ? "FREE Delivery" : "₹40 Delivery"}`
-    );
+    if (syncContext) setPincode(clean);
+    setCheckingPin(true);
+    try {
+      const res = await fetch(`/api/serviceability?pincode=${clean}&days=${product.delivery_days}`);
+      const data = await res.json();
+      if (res.ok && data.serviceable) {
+        setPinStatus(
+          `Delivery by ${data.estimatedDate} to ${data.city} (${data.pincode}) • Hub: ${data.hubName} • ${
+            product.price >= 499 ? "FREE Delivery" : "₹40 Delivery"
+          }${data.obdAvailable ? " • Open-Box Eligible" : ""}`
+        );
+      } else {
+        setPinStatus(data.error || "Not serviceable for this pincode");
+      }
+    } catch {
+      setPinStatus(`Delivery in ${product.delivery_days} days to ${clean}`);
+    } finally {
+      setCheckingPin(false);
+    }
+  };
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("shopmitra_recent");
+      const prev: string[] = raw ? JSON.parse(raw) : [];
+      const next = [product.slug, ...prev.filter((s) => s !== product.slug)].slice(0, 10);
+      localStorage.setItem("shopmitra_recent", JSON.stringify(next));
+    } catch {
+      /* ignore localStorage quota errors */
+    }
+  }, [product.slug]);
+
+  useEffect(() => {
+    const activePin = pincode || "700001";
+    setPinInput(activePin);
+    checkLiveServiceability(activePin, false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pincode, product.delivery_days]);
+
+  const starDistribution = useMemo(() => {
+    const colors: Record<number, string> = {
+      5: "bg-[#047857]",
+      4: "bg-emerald-500",
+      3: "bg-amber-400",
+      2: "bg-orange-400",
+      1: "bg-rose-500",
+    };
+    const counts: Record<number, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+    for (const r of reviews) {
+      const bucket = Math.min(5, Math.max(1, Math.round(r.rating)));
+      counts[bucket] += 1;
+    }
+    const total = reviews.length;
+    return [5, 4, 3, 2, 1].map((stars) => ({
+      stars,
+      count: counts[stars],
+      pct: total > 0 ? Math.round((counts[stars] / total) * 100) : 0,
+      color: colors[stars],
+    }));
+  }, [reviews]);
+
+  const checkPincode = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await checkLiveServiceability(pinInput, true);
   };
 
   const handleBuyNow = () => {
@@ -361,9 +416,10 @@ export function ProductDetailClient({
                   />
                   <button
                     type="submit"
-                    className="text-xs font-bold text-[#064E3B] hover:underline cursor-pointer"
+                    disabled={checkingPin}
+                    className="text-xs font-bold text-[#064E3B] hover:underline cursor-pointer disabled:opacity-60"
                   >
-                    Check
+                    {checkingPin ? "Checking..." : "Check"}
                   </button>
                 </form>
               </div>
@@ -497,13 +553,7 @@ export function ProductDetailClient({
                   </div>
                 </div>
                 <div className="sm:col-span-8 space-y-1.5 text-[11px]">
-                  {[
-                    { stars: 5, pct: 68, color: "bg-[#047857]" },
-                    { stars: 4, pct: 21, color: "bg-emerald-500" },
-                    { stars: 3, pct: 6, color: "bg-amber-400" },
-                    { stars: 2, pct: 3, color: "bg-orange-400" },
-                    { stars: 1, pct: 2, color: "bg-rose-500" },
-                  ].map((row) => (
+                  {starDistribution.map((row) => (
                     <div key={row.stars} className="flex items-center gap-2">
                       <span className="w-6 font-semibold">{row.stars}★</span>
                       <div className="flex-1 h-1.5 bg-gray-100 rounded-full overflow-hidden">

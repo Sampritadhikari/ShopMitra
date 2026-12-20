@@ -286,6 +286,76 @@ export function initSchema(db: DatabaseSync): void {
       sort_order INTEGER NOT NULL DEFAULT 0,
       active INTEGER NOT NULL DEFAULT 1
     );
+
+    CREATE TABLE IF NOT EXISTS service_cities (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      city TEXT NOT NULL,
+      pincode TEXT UNIQUE NOT NULL,
+      state TEXT NOT NULL,
+      hub_name TEXT NOT NULL,
+      delivery_days INTEGER NOT NULL DEFAULT 2,
+      cod_available INTEGER NOT NULL DEFAULT 1,
+      obd_available INTEGER NOT NULL DEFAULT 1,
+      is_popular INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0
+    );
+
+    CREATE TABLE IF NOT EXISTS storefront_highlights (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      title TEXT NOT NULL,
+      subtitle TEXT NOT NULL,
+      icon_name TEXT NOT NULL DEFAULT 'shield',
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS travel_routes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code TEXT UNIQUE NOT NULL,
+      origin TEXT NOT NULL,
+      destination TEXT NOT NULL,
+      airline TEXT NOT NULL,
+      departure_time TEXT NOT NULL,
+      arrival_time TEXT NOT NULL,
+      cabin TEXT NOT NULL DEFAULT 'Economy',
+      price_inr INTEGER NOT NULL,
+      discount_text TEXT NOT NULL DEFAULT 'Instant 10% Bank Off',
+      seats_left INTEGER NOT NULL DEFAULT 18,
+      active INTEGER NOT NULL DEFAULT 1
+    );
+
+    CREATE TABLE IF NOT EXISTS travel_bookings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      pnr TEXT UNIQUE NOT NULL,
+      user_id INTEGER,
+      route_id INTEGER NOT NULL,
+      traveller_name TEXT NOT NULL,
+      traveller_count INTEGER NOT NULL DEFAULT 1,
+      total_inr INTEGER NOT NULL,
+      payment_ref TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'CONFIRMED',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (route_id) REFERENCES travel_routes(id)
+    );
+
+    CREATE TABLE IF NOT EXISTS payment_transactions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      gateway_order_id TEXT UNIQUE NOT NULL,
+      gateway_payment_id TEXT NOT NULL DEFAULT '',
+      gateway_signature TEXT NOT NULL DEFAULT '',
+      provider TEXT NOT NULL DEFAULT 'shopmitra_pg',
+      user_id INTEGER NOT NULL,
+      amount_inr INTEGER NOT NULL,
+      currency TEXT NOT NULL DEFAULT 'INR',
+      method TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'CREATED',
+      order_number TEXT NOT NULL DEFAULT '',
+      metadata_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_payment_tx_user ON payment_transactions(user_id, created_at DESC);
   `);
 
   // Safe migration for existing databases

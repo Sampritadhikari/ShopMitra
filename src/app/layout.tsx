@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "ShopMitra | India's Luxury E-Commerce Marketplace — Mobiles, Fashion, Appliances & Grocery",
   description:
-    "Shop across 3,360+ curated products in INR with MitraAssured quality, UPI/Card/EMI/COD checkout, Open-Box Delivery & MitraKart Live Tracking.",
+    "Shop across 3,570+ curated products in INR with MitraAssured quality, Razorpay/SecurePay UPI/Card/EMI/COD checkout, Open-Box Delivery & MitraKart Live Tracking.",
 };
 
 export default function RootLayout({
@@ -29,7 +29,7 @@ export default function RootLayout({
           <Navbar />
           <CategoryBar categories={categories} />
           <main className="flex-1">{children}</main>
-          <Footer />
+          <Footer categories={categories} />
           <AuthModal />
         </ShopProvider>
       </body>

@@ -100,13 +100,47 @@ export function getCategoriesWithSubs(): CategoryRow[] {
   }));
 }
 
+export interface HighlightRow {
+  id: number;
+  title: string;
+  subtitle: string;
+  icon_name: string;
+  sort_order: number;
+  active: number;
+}
+
 export function getActiveBanners(): BannerRow[] {
   const db = getDb();
   return toPlainList(
     db
-      .prepare("SELECT * FROM banners WHERE active = 1 ORDER BY sort_order ASC")
+      .prepare("SELECT * FROM banners WHERE active = 1 ORDER BY sort_order ASC, id ASC")
       .all() as unknown as BannerRow[]
   );
+}
+
+export function getActiveHighlights(): HighlightRow[] {
+  const db = getDb();
+  return toPlainList(
+    db
+      .prepare("SELECT * FROM storefront_highlights WHERE active = 1 ORDER BY sort_order ASC, id ASC")
+      .all() as unknown as HighlightRow[]
+  );
+}
+
+export function getCatalogSummaryStats(): { totalProducts: number; minSubcategoryCount: number } {
+  const db = getDb();
+  const totalRow = db
+    .prepare("SELECT COUNT(*) as cnt FROM products WHERE active = 1")
+    .get() as { cnt: number };
+  const minRow = db
+    .prepare(
+      "SELECT MIN(c) as min_cnt FROM (SELECT COUNT(*) as c FROM products WHERE active = 1 GROUP BY subcategory_slug)"
+    )
+    .get() as { min_cnt: number | null };
+  return {
+    totalProducts: totalRow?.cnt || 0,
+    minSubcategoryCount: minRow?.min_cnt || 100,
+  };
 }
 
 export interface ProductQueryParams {

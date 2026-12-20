@@ -13,6 +13,10 @@ import {
   CheckCircle2,
   Users,
   Edit3,
+  CreditCard,
+  Image as ImageIcon,
+  Sparkles,
+  Plane,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { formatIndianCount, formatINR } from "@/lib/format";
@@ -33,11 +37,34 @@ interface AdminStats {
     total_categories: number;
     total_subcategories: number;
   };
-  categoryBreakdown: Array<{ slug: string; name: string; item_count: number; avg_price: number }>;
+  categoryBreakdown: Array<{
+    slug: string;
+    name: string;
+    item_count: number;
+    avg_price: number;
+    revenue?: number;
+    units_sold?: number;
+  }>;
   subcategoryCounts: Array<{ slug: string; name: string; category_slug: string; item_count: number }>;
   deliveryAgents: Array<{ id: number; name: string; phone: string; email: string }>;
   recentCustomers: Array<{ id: number; name: string; phone: string; email: string; role: string; mitra_coins: number }>;
   coupons: Array<{ code: string; title: string; discount_type: string; discount_value: number; min_order: number; active: number }>;
+  banners?: Array<{ id: number; title: string; subtitle: string; badge: string; cta_href: string; active: number }>;
+  highlights?: Array<{ id: number; title: string; subtitle: string; icon_name: string; active: number }>;
+  travelRoutes?: Array<{ id: number; code: string; origin: string; destination: string; airline: string; price_inr: number; seats_left: number }>;
+  paymentTransactions?: Array<{
+    id: number;
+    gateway_order_id: string;
+    gateway_payment_id: string;
+    provider: string;
+    customer_name: string;
+    customer_phone: string;
+    amount_inr: number;
+    method: string;
+    status: string;
+    order_number: string;
+    created_at: string;
+  }>;
   auditLogs?: Array<{ id: number; action: string; actor_id: number | null; target: string; ip: string; details: string; created_at: string }>;
 }
 
@@ -59,7 +86,7 @@ interface AdminOrder {
 
 export default function AdminPortalPage() {
   const { user, refreshAll, showToast } = useShop();
-  const [tab, setTab] = useState<"overview" | "orders" | "catalog" | "marketing">("overview");
+  const [tab, setTab] = useState<"overview" | "orders" | "payments" | "catalog" | "marketing">("overview");
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [orders, setOrders] = useState<AdminOrder[]>([]);
   const [products, setProducts] = useState<ProductRow[]>([]);
@@ -250,8 +277,9 @@ export default function AdminPortalPage() {
           {[
             { id: "overview", label: "Overview & Subcategories" },
             { id: "orders", label: `Orders & Dispatch (${orders.length})` },
-            { id: "catalog", label: "Catalog (3,360+)" },
-            { id: "marketing", label: "Coupons & Users" },
+            { id: "payments", label: `Payment Gateway (${stats?.paymentTransactions?.length || 0})` },
+            { id: "catalog", label: `Catalog (${stats ? formatIndianCount(stats.productStats.total_products) : "..."})` },
+            { id: "marketing", label: "Storefront, Travel & Users" },
           ].map((t) => (
             <button
               key={t.id}
@@ -323,22 +351,36 @@ export default function AdminPortalPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white rounded border border-[#E2E8E5] p-5">
               <h2 className="text-sm font-bold text-gray-900 mb-3">
-                Category Distribution (INR Catalog)
+                Category Distribution &amp; Live INR Revenue
               </h2>
               <div className="space-y-2.5 text-xs">
-                {stats.categoryBreakdown.map((c) => (
-                  <div key={c.slug} className="space-y-1">
-                    <div className="flex justify-between font-semibold">
-                      <span>{c.name}</span>
-                      <span>
-                        {c.item_count} items (Avg {formatINR(c.avg_price)})
-                      </span>
-                    </div>
-                    <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                      <div className="h-full bg-[#064E3B]" style={{ width: "100%" }} />
-                    </div>
-                  </div>
-                ))}
+                {(() => {
+                  const maxItems = Math.max(1, ...stats.categoryBreakdown.map((x) => x.item_count));
+                  return stats.categoryBreakdown.map((c) => {
+                    const widthPct = Math.max(8, Math.round((c.item_count / maxItems) * 100));
+                    return (
+                      <div key={c.slug} className="space-y-1">
+                        <div className="flex justify-between font-semibold gap-2">
+                          <span className="truncate">{c.name}</span>
+                          <span className="shrink-0 text-right">
+                            {c.item_count} items • Avg {formatINR(c.avg_price)}
+                            {(c.revenue || 0) > 0 && (
+                              <span className="ml-1.5 text-[#047857]">
+                                • Rev {formatINR(c.revenue || 0)}
+                              </span>
+                            )}
+                          </span>
+                        </div>
+                        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-[#064E3B] rounded-full transition-all"
+                            style={{ width: `${widthPct}%` }}
+                          />
+                        </div>
+                      </div>
+                    );
+                  });
+                })()}
               </div>
             </div>
 
@@ -474,7 +516,67 @@ export default function AdminPortalPage() {
         </div>
       )}
 
-      {/* TAB 3: CATALOG MANAGEMENT */}
+      {/* TAB 3: PAYMENT GATEWAY TRANSACTIONS LEDGER */}
+      {tab === "payments" && stats && (
+        <div className="bg-white rounded border border-[#E2E8E5] overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
+            <h2 className="font-bold text-sm text-gray-900 flex items-center gap-2">
+              <CreditCard className="w-4 h-4 text-[#064E3B]" /> Live Payment Gateway Transactions Ledger
+            </h2>
+            <span className="text-[11px] font-semibold text-gray-500">
+              Razorpay / ShopMitra SecurePay • INR
+            </span>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase">
+                <tr>
+                  <th className="p-3">Gateway Order ID</th>
+                  <th className="p-3">Payment ID</th>
+                  <th className="p-3">Customer</th>
+                  <th className="p-3">Provider / Method</th>
+                  <th className="p-3">Amount (INR)</th>
+                  <th className="p-3">Status</th>
+                  <th className="p-3">Linked Order / PNR</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {(stats.paymentTransactions || []).map((tx) => (
+                  <tr key={tx.id} className="hover:bg-gray-50">
+                    <td className="p-3 font-mono text-[11px] font-bold text-[#064E3B]">{tx.gateway_order_id}</td>
+                    <td className="p-3 font-mono text-[11px] text-gray-700">{tx.gateway_payment_id || "—"}</td>
+                    <td className="p-3">
+                      <div className="font-semibold text-gray-900">{tx.customer_name || "Shopper"}</div>
+                      <div className="text-[11px] text-gray-500">{tx.customer_phone || ""}</div>
+                    </td>
+                    <td className="p-3">
+                      <span className="px-2 py-0.5 rounded bg-gray-100 font-bold text-[10.5px]">{tx.provider}</span>
+                      <span className="ml-1.5 font-semibold">{tx.method}</span>
+                    </td>
+                    <td className="p-3 font-bold text-gray-950">{formatINR(tx.amount_inr)}</td>
+                    <td className="p-3">
+                      <span
+                        className={`px-2 py-0.5 rounded-full font-bold text-[10.5px] ${
+                          tx.status === "CAPTURED"
+                            ? "bg-emerald-100 text-[#047857]"
+                            : tx.status === "FAILED"
+                            ? "bg-rose-100 text-rose-700"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {tx.status}
+                      </span>
+                    </td>
+                    <td className="p-3 font-mono text-[11px] text-gray-700">{tx.order_number || "Pending Capture"}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: CATALOG MANAGEMENT */}
       {tab === "catalog" && (
         <div className="space-y-3">
           <div className="bg-white rounded border border-[#E2E8E5] p-4 flex flex-wrap items-center justify-between gap-3">
@@ -646,6 +748,88 @@ export default function AdminPortalPage() {
                 </div>
               ))}
             </div>
+          </div>
+
+          {/* Dynamic Hero Banners & Storefront Highlights Control */}
+          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+            <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <ImageIcon className="w-4 h-4 text-[#064E3B]" /> Live Storefront Hero Banners
+            </h2>
+            <div className="divide-y divide-gray-100 text-xs">
+              {(stats.banners || []).map((b) => (
+                <div key={b.id} className="py-2.5 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-gray-900 truncate">{b.title}</div>
+                    <div className="text-[11px] text-gray-500 truncate">
+                      {b.badge} → {b.cta_href}
+                    </div>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      await fetch("/api/admin", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ type: "toggle_banner", id: b.id }),
+                      });
+                      loadAll();
+                    }}
+                    className={`px-2.5 py-1 rounded text-[11px] font-bold shrink-0 cursor-pointer ${
+                      b.active ? "bg-emerald-100 text-[#047857]" : "bg-gray-200 text-gray-600"
+                    }`}
+                  >
+                    {b.active ? "LIVE" : "HIDDEN"}
+                  </button>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+            <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+              <Sparkles className="w-4 h-4 text-[#C68B28]" /> Storefront Highlights &amp; Travel Fares
+            </h2>
+            <div className="divide-y divide-gray-100 text-xs">
+              {(stats.highlights || []).map((h) => (
+                <div key={h.id} className="py-2 flex items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <div className="font-bold text-gray-900">{h.title}</div>
+                    <div className="text-[11px] text-gray-500 truncate">{h.subtitle}</div>
+                  </div>
+                  <button
+                    onClick={async () => {
+                      await fetch("/api/admin", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({ type: "toggle_highlight", id: h.id }),
+                      });
+                      loadAll();
+                    }}
+                    className={`px-2.5 py-1 rounded text-[11px] font-bold shrink-0 cursor-pointer ${
+                      h.active ? "bg-emerald-100 text-[#047857]" : "bg-gray-200 text-gray-600"
+                    }`}
+                  >
+                    {h.active ? "VISIBLE" : "OFF"}
+                  </button>
+                </div>
+              ))}
+            </div>
+            {(stats.travelRoutes || []).length > 0 && (
+              <div className="pt-2 border-t border-gray-200 space-y-1.5 text-xs">
+                <div className="font-bold text-gray-700 flex items-center gap-1.5">
+                  <Plane className="w-3.5 h-3.5 text-[#064E3B]" /> Live Travel Inventory
+                </div>
+                {(stats.travelRoutes || []).map((r) => (
+                  <div key={r.id} className="flex items-center justify-between text-[11.5px] py-1">
+                    <span className="font-medium text-gray-800">
+                      {r.code}: {r.origin} → {r.destination}
+                    </span>
+                    <span className="font-bold text-[#064E3B]">
+                      {formatINR(r.price_inr)} ({r.seats_left} seats)
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {stats.auditLogs && stats.auditLogs.length > 0 && (

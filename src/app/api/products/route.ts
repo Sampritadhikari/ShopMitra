@@ -11,7 +11,30 @@ export async function GET(req: NextRequest) {
   if (sp.get("id")) {
     const db = getDb();
     const item = db.prepare("SELECT * FROM products WHERE id = ? AND active = 1").get(Number(sp.get("id")));
-    return NextResponse.json({ items: item ? [item] : [] });
+    return NextResponse.json({ items: item ? [{ ...(item as Record<string, unknown>) }] : [] });
+  }
+
+  if (sp.get("slugs")) {
+    const slugs = sp
+      .get("slugs")!
+      .split(",")
+      .map((s) => sanitizeText(s, 140))
+      .filter(Boolean)
+      .slice(0, 12);
+    if (slugs.length === 0) {
+      return NextResponse.json({ items: [] });
+    }
+    const db = getDb();
+    const placeholders = slugs.map(() => "?").join(",");
+    const rows = db
+      .prepare(
+        `SELECT id, sku, slug, title, brand, category_slug, subcategory_slug, price, mrp, discount_percent, rating, rating_count, image, is_assured, is_open_box_eligible, stock
+         FROM products WHERE active = 1 AND slug IN (${placeholders})`
+      )
+      .all(...slugs) as Array<Record<string, unknown>>;
+    const bySlug = new Map(rows.map((r) => [String(r.slug), { ...r }]));
+    const ordered = slugs.map((s) => bySlug.get(s)).filter(Boolean);
+    return NextResponse.json({ items: ordered });
   }
 
   // Live search autocomplete suggestions

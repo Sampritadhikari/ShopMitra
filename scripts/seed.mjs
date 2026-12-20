@@ -251,6 +251,71 @@ db.exec(`
     sort_order INTEGER NOT NULL DEFAULT 0,
     active INTEGER NOT NULL DEFAULT 1
   );
+  CREATE TABLE service_cities (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    city TEXT NOT NULL,
+    pincode TEXT UNIQUE NOT NULL,
+    state TEXT NOT NULL,
+    hub_name TEXT NOT NULL,
+    delivery_days INTEGER NOT NULL DEFAULT 2,
+    cod_available INTEGER NOT NULL DEFAULT 1,
+    obd_available INTEGER NOT NULL DEFAULT 1,
+    is_popular INTEGER NOT NULL DEFAULT 1,
+    sort_order INTEGER NOT NULL DEFAULT 0
+  );
+  CREATE TABLE storefront_highlights (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    subtitle TEXT NOT NULL,
+    icon_name TEXT NOT NULL DEFAULT 'shield',
+    sort_order INTEGER NOT NULL DEFAULT 0,
+    active INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE TABLE travel_routes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    code TEXT UNIQUE NOT NULL,
+    origin TEXT NOT NULL,
+    destination TEXT NOT NULL,
+    airline TEXT NOT NULL,
+    departure_time TEXT NOT NULL,
+    arrival_time TEXT NOT NULL,
+    cabin TEXT NOT NULL DEFAULT 'Economy',
+    price_inr INTEGER NOT NULL,
+    discount_text TEXT NOT NULL DEFAULT 'Instant 10% Bank Off',
+    seats_left INTEGER NOT NULL DEFAULT 18,
+    active INTEGER NOT NULL DEFAULT 1
+  );
+  CREATE TABLE travel_bookings (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pnr TEXT UNIQUE NOT NULL,
+    user_id INTEGER,
+    route_id INTEGER NOT NULL,
+    traveller_name TEXT NOT NULL,
+    traveller_count INTEGER NOT NULL DEFAULT 1,
+    total_inr INTEGER NOT NULL,
+    payment_ref TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'CONFIRMED',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (route_id) REFERENCES travel_routes(id)
+  );
+  CREATE TABLE payment_transactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    gateway_order_id TEXT UNIQUE NOT NULL,
+    gateway_payment_id TEXT NOT NULL DEFAULT '',
+    gateway_signature TEXT NOT NULL DEFAULT '',
+    provider TEXT NOT NULL DEFAULT 'shopmitra_pg',
+    user_id INTEGER NOT NULL,
+    amount_inr INTEGER NOT NULL,
+    currency TEXT NOT NULL DEFAULT 'INR',
+    method TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'CREATED',
+    order_number TEXT NOT NULL DEFAULT '',
+    metadata_json TEXT NOT NULL DEFAULT '{}',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+  );
+  CREATE INDEX idx_payment_tx_user ON payment_transactions(user_id, created_at DESC);
 `);
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
@@ -1205,6 +1270,69 @@ insertOrderItem.run(o4Id, sampleWatch.id, sampleWatch.slug, sampleWatch.title, s
   ["OUT_FOR_DELIVERY", "Out for Delivery", "Wishmaster Rajesh Kumar out for delivery.", "Indiranagar Last-Mile Hub (BLR-IND)", "Rajesh Kumar"],
   ["DELIVERED", "Delivered (Open-Box Verified)", "Open-Box inspection passed with OTP 6150 verified by customer.", "Indiranagar, Bengaluru", "Rajesh Kumar"],
 ].forEach(([st, t, d, h, a]) => insertEvent.run(o4Id, st, t, d, h, a));
+
+// Seed Serviceable Indian Cities & Hubs
+const insertCity = db.prepare(`
+  INSERT INTO service_cities (city, pincode, state, hub_name, delivery_days, cod_available, obd_available, is_popular, sort_order)
+  VALUES (?, ?, ?, ?, ?, 1, 1, ?, ?)
+`);
+[
+  ["Kolkata", "700001", "West Bengal", "Kolkata Salt Lake Sortation Hub (CCU-01)", 2, 1, 1],
+  ["Bengaluru", "560038", "Karnataka", "Bengaluru Mother Hub (BLR-01)", 1, 1, 1],
+  ["Mumbai", "400051", "Maharashtra", "Mumbai Bhiwandi Gateway (BOM-01)", 1, 1, 1],
+  ["New Delhi", "110001", "Delhi NCR", "Delhi NCR Okhla Mother Hub (DEL-01)", 1, 1, 1],
+  ["Hyderabad", "500081", "Telangana", "Hyderabad Shamshabad FC (HYD-01)", 2, 1, 1],
+  ["Pune", "411001", "Maharashtra", "Pune Chakan Sortation Hub (PNQ-01)", 2, 1, 1],
+  ["Chennai", "600001", "Tamil Nadu", "Chennai Sriperumbudur Hub (MAA-01)", 2, 1, 1],
+  ["Ahmedabad", "380001", "Gujarat", "Ahmedabad Sanand Hub (AMD-01)", 2, 1, 1],
+  ["Jaipur", "302001", "Rajasthan", "Jaipur Vishwakarma Hub (JAI-01)", 3, 0, 1],
+  ["Lucknow", "226001", "Uttar Pradesh", "Lucknow Amausi Sortation Hub (LKO-01)", 3, 0, 2],
+  ["Patna", "800001", "Bihar", "Patna Zero Mile Logistics Hub (PAT-01)", 3, 0, 3],
+  ["Kochi", "682001", "Kerala", "Kochi Kalamassery Gateway (COK-01)", 3, 0, 4],
+].forEach(([city, pincode, state, hub, days, pop, sort], idx) =>
+  insertCity.run(city, pincode, state, hub, days, pop, sort || idx + 1)
+);
+
+// Seed Dynamic Storefront Highlights
+const insertHighlight = db.prepare(
+  "INSERT INTO storefront_highlights (title, subtitle, icon_name, sort_order, active) VALUES (?, ?, ?, ?, 1)"
+);
+[
+  ["Open-Box Delivery", "Inspect high-value tech & appliances before sharing OTP", "shield", 1],
+  ["Zero-Fee EMIs & UPI", "Instant bank savings & Razorpay / SecurePay checkout", "credit-card", 2],
+  ["MitraAssured Sellers", "100% authentic products shipped from verified hubs", "award", 3],
+  ["Crown MitraCoins", "Earn Crown Coins on every order & unlock Priority Support", "coins", 4],
+].forEach(([t, s, icon, sort]) => insertHighlight.run(t, s, icon, sort));
+
+// Seed Dynamic Flight & Travel Routes
+const insertRoute = db.prepare(`
+  INSERT INTO travel_routes (code, origin, destination, airline, departure_time, arrival_time, cabin, price_inr, discount_text, seats_left, active)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+`);
+const r1 = insertRoute.run("6E-2041", "Kolkata (CCU)", "Bengaluru (BLR)", "IndiGo", "07:15 AM", "09:55 AM", "Economy", 4899, "Use MITRA500 for ₹500 Off", 14);
+insertRoute.run("AI-806", "New Delhi (DEL)", "Mumbai (BOM)", "Air India", "09:30 AM", "11:45 AM", "Economy", 5450, "10% Instant Crown Bank Off", 9);
+insertRoute.run("QP-1312", "Bengaluru (BLR)", "Hyderabad (HYD)", "Akasa Air", "01:20 PM", "02:35 PM", "Economy", 3299, "Zero Convenience Fee Today", 22);
+insertRoute.run("UK-871", "Mumbai (BOM)", "Goa (GOI)", "Air India", "04:10 PM", "05:25 PM", "Premium Economy", 4199, "Complimentary Meal Included", 7);
+insertRoute.run("6E-5218", "Kolkata (CCU)", "New Delhi (DEL)", "IndiGo", "06:45 PM", "09:10 PM", "Economy", 5120, "Up to 250 MitraCoins Back", 16);
+insertRoute.run("IX-2714", "Chennai (MAA)", "Kochi (COK)", "Air India Express", "08:05 PM", "09:20 PM", "Economy", 2899, "Festive Flash Fare", 11);
+
+// Seed Sample Flight Booking for Aarav
+db.prepare(`
+  INSERT INTO travel_bookings (pnr, user_id, route_id, traveller_name, traveller_count, total_inr, payment_ref, status)
+  VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMED')
+`).run("SMFLT92841", custId, Number(r1.lastInsertRowid), "Aarav Sharma", 1, 4899, "pay_sm_flt92841");
+
+// Seed Payment Transactions matching seeded prepaid orders
+const insertTx = db.prepare(`
+  INSERT INTO payment_transactions (gateway_order_id, gateway_payment_id, gateway_signature, provider, user_id, amount_inr, currency, method, status, order_number, metadata_json)
+  VALUES (?, ?, ?, ?, ?, ?, 'INR', ?, 'CAPTURED', ?, ?)
+`);
+const o1Total = Math.max(499, samplePhone.price - 500 + 5);
+const o2Total = Math.max(999, sampleLaptop.price - 2000 + 5);
+const o4Total = Math.max(499, sampleWatch.price - 200 + 5);
+insertTx.run("order_sm_12190101", "UPI-435499182734", "sig_verified_0101", "shopmitra_pg", custId, o1Total, "UPI", "SM202612190101", JSON.stringify({ vpa: "aarav@okaxis", channel: "UPI Intent" }));
+insertTx.run("order_sm_12190102", "CARD-VISA-9941", "sig_verified_0102", "shopmitra_pg", custId, o2Total, "CARD", "SM202612190102", JSON.stringify({ network: "VISA", last4: "4242" }));
+insertTx.run("order_sm_12150088", "NB-SBI-882104", "sig_verified_0088", "shopmitra_pg", custId, o4Total, "NETBANKING", "SM202612150088", JSON.stringify({ bank: "State Bank of India" }));
 
 db.exec("COMMIT;");
 

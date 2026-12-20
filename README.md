@@ -7,9 +7,10 @@ ShopMitra is a full-stack Indian e-commerce marketplace inspired by Flipkart's m
 - **Storefront & 3-Row Header**: Brand switcher (`ShopMitra` / `Travel`), live GPS + Indian pincode delivery location selector (Kolkata, Bengaluru, Mumbai, New Delhi, Hyderabad, Pune, Chennai, Ahmedabad), live product autocomplete, and 14-category navigation strip with subcategory mega-menus.
 - **3,570 INR Products Across 9 Categories & 34 Subcategories**: Minimum 105 items per subcategory stored in SQLite (`node:sqlite`), complete with brand/price/rating/MitraAssured/Open-Box filters, sorting, pagination, specifications, reviews, and Q&A.
 - **OTP & Role Authentication**: Mobile/Email 6-digit OTP verification + password authentication with per-user salted `scrypt` hashing (`crypto.scryptSync`) and SHA-256 hashed session tokens.
-- **4-Step Checkout & Payment Gateway**: Saved addresses, promo coupons (`MITRA500`, `CROWN10`, `FIRST200`, `FESTIVE15`), MitraCoins redemption, UPI, Cards (3DS modal), Net Banking, No-Cost EMI, Wallets, and COD confirmation code.
+- **4-Step Checkout & Real Payment Gateway**: Live database-backed promo coupons, MitraCoins redemption, plus dual-mode **Razorpay Standard Checkout** (`RAZORPAY_KEY_ID`/`RAZORPAY_KEY_SECRET`) and built-in HMAC-SHA256 **ShopMitra SecurePay Gateway** (`UPI` QR & VPA, Luhn-validated `CARD`/`EMI`, `NETBANKING`, `WALLET`), alongside 3-digit verified `COD` backed by `payment_transactions`.
+- **100% Dynamic Data Surfaces**: Live Indian pincode serviceability hubs (`/api/serviceability`), database-driven delivery cities & storefront highlights (`/api/storefront`), live review star-rating distribution histograms, persistent Recently Viewed shelf (`/api/products?slugs=...`), and live Flight Routes & PNR Booking (`/api/travel`).
 - **Customer Tracking & MitraKart Delivery Portal (`/orders` & `/delivery`)**: 8-stage shipment pipeline, chronological hub logs, printable GST invoice, and strict **Open-Box Delivery 4-digit OTP** verification (delivery executives never receive the customer's OBD OTP from the API).
-- **Seller Hub & Admin Portal (`/admin`)**: GMV KPIs, category/subcategory counts, order confirmation & rider assignment, 3,570+ catalog editor, coupon manager, and security audit log.
+- **Seller Hub & Admin Portal (`/admin`)**: GMV KPIs, proportional category & live INR revenue bars, subcategory counts, Payment Gateway transactions ledger, order confirmation & rider assignment, storefront banner/highlight toggles, 3,570+ catalog editor, coupon manager, and security audit log.
 
 ## Security Hardening
 

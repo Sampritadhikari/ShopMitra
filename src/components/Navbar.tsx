@@ -36,7 +36,13 @@ interface SuggestionItem {
   subcategory_slug: string;
 }
 
-const POPULAR_CITIES = [
+interface ServiceCityItem {
+  city: string;
+  pincode: string;
+  hub_name?: string;
+}
+
+const DEFAULT_CITIES: ServiceCityItem[] = [
   { city: "Kolkata", pincode: "700001" },
   { city: "Bengaluru", pincode: "560038" },
   { city: "Mumbai", pincode: "400051" },
@@ -75,6 +81,19 @@ export function Navbar() {
   const [detectingLoc, setDetectingLoc] = useState(false);
   const [detectedLoc, setDetectedLoc] = useState<{ city: string; pincode: string; locality?: string } | null>(null);
   const [locErr, setLocErr] = useState("");
+  const [popularCities, setPopularCities] = useState<ServiceCityItem[]>(DEFAULT_CITIES);
+
+  useEffect(() => {
+    if (!locModalOpen) return;
+    fetch("/api/storefront")
+      .then((r) => r.json())
+      .then((d) => {
+        if (Array.isArray(d.popularCities) && d.popularCities.length > 0) {
+          setPopularCities(d.popularCities);
+        }
+      })
+      .catch(() => {});
+  }, [locModalOpen]);
 
   const searchRef = useRef<HTMLDivElement>(null);
 
@@ -513,14 +532,28 @@ export function Navbar() {
               </div>
 
               <form
-                onSubmit={(e) => {
+                onSubmit={async (e) => {
                   e.preventDefault();
                   const clean = pinDraft.replace(/\D/g, "").slice(0, 6);
                   if (clean.length !== 6) {
-                    showToast("Enter a valid 6-digit pincode");
+                    showToast("Enter a valid 6-digit Indian pincode");
                     return;
                   }
-                  applyLocation(cityDraft.trim() || "India", clean);
+                  if (cityDraft.trim()) {
+                    applyLocation(cityDraft.trim(), clean);
+                    return;
+                  }
+                  try {
+                    const res = await fetch(`/api/serviceability?pincode=${clean}`);
+                    const data = await res.json();
+                    if (res.ok && data.serviceable) {
+                      applyLocation(data.city || "India", clean);
+                    } else {
+                      applyLocation("India", clean);
+                    }
+                  } catch {
+                    applyLocation("India", clean);
+                  }
                 }}
                 className="flex gap-2"
               >
@@ -529,7 +562,7 @@ export function Navbar() {
                   maxLength={6}
                   value={pinDraft}
                   onChange={(e) => setPinDraft(e.target.value)}
-                  placeholder="Enter Pincode (e.g. 560038)"
+                  placeholder="Enter Pincode (e.g. 700001)"
                   className="flex-1 border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
                 />
                 <input
@@ -547,9 +580,11 @@ export function Navbar() {
                 </button>
               </form>
               <div>
-                <div className="text-[11px] font-bold uppercase text-gray-500 mb-2">Popular Cities</div>
+                <div className="text-[11px] font-bold uppercase text-gray-500 mb-2">
+                  Popular Delivery Hubs (Live DB)
+                </div>
                 <div className="grid grid-cols-2 gap-2">
-                  {POPULAR_CITIES.map((c) => (
+                  {popularCities.map((c) => (
                     <button
                       key={c.pincode}
                       type="button"

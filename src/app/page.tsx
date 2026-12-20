@@ -4,19 +4,41 @@ import {
   ChevronRight,
   ShieldCheck,
   CreditCard,
-  PackageCheck,
-  Truck,
+  Award,
+  Coins,
   Sparkles,
 } from "lucide-react";
-import { getActiveBanners, getCategoriesWithSubs, queryProducts } from "@/lib/catalog";
+import {
+  getActiveBanners,
+  getActiveHighlights,
+  getCatalogSummaryStats,
+  getCategoriesWithSubs,
+  queryProducts,
+} from "@/lib/catalog";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { ProductCard } from "@/components/ProductCard";
+import { RecentlyViewedShelf } from "@/components/RecentlyViewedShelf";
 import { formatINR } from "@/lib/format";
 
 export const dynamic = "force-dynamic";
 
+function renderHighlightIcon(iconName: string) {
+  switch (iconName) {
+    case "credit-card":
+      return <CreditCard className="w-4 h-4" />;
+    case "award":
+      return <Award className="w-4 h-4" />;
+    case "coins":
+      return <Coins className="w-4 h-4" />;
+    default:
+      return <ShieldCheck className="w-4 h-4" />;
+  }
+}
+
 export default function HomePage() {
   const banners = getActiveBanners();
+  const highlights = getActiveHighlights();
+  const catalogStats = getCatalogSummaryStats();
   const categories = getCategoriesWithSubs();
 
   const smartphoneDeals = queryProducts({ subcategory: "smartphones", limit: 10 }).items;
@@ -31,44 +53,25 @@ export default function HomePage() {
       {/* Hero Carousel */}
       <HeroCarousel banners={banners} />
 
-      {/* Flipkart-style Bank Offer & Trust Bar */}
+      {/* Dynamic DB-Backed Bank Offer & Trust Bar */}
       <div className="bg-white rounded-[4px] border border-[#E2E8E5] px-4 py-3 grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-emerald-50 text-[#064E3B] flex items-center justify-center shrink-0">
-            <CreditCard className="w-4 h-4" />
+        {highlights.map((h, idx) => (
+          <div key={h.id} className="flex items-center gap-2.5">
+            <div
+              className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                idx % 2 === 0
+                  ? "bg-emerald-50 text-[#064E3B]"
+                  : "bg-amber-50 text-[#C68B28]"
+              }`}
+            >
+              {renderHighlightIcon(h.icon_name)}
+            </div>
+            <div>
+              <div className="font-bold text-gray-900">{h.title}</div>
+              <div className="text-[11px] text-gray-500">{h.subtitle}</div>
+            </div>
           </div>
-          <div>
-            <div className="font-bold text-gray-900">10% Instant Bank Discount</div>
-            <div className="text-[11px] text-gray-500">HDFC, ICICI, SBI & Axis Cards</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-amber-50 text-[#C68B28] flex items-center justify-center shrink-0">
-            <PackageCheck className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="font-bold text-gray-900">Open-Box Delivery</div>
-            <div className="text-[11px] text-gray-500">Inspect at doorstep before OTP</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-emerald-50 text-[#064E3B] flex items-center justify-center shrink-0">
-            <Truck className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="font-bold text-gray-900">MitraKart Express</div>
-            <div className="text-[11px] text-gray-500">Free Delivery on orders ₹499+</div>
-          </div>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-amber-50 text-[#C68B28] flex items-center justify-center shrink-0">
-            <ShieldCheck className="w-4 h-4" />
-          </div>
-          <div>
-            <div className="font-bold text-gray-900">MitraAssured Quality</div>
-            <div className="text-[11px] text-gray-500">3,360+ Genuine Branded Products</div>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Shelf 1: Best Deals on Smartphones */}
@@ -203,11 +206,11 @@ export default function HomePage() {
               <Sparkles className="w-5 h-5 text-[#C68B28]" /> Shop All Categories &amp; Subcategories
             </h2>
             <p className="text-xs text-gray-500">
-              Every category &amp; subcategory stocked with 105+ curated INR products
+              Every category &amp; subcategory stocked with {catalogStats.minSubcategoryCount}+ curated INR products
             </p>
           </div>
           <Link href="/search" className="text-xs font-bold text-[#064E3B] hover:underline">
-            Browse All 3,360+ Products →
+            Browse All {catalogStats.totalProducts.toLocaleString("en-IN")}+ Products →
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -249,6 +252,9 @@ export default function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Dynamic Recently Viewed / Crown Picks Shelf */}
+      <RecentlyViewedShelf />
 
       {/* Shelf 3: Mega Savings */}
       <section className="bg-white rounded-[4px] border border-[#E2E8E5] p-4">

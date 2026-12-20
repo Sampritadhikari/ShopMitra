@@ -1,21 +1,29 @@
 import React from "react";
 import Link from "next/link";
 import { ShieldCheck, Store, Truck, HelpCircle, Award } from "lucide-react";
+import type { CategoryRow } from "@/lib/catalog";
 
-export function Footer() {
+export function Footer({ categories = [] }: { categories?: CategoryRow[] }) {
+  const topCats = categories.slice(0, 5);
   return (
     <footer className="bg-[#0B1A16] text-gray-300 mt-12 border-t-2 border-[#C68B28]/40">
       <div className="max-w-[1440px] mx-auto px-6 py-11 grid grid-cols-2 md:grid-cols-6 gap-8 text-xs">
         <div>
           <h4 className="text-[#9CA3AF] font-semibold uppercase tracking-wider mb-3 text-[11px]">
-            About
+            Shop Categories
           </h4>
           <ul className="space-y-2 text-gray-200">
-            <li><Link href="/search" className="hover:underline">Contact Us</Link></li>
-            <li><Link href="/search" className="hover:underline">About ShopMitra</Link></li>
-            <li><Link href="/search" className="hover:underline">Careers</Link></li>
-            <li><Link href="/search" className="hover:underline">ShopMitra Stories</Link></li>
-            <li><Link href="/admin" className="hover:underline text-[#E5C158]">Seller Hub Portal</Link></li>
+            {topCats.length > 0 ? (
+              topCats.map((cat) => (
+                <li key={cat.slug}>
+                  <Link href={`/category/${cat.slug}`} className="hover:underline">
+                    {cat.name}
+                  </Link>
+                </li>
+              ))
+            ) : (
+              <li><Link href="/search" className="hover:underline">All Categories</Link></li>
+            )}
           </ul>
         </div>
 
@@ -107,7 +115,7 @@ export function Footer() {
           <div className="flex items-center gap-3 text-[11px]">
             <span className="text-gray-400">&copy; 2026 ShopMitra.in</span>
             <div className="flex items-center gap-1.5">
-              {["UPI", "RuPay", "VISA", "MasterCard", "NetBanking", "COD"].map((badge) => (
+              {["Razorpay", "SecurePay", "UPI", "RuPay", "VISA", "MasterCard", "COD"].map((badge) => (
                 <span
                   key={badge}
                   className="px-2 py-0.5 rounded bg-white/10 text-gray-200 font-semibold border border-white/10"
