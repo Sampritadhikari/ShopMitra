@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import QRCode from "qrcode";
 import {
   CheckCircle2,
   Clock,
@@ -28,6 +29,7 @@ export interface GatewaySessionData {
   prefill?: { name: string; email: string; contact: string };
   sessionToken?: string;
   upiUri?: string;
+  upiVpa?: string;
   expiresInSec?: number;
 }
 
@@ -68,42 +70,26 @@ declare global {
   }
 }
 
-// Deterministic decorative matrix derived from the live UPI Intent URI so the QR encodes a unique session fingerprint
-function buildQrMatrix(seedStr: string): boolean[][] {
-  const size = 21;
-  const grid: boolean[][] = Array.from({ length: size }, () => Array(size).fill(false));
+// Generates an authentic ISO/IEC 18004 QR Code vector path (with Reed-Solomon ECC & 4-module quiet zone)
+function buildScannableQrSvgData(payload: string): { totalSize: number; pathData: string } | null {
+  try {
+    const qr = QRCode.create(payload, { errorCorrectionLevel: "M" });
+    const size = qr.modules.size;
+    const margin = 4;
+    const totalSize = size + margin * 2;
+    const parts: string[] = [];
 
-  const drawFinder = (r0: number, c0: number) => {
-    for (let r = 0; r < 7; r++) {
-      for (let c = 0; c < 7; c++) {
-        const edge = r === 0 || r === 6 || c === 0 || c === 6;
-        const inner = r >= 2 && r <= 4 && c >= 2 && c <= 4;
-        grid[r0 + r][c0 + c] = edge || inner;
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        if (qr.modules.get(r, c)) {
+          parts.push(`M${c + margin},${r + margin}h1v1h-1z`);
+        }
       }
     }
-  };
-  drawFinder(0, 0);
-  drawFinder(0, size - 7);
-  drawFinder(size - 7, 0);
-
-  let hash = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    hash ^= seedStr.charCodeAt(i);
-    hash = Math.imul(hash, 16777619);
+    return { totalSize, pathData: parts.join("") };
+  } catch {
+    return null;
   }
-
-  for (let r = 0; r < size; r++) {
-    for (let c = 0; c < size; c++) {
-      const inTopLeft = r < 8 && c < 8;
-      const inTopRight = r < 8 && c >= size - 8;
-      const inBotLeft = r >= size - 8 && c < 8;
-      if (inTopLeft || inTopRight || inBotLeft) continue;
-      hash ^= (r * 31 + c * 17) & 0xff;
-      hash = Math.imul(hash, 16777619);
-      grid[r][c] = (hash & 1) === 1;
-    }
-  }
-  return grid;
 }
 
 export function PaymentGatewayModal({
@@ -226,10 +212,14 @@ export function PaymentGatewayModal({
     };
   }, [open, session, onClose, onSuccess]);
 
-  const qrMatrix = useMemo(
-    () => buildQrMatrix(session?.upiUri || session?.orderId || "shopmitra"),
-    [session?.upiUri, session?.orderId]
-  );
+  const qrSvgData = useMemo(() => {
+    const payload =
+      session?.upiUri ||
+      `upi://pay?pa=${session?.upiVpa || "shopmitra.pg@icici"}&pn=ShopMitra%20Retail&tr=${encodeURIComponent(
+        session?.orderId || "shopmitra"
+      )}&am=${session?.amountInr || 1}.00&cu=INR`;
+    return buildScannableQrSvgData(payload);
+  }, [session?.upiUri, session?.upiVpa, session?.orderId, session?.amountInr]);
 
   if (!open || !session) return null;
 
@@ -372,21 +362,34 @@ export function PaymentGatewayModal({
               </div>
 
               {upiMode === "qr" ? (
-                <div className="flex flex-col items-center gap-2 p-3 rounded bg-gray-50 border border-gray-200">
-                  <svg viewBox="0 0 21 21" className="w-32 h-32 bg-white p-2 rounded border border-gray-200">
-                    {qrMatrix.map((row, r) =>
-                      row.map((on, c) =>
-                        on ? <rect key={`${r}-${c}`} x={c} y={r} width={1} height={1} fill="#064E3B" /> : null
-                      )
-                    )}
-                  </svg>
+                <div className="flex flex-col items-center gap-2 p-3.5 rounded bg-gray-50 border border-gray-200">
+                  {qrSvgData && (
+                    <div className="bg-white p-2 rounded-md border border-gray-200 shadow-xs">
+                      <svg
+                        viewBox={`0 0 ${qrSvgData.totalSize} ${qrSvgData.totalSize}`}
+                        shapeRendering="crispEdges"
+                        role="img"
+                        aria-label={`UPI Payment QR Code for ₹${session.amountInr}`}
+                        className="w-40 h-40 block"
+                      >
+                        <rect width={qrSvgData.totalSize} height={qrSvgData.totalSize} fill="#FFFFFF" />
+                        <path d={qrSvgData.pathData} fill="#052E24" />
+                      </svg>
+                    </div>
+                  )}
                   <div className="text-[11px] font-semibold text-gray-700 text-center">
-                    Scan using GPay, PhonePe, Paytm or BHIM ({initialDetails?.upiApp || "UPI App"})
+                    Scan with Google Pay, PhonePe, Paytm or BHIM ({initialDetails?.upiApp || "Any UPI App"})
+                  </div>
+                  <div className="text-[10px] font-mono text-gray-500 text-center break-all px-2">
+                    pa={session.upiVpa || "shopmitra.pg@icici"} • am={session.amountInr}.00 INR • Real UPI QR
                   </div>
                   {session.upiUri && (
-                    <div className="text-[10px] font-mono text-gray-400 truncate max-w-full px-2">
-                      pa=shopmitra.pg@icici • am={session.amountInr}.00 INR
-                    </div>
+                    <a
+                      href={session.upiUri}
+                      className="text-[11px] font-bold text-[#064E3B] hover:underline"
+                    >
+                      Tap to Open Installed UPI App →
+                    </a>
                   )}
                 </div>
               ) : (

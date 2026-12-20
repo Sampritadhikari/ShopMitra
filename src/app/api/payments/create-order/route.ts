@@ -135,9 +135,13 @@ export async function POST(req: NextRequest) {
 
   const gatewayOrderId = `order_sm_${crypto.randomBytes(6).toString("hex")}`;
   const sessionToken = createGatewaySessionToken(gatewayOrderId, user.id, totalAmount, method, "shopmitra_pg", metadata);
-  const upiUri = `upi://pay?pa=shopmitra.pg@icici&pn=ShopMitra%20Retail&tr=${encodeURIComponent(
-    gatewayOrderId
-  )}&tn=${encodeURIComponent(mode === "travel" ? "ShopMitra Flight Booking" : "ShopMitra Order")}&am=${totalAmount}.00&cu=INR`;
+  const merchantUpiVpa = (process.env.MERCHANT_UPI_VPA || process.env.NEXT_PUBLIC_MERCHANT_UPI_VPA || "shopmitra.pg@icici").trim();
+  const merchantPayeeName = (process.env.MERCHANT_UPI_NAME || "ShopMitra Retail").trim();
+  const upiUri = `upi://pay?pa=${encodeURIComponent(merchantUpiVpa)}&pn=${encodeURIComponent(
+    merchantPayeeName
+  )}&tr=${encodeURIComponent(gatewayOrderId)}&tn=${encodeURIComponent(
+    mode === "travel" ? "ShopMitra Flight Booking" : "ShopMitra Order"
+  )}&am=${totalAmount.toFixed(2)}&cu=INR`;
 
   db.prepare(
     `INSERT INTO payment_transactions (gateway_order_id, provider, user_id, amount_inr, currency, method, status, metadata_json)
@@ -155,6 +159,7 @@ export async function POST(req: NextRequest) {
     currency: "INR",
     sessionToken,
     upiUri,
+    upiVpa: merchantUpiVpa,
     expiresInSec: 600,
     merchantName: "ShopMitra Retail Pvt Ltd",
   });
