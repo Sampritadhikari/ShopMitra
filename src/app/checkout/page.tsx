@@ -72,12 +72,13 @@ function CheckoutContent() {
   const buyNowVariant = searchParams.get("variant") || "Standard";
   const buyNowQty = Number(searchParams.get("qty") || "1");
 
-  const { user, addresses, cartItems, setAuthModalOpen, applyAuthData, refreshAll, showToast } = useShop();
+  const { user, addresses, cartItems, setAuthModalOpen, applyAuthData, upsertAddress, refreshAll, showToast } = useShop();
   const [quickSigningIn, setQuickSigningIn] = useState(false);
 
   const [buyNowProduct, setBuyNowProduct] = useState<ProductRow | null>(null);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(2);
   const [selectedAddressId, setSelectedAddressId] = useState<number | null>(null);
+  const [selectedAddrSnapshot, setSelectedAddrSnapshot] = useState<AddressUI | null>(null);
   const [showAddAddress, setShowAddAddress] = useState(false);
 
   // New Address Form
@@ -251,10 +252,14 @@ function CheckoutContent() {
     });
     const data = await res.json();
     if (!res.ok) {
+      if (res.status === 401) {
+        setAuthModalOpen(true);
+      }
       showToast(data.error || "Invalid address details");
       return;
     }
-    await refreshAll();
+    upsertAddress(data.address);
+    setSelectedAddrSnapshot(data.address);
     setSelectedAddressId(data.address.id);
     setShowAddAddress(false);
     setStep(3);
@@ -290,21 +295,25 @@ function CheckoutContent() {
       setAuthModalOpen(true);
       return;
     }
-    if (!selectedAddressId && addresses.length === 0) {
-      showToast("Please add a delivery address");
+    const selectedAddr =
+      addresses.find((a) => a.id === (selectedAddressId || addresses[0]?.id)) ||
+      addresses[0] ||
+      selectedAddrSnapshot;
+
+    if (!selectedAddr) {
+      showToast("Please save or select a delivery address");
       setStep(2);
       return;
     }
 
     setPlacing(true);
     try {
-      const selectedAddr = addresses.find((a) => a.id === (selectedAddressId || addresses[0]?.id)) || addresses[0];
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          addressId: selectedAddr?.id,
-          addressProof: selectedAddr?.address_proof || "",
+          addressId: selectedAddr.id,
+          addressProof: selectedAddr.address_proof || "",
           buyNowItem: buyNowProduct
             ? { productId: buyNowProduct.id, variant: buyNowVariant, quantity: buyNowQty }
             : null,
@@ -338,6 +347,15 @@ function CheckoutContent() {
   const initiatePayment = async () => {
     if (!user) {
       setAuthModalOpen(true);
+      return;
+    }
+    const selectedAddr =
+      addresses.find((a) => a.id === (selectedAddressId || addresses[0]?.id)) ||
+      addresses[0] ||
+      selectedAddrSnapshot;
+    if (!selectedAddr) {
+      showToast("Please save or select a valid delivery address first");
+      setStep(2);
       return;
     }
     if (payMethod === "COD") {

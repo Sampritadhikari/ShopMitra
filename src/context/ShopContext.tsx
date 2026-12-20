@@ -35,6 +35,7 @@ export interface CartSummaryUI {
 
 export interface AddressUI {
   id: number;
+  user_id?: number;
   full_name: string;
   phone: string;
   pincode: string;
@@ -63,6 +64,7 @@ interface ShopContextValue {
     addresses?: AddressUI[];
     wishlistIds?: number[];
   }) => void;
+  upsertAddress: (addr: AddressUI) => void;
   refreshAll: () => Promise<void>;
   addToCart: (productId: number, variant?: string, qty?: number) => Promise<boolean>;
   updateCartQty: (productId: number, variant: string, quantity: number) => Promise<void>;
@@ -120,23 +122,66 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const applyAuthData = useCallback(
     (authData: { user?: AuthUser | null; addresses?: AddressUI[]; wishlistIds?: number[] }) => {
       if (authData.user !== undefined) setUser(authData.user || null);
-      if (Array.isArray(authData.addresses)) {
-        setAddresses(authData.addresses);
+      const effectiveUserId = authData.user !== undefined ? authData.user?.id : user?.id;
+
+      if (authData.user === null) {
+        setAddresses([]);
+      } else if (Array.isArray(authData.addresses)) {
+        let merged = [...authData.addresses];
+        if (typeof window !== "undefined" && effectiveUserId) {
+          try {
+            const rawCached = localStorage.getItem(`shopmitra_addrs_${effectiveUserId}`);
+            if (rawCached) {
+              const cached: AddressUI[] = JSON.parse(rawCached);
+              if (Array.isArray(cached)) {
+                const seenIds = new Set(merged.map((a) => a.id));
+                for (const c of cached) {
+                  if (c && c.id && c.address_proof && !seenIds.has(c.id)) {
+                    merged.unshift(c);
+                    seenIds.add(c.id);
+                  }
+                }
+              }
+            }
+          } catch {
+            /* ignore */
+          }
+        }
+        setAddresses(merged);
         if (
-          authData.addresses.length > 0 &&
+          merged.length > 0 &&
           typeof window !== "undefined" &&
           !localStorage.getItem("shopmitra_location")
         ) {
-          setPincode(authData.addresses[0].pincode);
+          setPincode(merged[0].pincode);
           setDeliveryLocationState({
-            city: authData.addresses[0].city,
-            pincode: authData.addresses[0].pincode,
+            city: merged[0].city,
+            pincode: merged[0].pincode,
           });
         }
       }
       if (Array.isArray(authData.wishlistIds)) setWishlistIds(authData.wishlistIds);
     },
-    []
+    [user?.id]
+  );
+
+  const upsertAddress = useCallback(
+    (addr: AddressUI) => {
+      const uid = addr.user_id || user?.id;
+      setAddresses((prev) => {
+        const next = [addr, ...prev.filter((a) => a.id !== addr.id)];
+        if (typeof window !== "undefined" && uid) {
+          try {
+            const withProof = next.filter((a) => a.address_proof).slice(0, 10);
+            localStorage.setItem(`shopmitra_addrs_${uid}`, JSON.stringify(withProof));
+          } catch {
+            /* ignore */
+          }
+        }
+        return next;
+      });
+    },
+    [user?.id]
   );
 
   const refreshAll = useCallback(async () => {
@@ -269,6 +314,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         toast,
         showToast,
         applyAuthData,
+        upsertAddress,
         refreshAll,
         addToCart,
         updateCartQty,
