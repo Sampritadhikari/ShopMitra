@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth";
+import { createAddressProofToken, getSessionUser } from "@/lib/auth";
 import { assertSameOrigin, sanitizeText } from "@/lib/security";
 
 export async function GET() {
@@ -9,7 +9,14 @@ export async function GET() {
   const db = getDb();
   const addresses = db
     .prepare("SELECT * FROM addresses WHERE user_id = ? ORDER BY is_default DESC, id DESC")
-    .all(user.id);
+    .all(user.id)
+    .map((r) => {
+      const plain = { ...(r as Record<string, unknown>) };
+      return {
+        ...plain,
+        address_proof: createAddressProofToken(user.id, Number(plain.id), plain),
+      };
+    });
   return NextResponse.json({ addresses });
 }
 
@@ -47,7 +54,11 @@ export async function POST(req: NextRequest) {
     )
     .run(user.id, fullName, phone, pincode, locality || city, addressLine, city, state, landmark, addressType);
 
-  const address = db.prepare("SELECT * FROM addresses WHERE id = ?").get(Number(res.lastInsertRowid));
+  const addressRaw = db.prepare("SELECT * FROM addresses WHERE id = ?").get(Number(res.lastInsertRowid)) as Record<string, unknown>;
+  const address = {
+    ...addressRaw,
+    address_proof: createAddressProofToken(user.id, Number(addressRaw.id), addressRaw),
+  };
   return NextResponse.json({ address }, { status: 201 });
 }
 

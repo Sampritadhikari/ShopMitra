@@ -109,6 +109,7 @@ export async function POST(req: NextRequest) {
       ).run(rpData.id, user.id, totalAmount, method, JSON.stringify(metadata));
 
       logSecurityAudit("PAYMENT_ORDER_CREATED", user.id, rpData.id, ip, `provider=razorpay;amount=${totalAmount}`);
+      const sessionToken = createGatewaySessionToken(rpData.id, user.id, totalAmount, method, "razorpay", metadata);
 
       return NextResponse.json({
         ok: true,
@@ -118,6 +119,7 @@ export async function POST(req: NextRequest) {
         amountInr: totalAmount,
         amountPaise: totalAmount * 100,
         currency: "INR",
+        sessionToken,
         merchantName: "ShopMitra Retail Pvt Ltd",
         prefill: {
           name: user.name,
@@ -132,7 +134,7 @@ export async function POST(req: NextRequest) {
   }
 
   const gatewayOrderId = `order_sm_${crypto.randomBytes(6).toString("hex")}`;
-  const sessionToken = createGatewaySessionToken(gatewayOrderId, user.id, totalAmount);
+  const sessionToken = createGatewaySessionToken(gatewayOrderId, user.id, totalAmount, method, "shopmitra_pg", metadata);
   const upiUri = `upi://pay?pa=shopmitra.pg@icici&pn=ShopMitra%20Retail&tr=${encodeURIComponent(
     gatewayOrderId
   )}&tn=${encodeURIComponent(mode === "travel" ? "ShopMitra Flight Booking" : "ShopMitra Order")}&am=${totalAmount}.00&cu=INR`;

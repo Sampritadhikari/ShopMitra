@@ -45,6 +45,7 @@ export interface AddressUI {
   landmark: string;
   address_type: string;
   is_default: number;
+  address_proof?: string;
 }
 
 interface ShopContextValue {
@@ -57,6 +58,11 @@ interface ShopContextValue {
   setAuthModalOpen: (v: boolean) => void;
   toast: string | null;
   showToast: (msg: string) => void;
+  applyAuthData: (data: {
+    user?: AuthUser | null;
+    addresses?: AddressUI[];
+    wishlistIds?: number[];
+  }) => void;
   refreshAll: () => Promise<void>;
   addToCart: (productId: number, variant?: string, qty?: number) => Promise<boolean>;
   updateCartQty: (productId: number, variant: string, quantity: number) => Promise<void>;
@@ -111,6 +117,28 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }, 3200);
   }, []);
 
+  const applyAuthData = useCallback(
+    (authData: { user?: AuthUser | null; addresses?: AddressUI[]; wishlistIds?: number[] }) => {
+      if (authData.user !== undefined) setUser(authData.user || null);
+      if (Array.isArray(authData.addresses)) {
+        setAddresses(authData.addresses);
+        if (
+          authData.addresses.length > 0 &&
+          typeof window !== "undefined" &&
+          !localStorage.getItem("shopmitra_location")
+        ) {
+          setPincode(authData.addresses[0].pincode);
+          setDeliveryLocationState({
+            city: authData.addresses[0].city,
+            pincode: authData.addresses[0].pincode,
+          });
+        }
+      }
+      if (Array.isArray(authData.wishlistIds)) setWishlistIds(authData.wishlistIds);
+    },
+    []
+  );
+
   const refreshAll = useCallback(async () => {
     try {
       const [authRes, cartRes] = await Promise.all([
@@ -119,16 +147,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       ]);
       if (authRes.ok) {
         const authData = await authRes.json();
-        setUser(authData.user || null);
-        setAddresses(authData.addresses || []);
-        setWishlistIds(authData.wishlistIds || []);
-        if (authData.addresses?.length > 0 && typeof window !== "undefined" && !localStorage.getItem("shopmitra_location")) {
-          setPincode(authData.addresses[0].pincode);
-          setDeliveryLocationState({
-            city: authData.addresses[0].city,
-            pincode: authData.addresses[0].pincode,
-          });
-        }
+        applyAuthData(authData);
       }
       if (cartRes.ok) {
         const cartData = await cartRes.json();
@@ -138,7 +157,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {
       console.error("Failed refreshing shop state", e);
     }
-  }, []);
+  }, [applyAuthData]);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -249,6 +268,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setAuthModalOpen,
         toast,
         showToast,
+        applyAuthData,
         refreshAll,
         addToCart,
         updateCartQty,

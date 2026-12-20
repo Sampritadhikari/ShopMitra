@@ -137,6 +137,7 @@ export default function TravelPage() {
         travellerCount: paxCount,
         gatewayOrderId: verified.gatewayOrderId,
         gatewayPaymentId: verified.gatewayPaymentId,
+        verificationProof: verified.verificationProof || "",
       }),
     });
     const data = await res.json();

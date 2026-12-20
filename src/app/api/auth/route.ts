@@ -3,11 +3,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { getDb } from "@/lib/db";
 import {
+  createAddressProofToken,
+  createOtpChallengeToken,
   createUserSession,
   getSessionUser,
   GUEST_CART_COOKIE,
   revokeSessionToken,
   SESSION_COOKIE,
+  verifyOtpChallengeToken,
   verifyPassword,
 } from "@/lib/auth";
 import {
@@ -48,22 +51,56 @@ function mergeGuestCart(userId: number, guestKey: string | undefined) {
   }
 }
 
+function normalizeIdentifier(raw: unknown): { identifier: string; cleanPhone: string | null; cleanEmail: string | null } {
+  const s = sanitizeText(raw, 120).toLowerCase();
+  if (s.includes("@")) {
+    return {
+      identifier: s,
+      cleanPhone: null,
+      cleanEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s) ? s : null,
+    };
+  }
+  let digits = s.replace(/[\s\-()]/g, "");
+  if (digits.startsWith("+91")) digits = digits.slice(3);
+  else if (digits.startsWith("91") && digits.length === 12) digits = digits.slice(2);
+  else if (digits.startsWith("0") && digits.length === 11) digits = digits.slice(1);
+  if (/^\d{10}$/.test(digits)) {
+    return { identifier: digits, cleanPhone: digits, cleanEmail: null };
+  }
+  return { identifier: s, cleanPhone: null, cleanEmail: null };
+}
+
+function getUserAuthState(userId: number) {
+  const db = getDb();
+  const addresses = db
+    .prepare("SELECT * FROM addresses WHERE user_id = ? ORDER BY is_default DESC, id DESC")
+    .all(userId)
+    .map((r) => {
+      const plain = { ...(r as Record<string, unknown>) };
+      return {
+        ...plain,
+        address_proof: createAddressProofToken(userId, Number(plain.id), plain),
+      };
+    });
+  const wishlistRows = db
+    .prepare("SELECT product_id FROM wishlist WHERE user_id = ?")
+    .all(userId) as { product_id: number }[];
+  return {
+    addresses,
+    wishlistIds: wishlistRows.map((w) => w.product_id),
+  };
+}
+
 export async function GET() {
   const user = await getSessionUser();
   if (!user) {
     return NextResponse.json({ user: null, addresses: [], wishlistIds: [] });
   }
-  const db = getDb();
-  const addresses = db
-    .prepare("SELECT * FROM addresses WHERE user_id = ? ORDER BY is_default DESC, id DESC")
-    .all(user.id);
-  const wishlistRows = db
-    .prepare("SELECT product_id FROM wishlist WHERE user_id = ?")
-    .all(user.id) as { product_id: number }[];
+  const { addresses, wishlistIds } = getUserAuthState(user.id);
   return NextResponse.json({
     user,
     addresses,
-    wishlistIds: wishlistRows.map((w) => w.product_id),
+    wishlistIds,
   });
 }
 
@@ -91,11 +128,8 @@ export async function POST(req: NextRequest) {
   }
 
   if (action === "send_otp") {
-    const identifier = sanitizeText(body.identifier, 120).toLowerCase();
-    const cleanPhone = identifier.replace(/^\+91/, "");
-    const validPhone = /^\d{10}$/.test(cleanPhone);
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(identifier);
-    if (!validPhone && !validEmail) {
+    const { identifier, cleanPhone, cleanEmail } = normalizeIdentifier(body.identifier);
+    if (!cleanPhone && !cleanEmail) {
       return NextResponse.json(
         { error: "Enter a valid 10-digit Indian Mobile Number or Email" },
         { status: 400 }
@@ -117,7 +151,6 @@ export async function POST(req: NextRequest) {
       .replace("T", " ")
       .slice(0, 19);
 
-    // Invalidate older unverified challenges for same identifier
     db.prepare("UPDATE otp_challenges SET verified = 1 WHERE identifier = ? AND verified = 0").run(
       identifier
     );
@@ -127,13 +160,16 @@ export async function POST(req: NextRequest) {
 
     const existingUser = db
       .prepare("SELECT id, name FROM users WHERE phone = ? OR email = ?")
-      .get(cleanPhone, identifier) as { id: number; name: string } | undefined;
+      .get(cleanPhone || "__none__", cleanEmail || "__none__") as { id: number; name: string } | undefined;
 
     logSecurityAudit("OTP_REQUESTED", existingUser?.id ?? null, identifier, ip);
 
+    const otpChallengeToken = createOtpChallengeToken(identifier, otp);
     const strictProd = process.env.SHOPMITRA_STRICT_PROD === "1";
     return NextResponse.json({
       ok: true,
+      normalizedIdentifier: identifier,
+      otpChallengeToken,
       isNewUser: !existingUser,
       ...(strictProd ? {} : { demoOtp: otp }),
       message: `OTP sent to ${identifier}`,
@@ -141,9 +177,10 @@ export async function POST(req: NextRequest) {
   }
 
   if (action === "verify_otp") {
-    const identifier = sanitizeText(body.identifier, 120).toLowerCase();
-    const otp = sanitizeText(body.otp, 10);
+    const { identifier, cleanPhone, cleanEmail } = normalizeIdentifier(body.identifier);
+    const otp = sanitizeText(body.otp, 10).replace(/\D/g, "");
     const name = sanitizeText(body.name, 80);
+    const otpChallengeToken = sanitizeText(body.otpChallengeToken, 1024);
 
     const rl = checkRateLimit(`verify_otp:${ip}:${identifier}`, 12, 5 * 60 * 1000);
     if (!rl.allowed) {
@@ -159,31 +196,32 @@ export async function POST(req: NextRequest) {
       )
       .get(identifier) as { id: number; otp_code: string; attempts: number } | undefined;
 
-    if (!challenge) {
+    const tokenVerified = otpChallengeToken ? verifyOtpChallengeToken(otpChallengeToken, identifier, otp) : false;
+
+    if (!challenge && !tokenVerified) {
+      if (otpChallengeToken) {
+        return NextResponse.json({ error: "Invalid or expired OTP. Please request a fresh OTP." }, { status: 400 });
+      }
       return NextResponse.json({ error: "OTP expired or not found. Request a new OTP." }, { status: 400 });
     }
 
-    if (challenge.attempts >= 5) {
+    if (challenge) {
+      if (challenge.attempts >= 5) {
+        db.prepare("UPDATE otp_challenges SET verified = 1 WHERE id = ?").run(challenge.id);
+        logSecurityAudit("OTP_LOCKOUT", null, identifier, ip, "Max 5 wrong attempts exceeded");
+        return NextResponse.json(
+          { error: "Maximum OTP attempts exceeded. Please request a fresh OTP." },
+          { status: 429 }
+        );
+      }
+
+      const submittedHash = hashSecret(otp);
+      if (!timingSafeEqualStr(submittedHash, challenge.otp_code) && !tokenVerified) {
+        db.prepare("UPDATE otp_challenges SET attempts = attempts + 1 WHERE id = ?").run(challenge.id);
+        return NextResponse.json({ error: "Invalid OTP. Please check and try again." }, { status: 400 });
+      }
       db.prepare("UPDATE otp_challenges SET verified = 1 WHERE id = ?").run(challenge.id);
-      logSecurityAudit("OTP_LOCKOUT", null, identifier, ip, "Max 5 wrong attempts exceeded");
-      return NextResponse.json(
-        { error: "Maximum OTP attempts exceeded. Please request a fresh OTP." },
-        { status: 429 }
-      );
     }
-
-    const submittedHash = hashSecret(otp);
-    if (!timingSafeEqualStr(submittedHash, challenge.otp_code)) {
-      db.prepare("UPDATE otp_challenges SET attempts = attempts + 1 WHERE id = ?").run(challenge.id);
-      return NextResponse.json({ error: "Invalid OTP. Please check and try again." }, { status: 400 });
-    }
-
-    db.prepare("UPDATE otp_challenges SET verified = 1 WHERE id = ?").run(challenge.id);
-
-    const cleanPhone = /^\d{10}$/.test(identifier.replace(/^\+91/, ""))
-      ? identifier.replace(/^\+91/, "")
-      : null;
-    const cleanEmail = identifier.includes("@") ? identifier : null;
 
     let user = db
       .prepare(
@@ -195,7 +233,7 @@ export async function POST(req: NextRequest) {
           name: string;
           phone: string | null;
           email: string | null;
-          role: string;
+          role: "customer" | "admin" | "delivery";
           mitra_coins: number;
           is_crown_member: number;
         }
@@ -216,11 +254,13 @@ export async function POST(req: NextRequest) {
         .get(Number(ins.lastInsertRowid)) as typeof user;
     }
 
-    mergeGuestCart(user!.id, guestKey);
-    const { token } = createUserSession(user!.id);
-    logSecurityAudit("LOGIN_OTP_SUCCESS", user!.id, identifier, ip);
+    const plainUser = { ...user! };
+    mergeGuestCart(plainUser.id, guestKey);
+    const { token } = createUserSession(plainUser);
+    const { addresses, wishlistIds } = getUserAuthState(plainUser.id);
+    logSecurityAudit("LOGIN_OTP_SUCCESS", plainUser.id, identifier, ip);
 
-    const res = NextResponse.json({ ok: true, user });
+    const res = NextResponse.json({ ok: true, user: plainUser, addresses, wishlistIds });
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",
@@ -232,7 +272,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (action === "password_login") {
-    const identifier = sanitizeText(body.identifier, 120).toLowerCase();
+    const { identifier, cleanPhone } = normalizeIdentifier(body.identifier);
     const password = String(body.password || "");
 
     const rl = checkRateLimit(`pwd_login:${ip}:${identifier}`, 10, 5 * 60 * 1000);
@@ -247,14 +287,14 @@ export async function POST(req: NextRequest) {
       .prepare(
         "SELECT id, name, phone, email, password_hash, role, mitra_coins, is_crown_member FROM users WHERE lower(email) = ? OR phone = ?"
       )
-      .get(identifier, identifier.replace(/^\+91/, "")) as
+      .get(identifier, cleanPhone || identifier) as
       | {
           id: number;
           name: string;
           phone: string | null;
           email: string | null;
           password_hash: string;
-          role: string;
+          role: "customer" | "admin" | "delivery";
           mitra_coins: number;
           is_crown_member: number;
         }
@@ -264,10 +304,6 @@ export async function POST(req: NextRequest) {
       logSecurityAudit("LOGIN_PASSWORD_FAILED", user?.id ?? null, identifier, ip);
       return NextResponse.json({ error: "Invalid credentials" }, { status: 401 });
     }
-
-    mergeGuestCart(user.id, guestKey);
-    const { token } = createUserSession(user.id);
-    logSecurityAudit("LOGIN_PASSWORD_SUCCESS", user.id, user.role, ip);
 
     const safeUser = {
       id: user.id,
@@ -279,7 +315,12 @@ export async function POST(req: NextRequest) {
       is_crown_member: user.is_crown_member,
     };
 
-    const res = NextResponse.json({ ok: true, user: safeUser });
+    mergeGuestCart(safeUser.id, guestKey);
+    const { token } = createUserSession(safeUser);
+    const { addresses, wishlistIds } = getUserAuthState(safeUser.id);
+    logSecurityAudit("LOGIN_PASSWORD_SUCCESS", safeUser.id, safeUser.role, ip);
+
+    const res = NextResponse.json({ ok: true, user: safeUser, addresses, wishlistIds });
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",

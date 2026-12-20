@@ -70,7 +70,8 @@ function CheckoutContent() {
   const buyNowVariant = searchParams.get("variant") || "Standard";
   const buyNowQty = Number(searchParams.get("qty") || "1");
 
-  const { user, addresses, cartItems, setAuthModalOpen, refreshAll, showToast } = useShop();
+  const { user, addresses, cartItems, setAuthModalOpen, applyAuthData, refreshAll, showToast } = useShop();
+  const [quickSigningIn, setQuickSigningIn] = useState(false);
 
   const [buyNowProduct, setBuyNowProduct] = useState<ProductRow | null>(null);
   const [step, setStep] = useState<1 | 2 | 3 | 4>(2);
@@ -275,11 +276,13 @@ function CheckoutContent() {
 
     setPlacing(true);
     try {
+      const selectedAddr = addresses.find((a) => a.id === (selectedAddressId || addresses[0]?.id)) || addresses[0];
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          addressId: selectedAddressId || addresses[0]?.id,
+          addressId: selectedAddr?.id,
+          addressProof: selectedAddr?.address_proof || "",
           buyNowItem: buyNowProduct
             ? { productId: buyNowProduct.id, variant: buyNowVariant, quantity: buyNowQty }
             : null,
@@ -288,6 +291,7 @@ function CheckoutContent() {
           paymentMethod: payMethod,
           gatewayOrderId: verifiedPayment?.gatewayOrderId || "",
           gatewayPaymentId: verifiedPayment?.gatewayPaymentId || "",
+          verificationProof: verifiedPayment?.verificationProof || "",
         }),
       });
       const data = await res.json();
@@ -487,24 +491,59 @@ function CheckoutContent() {
               </div>
               {!user && (
                 <button
+                  type="button"
                   onClick={() => setAuthModalOpen(true)}
-                  className="px-4 py-1.5 rounded bg-[#C68B28] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-1.5 rounded bg-[#C68B28] hover:bg-[#B0791E] text-white text-xs font-bold cursor-pointer"
                 >
                   Login / OTP
                 </button>
               )}
             </div>
             {step === 1 && !user && (
-              <div className="p-5 flex items-center justify-between gap-4">
+              <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-sm text-gray-600">
-                  Please log in with Mobile/Email OTP or a demo role to continue checkout.
+                  Please log in with Mobile/Email OTP or use 1-Click Customer Sign-In to continue checkout.
                 </p>
-                <button
-                  onClick={() => setAuthModalOpen(true)}
-                  className="px-6 py-2.5 rounded bg-[#064E3B] text-white text-xs font-bold shrink-0 cursor-pointer"
-                >
-                  Continue to Login
-                </button>
+                <div className="flex flex-wrap items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    disabled={quickSigningIn}
+                    onClick={async () => {
+                      setQuickSigningIn(true);
+                      try {
+                        const r = await fetch("/api/auth", {
+                          method: "POST",
+                          headers: { "Content-Type": "application/json" },
+                          body: JSON.stringify({
+                            action: "password_login",
+                            identifier: "aarav@shopmitra.in",
+                            password: "mitra123",
+                          }),
+                        });
+                        const d = await r.json();
+                        if (r.ok && d.user) {
+                          applyAuthData(d);
+                          showToast(`Signed in as ${d.user.name}`);
+                          refreshAll().catch(() => {});
+                        } else {
+                          showToast(d.error || "Sign-in failed");
+                        }
+                      } finally {
+                        setQuickSigningIn(false);
+                      }
+                    }}
+                    className="px-4 py-2.5 rounded border border-[#064E3B] text-[#064E3B] hover:bg-emerald-50 text-xs font-bold cursor-pointer disabled:opacity-60"
+                  >
+                    {quickSigningIn ? "Signing in..." : "1-Click Demo Login"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setAuthModalOpen(true)}
+                    className="px-6 py-2.5 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white text-xs font-bold cursor-pointer"
+                  >
+                    Continue to Login
+                  </button>
+                </div>
               </div>
             )}
           </div>

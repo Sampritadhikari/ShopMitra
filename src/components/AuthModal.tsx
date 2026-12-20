@@ -5,7 +5,7 @@ import { X, Crown, ShieldCheck, ArrowRight, Sparkles, UserCheck } from "lucide-r
 import { useShop } from "@/context/ShopContext";
 
 export function AuthModal() {
-  const { authModalOpen, setAuthModalOpen, refreshAll, showToast } = useShop();
+  const { authModalOpen, setAuthModalOpen, applyAuthData, refreshAll, showToast } = useShop();
   const [mode, setMode] = useState<"otp" | "password">("otp");
   const [step, setStep] = useState<"identifier" | "verify">("identifier");
   const [identifier, setIdentifier] = useState("");
@@ -13,6 +13,7 @@ export function AuthModal() {
   const [isNewUser, setIsNewUser] = useState(false);
   const [otpDigits, setOtpDigits] = useState(["", "", "", "", "", ""]);
   const [demoOtp, setDemoOtp] = useState<string | null>(null);
+  const [otpChallengeToken, setOtpChallengeToken] = useState("");
   const [password, setPassword] = useState("");
   const [timer, setTimer] = useState(0);
   const [loading, setLoading] = useState(false);
@@ -30,6 +31,7 @@ export function AuthModal() {
     setStep("identifier");
     setOtpDigits(["", "", "", "", "", ""]);
     setDemoOtp(null);
+    setOtpChallengeToken("");
     setError("");
   };
 
@@ -47,12 +49,16 @@ export function AuthModal() {
       if (!res.ok) {
         setError(data.error || "Failed to send OTP");
       } else {
+        if (data.normalizedIdentifier) setIdentifier(data.normalizedIdentifier);
+        setOtpChallengeToken(data.otpChallengeToken || "");
         setIsNewUser(Boolean(data.isNewUser));
-        setDemoOtp(data.demoOtp);
+        setDemoOtp(data.demoOtp || null);
         setOtpDigits(String(data.demoOtp || "").split("").slice(0, 6));
         setStep("verify");
         setTimer(30);
       }
+    } catch {
+      setError("Network error requesting OTP. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -70,6 +76,7 @@ export function AuthModal() {
           action: "verify_otp",
           identifier,
           otp: otpDigits.join(""),
+          otpChallengeToken,
           name,
         }),
       });
@@ -77,11 +84,14 @@ export function AuthModal() {
       if (!res.ok) {
         setError(data.error || "Invalid OTP");
       } else {
-        await refreshAll();
+        applyAuthData(data);
         setAuthModalOpen(false);
         reset();
         showToast(`Welcome to ShopMitra, ${data.user.name}!`);
+        refreshAll().catch(() => {});
       }
+    } catch {
+      setError("Network error verifying OTP. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -100,11 +110,14 @@ export function AuthModal() {
       if (!res.ok) {
         setError(data.error || "Invalid credentials");
       } else {
-        await refreshAll();
+        applyAuthData(data);
         setAuthModalOpen(false);
         reset();
         showToast(`Signed in as ${data.user.name} (${data.user.role})`);
+        refreshAll().catch(() => {});
       }
+    } catch {
+      setError("Network error signing in. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -228,6 +241,41 @@ export function AuthModal() {
                 >
                   {loading ? "Sending OTP..." : "Request OTP"} <ArrowRight className="w-4 h-4" />
                 </button>
+
+                <div className="pt-3 border-t border-gray-200">
+                  <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1.5">
+                    <UserCheck className="w-3.5 h-3.5 text-[#C68B28]" /> Instant 1-Click Demo Sign-In
+                  </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => handlePasswordLogin("aarav@shopmitra.in", "mitra123")}
+                      className="p-2 text-left rounded border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-xs transition-colors cursor-pointer"
+                    >
+                      <div className="font-bold text-[#064E3B]">Customer</div>
+                      <div className="text-[10.5px] text-gray-600 truncate">Aarav Sharma</div>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => handlePasswordLogin("admin@shopmitra.in", "admin123")}
+                      className="p-2 text-left rounded border border-amber-200 bg-amber-50/70 hover:bg-amber-100 text-xs transition-colors cursor-pointer"
+                    >
+                      <div className="font-bold text-[#9A6814]">Admin</div>
+                      <div className="text-[10.5px] text-gray-600 truncate">Priya Nair</div>
+                    </button>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => handlePasswordLogin("delivery@shopmitra.in", "delivery123")}
+                      className="p-2 text-left rounded border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs transition-colors cursor-pointer"
+                    >
+                      <div className="font-bold text-slate-800">Rider</div>
+                      <div className="text-[10.5px] text-gray-600 truncate">Rajesh Kumar</div>
+                    </button>
+                  </div>
+                </div>
               </form>
             )}
 

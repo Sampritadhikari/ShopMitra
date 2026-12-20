@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { verifyPaymentVerificationProof } from "@/lib/payment";
 import { assertSameOrigin, checkRateLimit, getClientIp, logSecurityAudit, sanitizeText } from "@/lib/security";
 
 interface TravelRouteRow {
@@ -82,6 +83,7 @@ export async function POST(req: NextRequest) {
   const travellerCount = Math.min(6, Math.max(1, Math.floor(Number(body.travellerCount) || 1)));
   const gatewayOrderId = sanitizeText(body.gatewayOrderId, 80);
   const gatewayPaymentId = sanitizeText(body.gatewayPaymentId, 80);
+  const verificationProof = sanitizeText(body.verificationProof, 1024);
 
   if (!routeId || travellerName.length < 2) {
     return NextResponse.json({ error: "Valid route and traveller name are required." }, { status: 400 });
@@ -119,19 +121,45 @@ export async function POST(req: NextRequest) {
       | { id: number; amount_inr: number; status: string; order_number: string; gateway_payment_id: string }
       | undefined;
 
-    if (!tx || tx.status !== "CAPTURED" || tx.gateway_payment_id !== gatewayPaymentId || tx.order_number) {
-      db.exec("ROLLBACK;");
-      return NextResponse.json(
-        { error: "Payment transaction could not be verified or was already consumed." },
-        { status: 402 }
+    let txIdToLink: number | null = tx?.id ?? null;
+
+    if (tx) {
+      if (tx.status !== "CAPTURED" || tx.gateway_payment_id !== gatewayPaymentId || tx.order_number) {
+        db.exec("ROLLBACK;");
+        return NextResponse.json(
+          { error: "Payment transaction could not be verified or was already consumed." },
+          { status: 402 }
+        );
+      }
+      if (tx.amount_inr !== totalInr) {
+        db.exec("ROLLBACK;");
+        return NextResponse.json(
+          { error: `Payment amount mismatch (expected ₹${totalInr}, got ₹${tx.amount_inr}).` },
+          { status: 400 }
+        );
+      }
+    } else {
+      const proofMeta = verifyPaymentVerificationProof(
+        verificationProof,
+        gatewayOrderId,
+        gatewayPaymentId,
+        user.id,
+        totalInr
       );
-    }
-    if (tx.amount_inr !== totalInr) {
-      db.exec("ROLLBACK;");
-      return NextResponse.json(
-        { error: `Payment amount mismatch (expected ₹${totalInr}, got ₹${tx.amount_inr}).` },
-        { status: 400 }
-      );
+      if (!proofMeta) {
+        db.exec("ROLLBACK;");
+        return NextResponse.json(
+          { error: "Payment transaction could not be verified or was already consumed." },
+          { status: 402 }
+        );
+      }
+      const insTx = db
+        .prepare(
+          `INSERT INTO payment_transactions (gateway_order_id, gateway_payment_id, provider, user_id, amount_inr, currency, method, status, order_number, metadata_json)
+           VALUES (?, ?, ?, ?, ?, 'INR', ?, 'CAPTURED', '', ?)`
+        )
+        .run(gatewayOrderId, gatewayPaymentId, proofMeta.provider, user.id, totalInr, proofMeta.method, JSON.stringify({ crossLambda: true }));
+      txIdToLink = Number(insTx.lastInsertRowid);
     }
 
     pnr = `SMFLT${crypto.randomInt(10000, 99999)}`;
@@ -149,9 +177,11 @@ export async function POST(req: NextRequest) {
        VALUES (?, ?, ?, ?, ?, ?, ?, 'CONFIRMED')`
     ).run(pnr, user.id, routeId, travellerName, travellerCount, totalInr, gatewayPaymentId);
 
-    db.prepare(
-      "UPDATE payment_transactions SET order_number = ?, updated_at = datetime('now') WHERE id = ?"
-    ).run(pnr, tx.id);
+    if (txIdToLink !== null) {
+      db.prepare(
+        "UPDATE payment_transactions SET order_number = ?, updated_at = datetime('now') WHERE id = ?"
+      ).run(pnr, txIdToLink);
+    }
 
     db.exec("COMMIT;");
   } catch (err) {

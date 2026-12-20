@@ -35,6 +35,7 @@ export interface VerifiedPaymentResult {
   gatewayOrderId: string;
   gatewayPaymentId: string;
   gatewaySignature: string;
+  verificationProof?: string;
   provider: string;
   amountInr: number;
 }
@@ -185,6 +186,7 @@ export function PaymentGatewayModal({
                 gatewayOrderId: resp.razorpay_order_id,
                 gatewayPaymentId: resp.razorpay_payment_id,
                 gatewaySignature: resp.razorpay_signature,
+                sessionToken: session.sessionToken,
               }),
             });
             const vData = await vRes.json();

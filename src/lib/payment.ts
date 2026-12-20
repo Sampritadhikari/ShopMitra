@@ -21,11 +21,65 @@ export function getRazorpayCredentials(): { keyId: string; keySecret: string; en
   };
 }
 
-export function createGatewaySessionToken(gatewayOrderId: string, userId: number, amountInr: number): string {
-  return crypto
-    .createHmac("sha256", getGatewaySecret())
-    .update(`${gatewayOrderId}|${userId}|${amountInr}`)
-    .digest("hex");
+export interface GatewaySessionEnvelope {
+  gatewayOrderId: string;
+  userId: number;
+  amountInr: number;
+  method: string;
+  provider: string;
+  metadata: Record<string, unknown>;
+  exp: number;
+}
+
+export function createGatewaySessionToken(
+  gatewayOrderId: string,
+  userId: number,
+  amountInr: number,
+  method = "UPI",
+  provider = "shopmitra_pg",
+  metadata: Record<string, unknown> = {}
+): string {
+  const payload: GatewaySessionEnvelope = {
+    gatewayOrderId,
+    userId,
+    amountInr,
+    method,
+    provider,
+    metadata,
+    exp: Date.now() + 20 * 60 * 1000,
+  };
+  const b64 = Buffer.from(JSON.stringify(payload), "utf-8").toString("base64url");
+  const sig = crypto.createHmac("sha256", getGatewaySecret()).update(b64).digest("hex");
+  return `${b64}.${sig}`;
+}
+
+export function parseAndVerifyGatewaySessionToken(
+  gatewayOrderId: string,
+  userId: number,
+  providedToken: string
+): GatewaySessionEnvelope | null {
+  if (!providedToken) return null;
+  const dot = providedToken.indexOf(".");
+  if (dot <= 0) return null;
+  const b64 = providedToken.slice(0, dot);
+  const sig = providedToken.slice(dot + 1);
+  if (!b64 || !sig) return null;
+  const expected = crypto.createHmac("sha256", getGatewaySecret()).update(b64).digest("hex");
+  if (!timingSafeEqualStr(expected, sig)) return null;
+  try {
+    const decoded = JSON.parse(Buffer.from(b64, "base64url").toString("utf-8")) as GatewaySessionEnvelope;
+    if (
+      !decoded ||
+      decoded.exp < Date.now() ||
+      decoded.gatewayOrderId !== gatewayOrderId ||
+      decoded.userId !== userId
+    ) {
+      return null;
+    }
+    return decoded;
+  } catch {
+    return null;
+  }
 }
 
 export function verifyGatewaySessionToken(
@@ -34,9 +88,76 @@ export function verifyGatewaySessionToken(
   amountInr: number,
   providedToken: string
 ): boolean {
-  if (!providedToken) return false;
-  const expected = createGatewaySessionToken(gatewayOrderId, userId, amountInr);
-  return timingSafeEqualStr(expected, providedToken);
+  const decoded = parseAndVerifyGatewaySessionToken(gatewayOrderId, userId, providedToken);
+  if (decoded) {
+    return decoded.amountInr === amountInr;
+  }
+  return false;
+}
+
+export function createPaymentVerificationProof(
+  gatewayOrderId: string,
+  gatewayPaymentId: string,
+  userId: number,
+  amountInr: number,
+  method: string,
+  provider: string
+): string {
+  const payload = {
+    t: "pg_paid",
+    gatewayOrderId,
+    gatewayPaymentId,
+    userId,
+    amountInr,
+    method,
+    provider,
+    exp: Date.now() + 30 * 60 * 1000,
+  };
+  const b64 = Buffer.from(JSON.stringify(payload), "utf-8").toString("base64url");
+  const sig = crypto.createHmac("sha256", getGatewaySecret()).update(b64).digest("hex");
+  return `${b64}.${sig}`;
+}
+
+export function verifyPaymentVerificationProof(
+  proof: string,
+  gatewayOrderId: string,
+  gatewayPaymentId: string,
+  userId: number,
+  expectedAmountInr: number
+): { method: string; provider: string } | null {
+  if (!proof) return null;
+  const dot = proof.indexOf(".");
+  if (dot <= 0) return null;
+  const b64 = proof.slice(0, dot);
+  const sig = proof.slice(dot + 1);
+  if (!b64 || !sig) return null;
+  const expected = crypto.createHmac("sha256", getGatewaySecret()).update(b64).digest("hex");
+  if (!timingSafeEqualStr(expected, sig)) return null;
+  try {
+    const p = JSON.parse(Buffer.from(b64, "base64url").toString("utf-8")) as {
+      t: string;
+      gatewayOrderId: string;
+      gatewayPaymentId: string;
+      userId: number;
+      amountInr: number;
+      method: string;
+      provider: string;
+      exp: number;
+    };
+    if (
+      p.t !== "pg_paid" ||
+      p.exp < Date.now() ||
+      p.gatewayOrderId !== gatewayOrderId ||
+      p.gatewayPaymentId !== gatewayPaymentId ||
+      p.userId !== userId ||
+      p.amountInr !== expectedAmountInr
+    ) {
+      return null;
+    }
+    return { method: p.method || "UPI", provider: p.provider || "shopmitra_pg" };
+  } catch {
+    return null;
+  }
 }
 
 export function signShopMitraPayment(gatewayOrderId: string, gatewayPaymentId: string): string {

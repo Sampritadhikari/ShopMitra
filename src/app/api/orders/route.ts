@@ -1,8 +1,8 @@
 import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { getSessionUser } from "@/lib/auth";
-import { computeAuthoritativeShopTotals } from "@/lib/payment";
+import { getSessionUser, verifyAddressProofToken } from "@/lib/auth";
+import { computeAuthoritativeShopTotals, verifyPaymentVerificationProof } from "@/lib/payment";
 import {
   assertSameOrigin,
   checkRateLimit,
@@ -91,6 +91,12 @@ export async function POST(req: NextRequest) {
       .prepare("SELECT * FROM addresses WHERE id = ? AND user_id = ?")
       .get(addressId, user.id) as Record<string, unknown> | null;
   }
+  if (!shippingAddress && addressId && body.addressProof) {
+    const verifiedAddr = verifyAddressProofToken(sanitizeText(body.addressProof, 2048), user.id, addressId);
+    if (verifiedAddr) {
+      shippingAddress = verifiedAddr;
+    }
+  }
   if (!shippingAddress) {
     return NextResponse.json({ error: "Please select a valid saved delivery address" }, { status: 400 });
   }
@@ -124,6 +130,7 @@ export async function POST(req: NextRequest) {
   const isCod = paymentMethod === "COD";
   const gatewayOrderId = sanitizeText(body.gatewayOrderId, 80);
   const gatewayPaymentId = sanitizeText(body.gatewayPaymentId, 80);
+  const verificationProof = sanitizeText(body.verificationProof, 1024);
   if (!isCod && (!gatewayOrderId || !gatewayPaymentId)) {
     return NextResponse.json(
       { error: "Online payment requires gateway verification before placing order." },
@@ -158,21 +165,45 @@ export async function POST(req: NextRequest) {
         | { id: number; amount_inr: number; status: string; order_number: string; gateway_payment_id: string }
         | undefined;
 
-      if (!tx || tx.status !== "CAPTURED" || tx.gateway_payment_id !== gatewayPaymentId || tx.order_number) {
-        db.exec("ROLLBACK;");
-        return NextResponse.json(
-          { error: "Payment transaction not captured or already redeemed." },
-          { status: 402 }
+      if (tx) {
+        if (tx.status !== "CAPTURED" || tx.gateway_payment_id !== gatewayPaymentId || tx.order_number) {
+          db.exec("ROLLBACK;");
+          return NextResponse.json(
+            { error: "Payment transaction not captured or already redeemed." },
+            { status: 402 }
+          );
+        }
+        if (tx.amount_inr !== totalAmount) {
+          db.exec("ROLLBACK;");
+          return NextResponse.json(
+            { error: `Payment amount mismatch (paid ₹${tx.amount_inr}, order ₹${totalAmount}).` },
+            { status: 400 }
+          );
+        }
+        verifiedTxId = tx.id;
+      } else {
+        const proofMeta = verifyPaymentVerificationProof(
+          verificationProof,
+          gatewayOrderId,
+          gatewayPaymentId,
+          user.id,
+          totalAmount
         );
+        if (!proofMeta) {
+          db.exec("ROLLBACK;");
+          return NextResponse.json(
+            { error: "Payment transaction not captured or already redeemed." },
+            { status: 402 }
+          );
+        }
+        const insTx = db
+          .prepare(
+            `INSERT INTO payment_transactions (gateway_order_id, gateway_payment_id, provider, user_id, amount_inr, currency, method, status, order_number, metadata_json)
+             VALUES (?, ?, ?, ?, ?, 'INR', ?, 'CAPTURED', '', ?)`
+          )
+          .run(gatewayOrderId, gatewayPaymentId, proofMeta.provider, user.id, totalAmount, proofMeta.method, JSON.stringify({ crossLambda: true }));
+        verifiedTxId = Number(insTx.lastInsertRowid);
       }
-      if (tx.amount_inr !== totalAmount) {
-        db.exec("ROLLBACK;");
-        return NextResponse.json(
-          { error: `Payment amount mismatch (paid ₹${tx.amount_inr}, order ₹${totalAmount}).` },
-          { status: 400 }
-        );
-      }
-      verifiedTxId = tx.id;
     }
 
     const orderRes = db

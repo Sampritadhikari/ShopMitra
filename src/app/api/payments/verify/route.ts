@@ -4,9 +4,11 @@ import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
 import { assertSameOrigin, checkRateLimit, getClientIp, logSecurityAudit, sanitizeText } from "@/lib/security";
 import {
+  createPaymentVerificationProof,
   isValidCardExpiry,
   isValidUpiVpa,
   luhnCheck,
+  parseAndVerifyGatewaySessionToken,
   signShopMitraPayment,
   verifyGatewaySessionToken,
   verifyRazorpaySignature,
@@ -47,7 +49,7 @@ export async function POST(req: NextRequest) {
   const gatewayOrderId = sanitizeText(body.gatewayOrderId, 80);
   const providedPaymentId = sanitizeText(body.gatewayPaymentId, 80);
   const providedSignature = sanitizeText(body.gatewaySignature, 160);
-  const sessionToken = sanitizeText(body.sessionToken, 128);
+  const sessionToken = sanitizeText(body.sessionToken, 2048);
   const details = (body.details && typeof body.details === "object" ? body.details : {}) as Record<string, unknown>;
 
   if (!gatewayOrderId) {
@@ -55,12 +57,28 @@ export async function POST(req: NextRequest) {
   }
 
   const db = getDb();
-  const tx = db
+  let tx = db
     .prepare("SELECT * FROM payment_transactions WHERE gateway_order_id = ? AND user_id = ?")
     .get(gatewayOrderId, user.id) as PaymentTxRow | undefined;
 
   if (!tx) {
-    return NextResponse.json({ error: "Payment transaction session not found" }, { status: 404 });
+    const env = parseAndVerifyGatewaySessionToken(gatewayOrderId, user.id, sessionToken);
+    if (!env) {
+      return NextResponse.json(
+        { error: sessionToken ? "Invalid payment gateway session token" : "Payment transaction session not found" },
+        { status: sessionToken ? 403 : 404 }
+      );
+    }
+    db.prepare(
+      `INSERT OR IGNORE INTO payment_transactions (gateway_order_id, provider, user_id, amount_inr, currency, method, status, metadata_json)
+       VALUES (?, ?, ?, ?, 'INR', ?, 'CREATED', ?)`
+    ).run(gatewayOrderId, env.provider, user.id, env.amountInr, env.method, JSON.stringify(env.metadata || {}));
+    tx = db
+      .prepare("SELECT * FROM payment_transactions WHERE gateway_order_id = ? AND user_id = ?")
+      .get(gatewayOrderId, user.id) as PaymentTxRow | undefined;
+    if (!tx) {
+      return NextResponse.json({ error: "Payment transaction session not found" }, { status: 404 });
+    }
   }
 
   if (tx.status === "CAPTURED") {
@@ -72,6 +90,14 @@ export async function POST(req: NextRequest) {
       gatewayOrderId: tx.gateway_order_id,
       gatewayPaymentId: tx.gateway_payment_id,
       gatewaySignature: tx.gateway_signature,
+      verificationProof: createPaymentVerificationProof(
+        tx.gateway_order_id,
+        tx.gateway_payment_id,
+        user.id,
+        tx.amount_inr,
+        tx.method,
+        tx.provider
+      ),
       amountInr: tx.amount_inr,
     });
   }
@@ -105,6 +131,14 @@ export async function POST(req: NextRequest) {
       gatewayOrderId,
       gatewayPaymentId: providedPaymentId,
       gatewaySignature: providedSignature,
+      verificationProof: createPaymentVerificationProof(
+        gatewayOrderId,
+        providedPaymentId,
+        user.id,
+        tx.amount_inr,
+        tx.method,
+        "razorpay"
+      ),
       amountInr: tx.amount_inr,
     });
   }
@@ -178,6 +212,14 @@ export async function POST(req: NextRequest) {
     gatewayOrderId,
     gatewayPaymentId: paymentId,
     gatewaySignature: signature,
+    verificationProof: createPaymentVerificationProof(
+      gatewayOrderId,
+      paymentId,
+      user.id,
+      tx.amount_inr,
+      tx.method,
+      "shopmitra_pg"
+    ),
     amountInr: tx.amount_inr,
   });
 }
