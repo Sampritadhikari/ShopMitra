@@ -74,6 +74,7 @@ export async function GET() {
   const highlights = db.prepare("SELECT * FROM storefront_highlights ORDER BY sort_order ASC, id ASC").all();
   const travelRoutes = db.prepare("SELECT * FROM travel_routes ORDER BY id ASC").all();
   const serviceCities = db.prepare("SELECT * FROM service_cities ORDER BY sort_order ASC, id ASC").all();
+  const notifications = db.prepare("SELECT * FROM notifications ORDER BY id DESC LIMIT 40").all();
   const paymentTransactions = db
     .prepare(
       `SELECT pt.*, u.name as customer_name, u.phone as customer_phone
@@ -97,6 +98,7 @@ export async function GET() {
     travelRoutes,
     serviceCities,
     paymentTransactions,
+    notifications,
     auditLogs,
   });
 }

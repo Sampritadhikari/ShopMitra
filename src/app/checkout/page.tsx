@@ -21,6 +21,8 @@ import {
   PackageCheck,
   ArrowRight,
   RefreshCw,
+  Mail,
+  MessageSquareText,
 } from "lucide-react";
 import { useShop, type AddressUI } from "@/context/ShopContext";
 import { formatINR } from "@/lib/format";
@@ -120,6 +122,16 @@ function CheckoutContent() {
   const [gatewayModalOpen, setGatewayModalOpen] = useState(false);
   const [gatewaySession, setGatewaySession] = useState<GatewaySessionData | null>(null);
   const [placing, setPlacing] = useState(false);
+  const [notifyEmail, setNotifyEmail] = useState("");
+  const [previewNotifIdx, setPreviewNotifIdx] = useState<number | null>(null);
+  const [resendEmailInput, setResendEmailInput] = useState("");
+  const [resendingNotif, setResendingNotif] = useState(false);
+
+  useEffect(() => {
+    if (user?.email) {
+      setNotifyEmail((prev) => prev || user.email || "");
+    }
+  }, [user?.email]);
 
   useEffect(() => {
     fetch("/api/coupons")
@@ -141,6 +153,16 @@ function CheckoutContent() {
     obd_otp: string;
     estimated_delivery: string;
     earnedCoins: number;
+    notifications?: Array<{
+      id?: number;
+      channel: string;
+      recipient: string;
+      subject: string;
+      body_text: string;
+      provider: string;
+      status: string;
+      error_message?: string;
+    }>;
   } | null>(null);
 
   // Load buyNow item if present
@@ -292,6 +314,7 @@ function CheckoutContent() {
           gatewayOrderId: verifiedPayment?.gatewayOrderId || "",
           gatewayPaymentId: verifiedPayment?.gatewayPaymentId || "",
           verificationProof: verifiedPayment?.verificationProof || "",
+          notifyEmail: notifyEmail.trim() || undefined,
         }),
       });
       const data = await res.json();
@@ -304,6 +327,7 @@ function CheckoutContent() {
       setPlacedOrder({
         ...data.order,
         earnedCoins: data.earnedCoins || 25,
+        notifications: data.notifications || [],
       });
       await refreshAll();
     } finally {
@@ -421,6 +445,115 @@ function CheckoutContent() {
                 </div>
               </div>
             )}
+
+            {/* Order Confirmation Email & SMS Dispatch Card */}
+            <div className="p-4 rounded-md bg-[#F7FAF9] border border-[#DCE7E2] space-y-3 text-xs">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <div className="font-bold text-sm text-[#064E3B] flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#C68B28]" /> Order Confirmation Sent to Your Mail / Mobile
+                </div>
+                <span className="text-[11px] font-semibold text-gray-500">
+                  Order #{placedOrder.order_number}
+                </span>
+              </div>
+
+              {(placedOrder.notifications || []).length > 0 ? (
+                <div className="space-y-2">
+                  {(placedOrder.notifications || []).map((nf, idx) => (
+                    <div key={idx} className="bg-white rounded border border-gray-200 p-3 space-y-2">
+                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div className="flex items-center gap-2">
+                          {nf.channel === "EMAIL" ? (
+                            <Mail className="w-3.5 h-3.5 text-[#064E3B]" />
+                          ) : (
+                            <MessageSquareText className="w-3.5 h-3.5 text-[#C68B28]" />
+                          )}
+                          <span className="font-bold text-gray-900">{nf.channel}:</span>
+                          <span className="font-mono text-gray-700">{nf.recipient}</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span
+                            className={`px-2 py-0.5 rounded font-bold text-[10px] ${
+                              nf.status === "SENT"
+                                ? "bg-emerald-100 text-[#047857]"
+                                : nf.status === "FAILED"
+                                ? "bg-rose-100 text-rose-700"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {nf.status === "SENT" ? `SENT (${nf.provider})` : `DISPATCH LOGGED (${nf.provider})`}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setPreviewNotifIdx(previewNotifIdx === idx ? null : idx)}
+                            className="text-[#064E3B] font-bold hover:underline cursor-pointer"
+                          >
+                            {previewNotifIdx === idx ? "Hide Details" : "View Message"}
+                          </button>
+                        </div>
+                      </div>
+                      {previewNotifIdx === idx && (
+                        <div className="pt-2 border-t border-gray-100 text-[11px] text-gray-700 whitespace-pre-wrap font-mono bg-gray-50 p-2.5 rounded">
+                          {nf.subject ? `${nf.subject}\n\n` : ""}
+                          {nf.body_text}
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div className="text-gray-600">
+                  Add your email or mobile below to receive an instant copy of this order confirmation.
+                </div>
+              )}
+
+              <form
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!resendEmailInput.trim()) return;
+                  setResendingNotif(true);
+                  try {
+                    const isEmail = resendEmailInput.includes("@");
+                    const res = await fetch("/api/notifications", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        orderNumber: placedOrder.order_number,
+                        ...(isEmail ? { email: resendEmailInput.trim() } : { phone: resendEmailInput.trim() }),
+                      }),
+                    });
+                    const d = await res.json();
+                    if (res.ok && Array.isArray(d.notifications)) {
+                      setPlacedOrder((prev) =>
+                        prev ? { ...prev, notifications: [...d.notifications, ...(prev.notifications || [])] } : prev
+                      );
+                      setResendEmailInput("");
+                      showToast("Order details dispatched!");
+                    } else {
+                      showToast(d.error || "Could not send copy");
+                    }
+                  } finally {
+                    setResendingNotif(false);
+                  }
+                }}
+                className="flex gap-2 pt-1"
+              >
+                <input
+                  type="text"
+                  value={resendEmailInput}
+                  onChange={(e) => setResendEmailInput(e.target.value)}
+                  placeholder="Send order copy to Email or 10-digit Mobile..."
+                  className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#064E3B]"
+                />
+                <button
+                  type="submit"
+                  disabled={resendingNotif}
+                  className="px-4 py-1.5 rounded bg-[#064E3B] text-white font-bold cursor-pointer disabled:opacity-60"
+                >
+                  {resendingNotif ? "Sending..." : "Send Copy"}
+                </button>
+              </form>
+            </div>
 
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
@@ -831,14 +964,27 @@ function CheckoutContent() {
                   )}
                 </div>
 
-                <div className="flex items-center justify-between pt-2">
-                  <span className="text-xs text-gray-500">
-                    Order confirmation &amp; GST invoice will be sent to {user?.email || user?.phone}
-                  </span>
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-gray-100">
+                  <div className="flex-1 space-y-1 text-xs">
+                    <div className="text-gray-600 font-medium">
+                      Order confirmation &amp; AWB alerts go to{" "}
+                      <strong>{notifyEmail || user?.email || user?.phone || selectedAddress?.phone}</strong>
+                      {(notifyEmail || user?.email) && (user?.phone || selectedAddress?.phone)
+                        ? ` & +91-${user?.phone || selectedAddress?.phone}`
+                        : ""}
+                    </div>
+                    <input
+                      type="email"
+                      value={notifyEmail}
+                      onChange={(e) => setNotifyEmail(e.target.value)}
+                      placeholder="Notification Email (optional if signed in via Mobile)"
+                      className="w-full sm:max-w-xs border border-gray-300 rounded px-2.5 py-1.5 text-xs bg-white outline-none focus:border-[#064E3B]"
+                    />
+                  </div>
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="px-8 py-3 rounded-[3px] bg-[#C68B28] hover:bg-[#B0791E] text-white font-bold text-sm cursor-pointer"
+                    className="px-8 py-3 rounded-[3px] bg-[#C68B28] hover:bg-[#B0791E] text-white font-bold text-sm cursor-pointer shrink-0"
                   >
                     CONTINUE TO PAYMENT
                   </button>

@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { dispatchOrderNotifications } from "@/lib/notifications";
 import {
   assertSameOrigin,
   checkRateLimit,
@@ -187,10 +188,15 @@ export async function PATCH(
     | {
         id: number;
         order_number: string;
+        awb_number: string;
         user_id: number;
+        total_amount: number;
+        shipping_address_json: string;
         delivery_status: string;
         payment_method: string;
         payment_status: string;
+        payment_ref: string;
+        estimated_delivery: string;
         is_open_box: number;
         obd_otp: string;
         assigned_agent_id: number | null;
@@ -363,6 +369,44 @@ export async function PATCH(
   }
 
   logSecurityAudit("ORDER_STATUS_UPDATED", user.id, order.order_number, ip, `Status=${nextStatus}`);
+
+  if (
+    nextStatus !== order.delivery_status &&
+    ["CONFIRMED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"].includes(nextStatus)
+  ) {
+    try {
+      const owner = db
+        .prepare("SELECT id, name, email, phone FROM users WHERE id = ?")
+        .get(order.user_id) as { id: number; name: string; email: string | null; phone: string | null } | undefined;
+      const addrObj = JSON.parse(String(order.shipping_address_json || "{}")) as Record<string, string>;
+      const orderItems = db
+        .prepare("SELECT title, variant, quantity, unit_price FROM order_items WHERE order_id = ?")
+        .all(order.id) as Array<{ title: string; variant: string; quantity: number; unit_price: number }>;
+
+      await dispatchOrderNotifications({
+        userId: order.user_id,
+        customerName: owner?.name || addrObj.full_name || "Shopper",
+        email: owner?.email,
+        phone: owner?.phone || addrObj.phone,
+        orderId: order.id,
+        orderNumber: order.order_number,
+        awbNumber: order.awb_number,
+        eventTitle: meta.title,
+        totalAmount: order.total_amount,
+        paymentMethod: order.payment_method,
+        paymentStatus: nextPayStatus,
+        paymentRef: order.payment_ref,
+        estimatedDelivery: est ?? order.estimated_delivery,
+        deliveryAddressSummary: `${addrObj.address_line || ""}, ${addrObj.city || ""}, ${addrObj.state || ""} - ${addrObj.pincode || ""}`,
+        isOpenBox: order.is_open_box === 1,
+        obdOtp,
+        items: orderItems,
+        baseUrl: req.nextUrl.origin,
+      });
+    } catch (notifyErr) {
+      console.error("Status notification error:", notifyErr);
+    }
+  }
 
   const updated = db.prepare("SELECT * FROM orders WHERE id = ?").get(order.id) as Record<string, unknown>;
   return NextResponse.json({

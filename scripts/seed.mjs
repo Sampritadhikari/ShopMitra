@@ -316,6 +316,25 @@ db.exec(`
     FOREIGN KEY (user_id) REFERENCES users(id)
   );
   CREATE INDEX idx_payment_tx_user ON payment_transactions(user_id, created_at DESC);
+  CREATE TABLE notifications (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    order_id INTEGER,
+    order_number TEXT NOT NULL,
+    channel TEXT NOT NULL,
+    recipient TEXT NOT NULL,
+    subject TEXT NOT NULL DEFAULT '',
+    body_text TEXT NOT NULL,
+    body_html TEXT NOT NULL DEFAULT '',
+    provider TEXT NOT NULL DEFAULT 'shopmitra_inbox',
+    status TEXT NOT NULL DEFAULT 'DISPATCH_LOGGED',
+    provider_message_id TEXT NOT NULL DEFAULT '',
+    error_message TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+  );
+  CREATE INDEX idx_notifications_user ON notifications(user_id, created_at DESC);
+  CREATE INDEX idx_notifications_order ON notifications(order_number, id DESC);
 `);
 
 const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, "utf-8"));
@@ -1333,6 +1352,32 @@ const o4Total = Math.max(499, sampleWatch.price - 200 + 5);
 insertTx.run("order_sm_12190101", "UPI-435499182734", "sig_verified_0101", "shopmitra_pg", custId, o1Total, "UPI", "SM202612190101", JSON.stringify({ vpa: "aarav@okaxis", channel: "UPI Intent" }));
 insertTx.run("order_sm_12190102", "CARD-VISA-9941", "sig_verified_0102", "shopmitra_pg", custId, o2Total, "CARD", "SM202612190102", JSON.stringify({ network: "VISA", last4: "4242" }));
 insertTx.run("order_sm_12150088", "NB-SBI-882104", "sig_verified_0088", "shopmitra_pg", custId, o4Total, "NETBANKING", "SM202612150088", JSON.stringify({ bank: "State Bank of India" }));
+
+// Seed Initial Notification Receipts for Order 1
+const insertNotif = db.prepare(`
+  INSERT INTO notifications (user_id, order_id, order_number, channel, recipient, subject, body_text, provider, status)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'DISPATCH_LOGGED')
+`);
+insertNotif.run(
+  custId,
+  o1Id,
+  "SM202612190101",
+  "EMAIL",
+  "aarav@shopmitra.in",
+  "ShopMitra Order Confirmed: #SM202612190101 (AWB MKPC00849201)",
+  `Hi Aarav Sharma, your ShopMitra order #SM202612190101 (${samplePhone.title}) for ₹${o1Total.toLocaleString("en-IN")} is Out for Open-Box Delivery. AWB: MKPC00849201. Open-Box OTP: 4829.`,
+  "shopmitra_inbox"
+);
+insertNotif.run(
+  custId,
+  o1Id,
+  "SM202612190101",
+  "SMS",
+  "+919876543210",
+  "",
+  `ShopMitra: Order #SM202612190101 Out for Delivery! Total: ₹${o1Total.toLocaleString("en-IN")}. Share OBD OTP 4829 only after physical inspection. Track: https://shopmitra-lyart.vercel.app/orders?track=SM202612190101`,
+  "shopmitra_sms_log"
+);
 
 db.exec("COMMIT;");
 

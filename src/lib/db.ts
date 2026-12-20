@@ -356,6 +356,26 @@ export function initSchema(db: DatabaseSync): void {
       FOREIGN KEY (user_id) REFERENCES users(id)
     );
     CREATE INDEX IF NOT EXISTS idx_payment_tx_user ON payment_transactions(user_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS notifications (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      order_id INTEGER,
+      order_number TEXT NOT NULL,
+      channel TEXT NOT NULL,
+      recipient TEXT NOT NULL,
+      subject TEXT NOT NULL DEFAULT '',
+      body_text TEXT NOT NULL,
+      body_html TEXT NOT NULL DEFAULT '',
+      provider TEXT NOT NULL DEFAULT 'shopmitra_inbox',
+      status TEXT NOT NULL DEFAULT 'DISPATCH_LOGGED',
+      provider_message_id TEXT NOT NULL DEFAULT '',
+      error_message TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      FOREIGN KEY (user_id) REFERENCES users(id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_notifications_user ON notifications(user_id, created_at DESC);
+    CREATE INDEX IF NOT EXISTS idx_notifications_order ON notifications(order_number, id DESC);
   `);
 
   // Safe migration for existing databases

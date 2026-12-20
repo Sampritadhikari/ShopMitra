@@ -16,6 +16,7 @@ import {
   RotateCcw,
   XCircle,
   FileText,
+  Mail,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { DELIVERY_STEPS, formatDateTimeIST, formatINR } from "@/lib/format";
@@ -27,6 +28,17 @@ interface OrderEvent {
   description: string;
   hub_location: string;
   actor_name: string;
+  created_at: string;
+}
+
+interface OrderNotificationLog {
+  id: number;
+  channel: string;
+  recipient: string;
+  subject: string;
+  body_text: string;
+  provider: string;
+  status: string;
   created_at: string;
 }
 
@@ -89,6 +101,29 @@ function OrdersContent() {
   const [trackedOrder, setTrackedOrder] = useState<OrderRecord | null>(null);
   const [trackErr, setTrackErr] = useState("");
   const [invoiceOrder, setInvoiceOrder] = useState<OrderRecord | null>(null);
+  const [notifModalOrder, setNotifModalOrder] = useState<OrderRecord | null>(null);
+  const [notifLogs, setNotifLogs] = useState<OrderNotificationLog[]>([]);
+  const [notifLoading, setNotifLoading] = useState(false);
+  const [resendTarget, setResendTarget] = useState("");
+  const [sendingAlert, setSendingAlert] = useState(false);
+
+  const openNotificationsModal = async (ord: OrderRecord) => {
+    setNotifModalOrder(ord);
+    setNotifLoading(true);
+    setNotifLogs([]);
+    setResendTarget(user?.email || (user?.phone ? user.phone : ""));
+    try {
+      const res = await fetch(`/api/notifications?orderNumber=${encodeURIComponent(ord.order_number)}`, {
+        cache: "no-store",
+      });
+      if (res.ok) {
+        const d = await res.json();
+        setNotifLogs(d.notifications || []);
+      }
+    } finally {
+      setNotifLoading(false);
+    }
+  };
 
   const loadOrders = async () => {
     if (!user) {
@@ -184,6 +219,13 @@ function OrdersContent() {
               className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-50 font-semibold text-gray-700 inline-flex items-center gap-1 cursor-pointer"
             >
               <FileText className="w-3.5 h-3.5 text-[#064E3B]" /> Tax Invoice
+            </button>
+            <button
+              type="button"
+              onClick={() => openNotificationsModal(ord)}
+              className="px-2.5 py-1 rounded border border-[#064E3B]/30 bg-emerald-50/70 hover:bg-emerald-100 font-semibold text-[#064E3B] inline-flex items-center gap-1 cursor-pointer"
+            >
+              <Mail className="w-3.5 h-3.5" /> Mail &amp; SMS Alerts
             </button>
             <span
               className={`px-2.5 py-1 rounded-full font-bold text-[11px] ${
@@ -520,6 +562,113 @@ function OrdersContent() {
               <span>Grand Total (INR)</span>
               <span>{formatINR(invoiceOrder.total_amount)}</span>
             </div>
+          </div>
+        </div>
+      )}
+
+      {/* Email & SMS Notification Dispatches Modal */}
+      {notifModalOrder && (
+        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-md shadow-2xl max-w-2xl w-full p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-start border-b border-gray-200 pb-3">
+              <div>
+                <div className="text-base font-extrabold text-[#064E3B] flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#C68B28]" /> Order Email &amp; Mobile Alerts — #{notifModalOrder.order_number}
+                </div>
+                <div className="text-gray-500 mt-0.5">
+                  Dispatched order details, AWB ({notifModalOrder.awb_number}) &amp; customer delivery alerts
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setNotifModalOrder(null)}
+                className="px-3 py-1 rounded bg-gray-100 hover:bg-gray-200 font-bold cursor-pointer"
+              >
+                Close
+              </button>
+            </div>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!resendTarget.trim()) return;
+                setSendingAlert(true);
+                try {
+                  const isEmail = resendTarget.includes("@");
+                  const res = await fetch("/api/notifications", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      orderNumber: notifModalOrder.order_number,
+                      ...(isEmail ? { email: resendTarget.trim() } : { phone: resendTarget.trim() }),
+                    }),
+                  });
+                  const d = await res.json();
+                  if (res.ok && Array.isArray(d.notifications)) {
+                    setNotifLogs((prev) => [...d.notifications, ...prev]);
+                    showToast("Order details sent to your Email / Mobile!");
+                  } else {
+                    showToast(d.error || "Failed to send notification");
+                  }
+                } finally {
+                  setSendingAlert(false);
+                }
+              }}
+              className="flex gap-2 bg-[#F7FAF9] p-3 rounded border border-[#DCE7E2]"
+            >
+              <input
+                type="text"
+                value={resendTarget}
+                onChange={(e) => setResendTarget(e.target.value)}
+                placeholder="Enter Email or 10-Digit Mobile to send receipt..."
+                className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#064E3B]"
+              />
+              <button
+                type="submit"
+                disabled={sendingAlert}
+                className="px-4 py-1.5 rounded bg-[#064E3B] text-white font-bold cursor-pointer disabled:opacity-60"
+              >
+                {sendingAlert ? "Sending..." : "Send / Resend Alert"}
+              </button>
+            </form>
+
+            {notifLoading ? (
+              <div className="p-6 text-center text-gray-500">Loading dispatched notifications...</div>
+            ) : notifLogs.length === 0 ? (
+              <div className="p-6 text-center text-gray-500 bg-gray-50 rounded border border-gray-200">
+                No alerts logged yet for this order. Use the box above to dispatch an Email or SMS receipt now.
+              </div>
+            ) : (
+              <div className="space-y-3">
+                {notifLogs.map((nf) => (
+                  <div key={nf.id} className="border border-gray-200 rounded p-3.5 space-y-2">
+                    <div className="flex items-center justify-between flex-wrap gap-2">
+                      <div>
+                        <span className="px-2 py-0.5 rounded bg-[#064E3B] text-white font-bold text-[10px] mr-2">
+                          {nf.channel}
+                        </span>
+                        <span className="font-mono font-bold text-gray-900">{nf.recipient}</span>
+                      </div>
+                      <span
+                        className={`px-2 py-0.5 rounded font-bold text-[10px] ${
+                          nf.status === "SENT"
+                            ? "bg-emerald-100 text-[#047857]"
+                            : nf.status === "FAILED"
+                            ? "bg-rose-100 text-rose-700"
+                            : "bg-amber-100 text-amber-800"
+                        }`}
+                      >
+                        {nf.status} ({nf.provider})
+                      </span>
+                    </div>
+                    {nf.subject && <div className="font-bold text-gray-800">{nf.subject}</div>}
+                    <pre className="whitespace-pre-wrap font-mono text-[11px] bg-gray-50 p-2.5 rounded border border-gray-100 text-gray-700">
+                      {nf.body_text}
+                    </pre>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}

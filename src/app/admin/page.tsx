@@ -17,6 +17,7 @@ import {
   Image as ImageIcon,
   Sparkles,
   Plane,
+  Mail,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { formatIndianCount, formatINR } from "@/lib/format";
@@ -63,6 +64,15 @@ interface AdminStats {
     method: string;
     status: string;
     order_number: string;
+    created_at: string;
+  }>;
+  notifications?: Array<{
+    id: number;
+    order_number: string;
+    channel: string;
+    recipient: string;
+    provider: string;
+    status: string;
     created_at: string;
   }>;
   auditLogs?: Array<{ id: number; action: string; actor_id: number | null; target: string; ip: string; details: string; created_at: string }>;
@@ -831,6 +841,52 @@ export default function AdminPortalPage() {
               </div>
             )}
           </div>
+
+          {stats.notifications && stats.notifications.length > 0 && (
+            <div className="lg:col-span-2 bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+              <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#C68B28]" /> Recent Order Email &amp; SMS Dispatches ({stats.notifications.length})
+              </h2>
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs text-left">
+                  <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase">
+                    <tr>
+                      <th className="p-2.5">Order / PNR</th>
+                      <th className="p-2.5">Channel</th>
+                      <th className="p-2.5">Recipient</th>
+                      <th className="p-2.5">Provider</th>
+                      <th className="p-2.5">Status</th>
+                      <th className="p-2.5">Time (UTC)</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {stats.notifications.map((nf) => (
+                      <tr key={nf.id} className="hover:bg-gray-50">
+                        <td className="p-2.5 font-mono font-bold text-[#064E3B]">{nf.order_number}</td>
+                        <td className="p-2.5 font-bold">{nf.channel}</td>
+                        <td className="p-2.5 font-mono">{nf.recipient}</td>
+                        <td className="p-2.5 text-gray-600">{nf.provider}</td>
+                        <td className="p-2.5">
+                          <span
+                            className={`px-2 py-0.5 rounded font-bold text-[10px] ${
+                              nf.status === "SENT"
+                                ? "bg-emerald-100 text-[#047857]"
+                                : nf.status === "FAILED"
+                                ? "bg-rose-100 text-rose-700"
+                                : "bg-amber-100 text-amber-800"
+                            }`}
+                          >
+                            {nf.status}
+                          </span>
+                        </td>
+                        <td className="p-2.5 text-gray-500">{nf.created_at}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
 
           {stats.auditLogs && stats.auditLogs.length > 0 && (
             <div className="lg:col-span-2 bg-white rounded border border-[#E2E8E5] p-5 space-y-3">

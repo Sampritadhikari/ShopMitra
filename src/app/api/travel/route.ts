@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getSessionUser } from "@/lib/auth";
+import { dispatchOrderNotifications } from "@/lib/notifications";
 import { verifyPaymentVerificationProof } from "@/lib/payment";
 import { assertSameOrigin, checkRateLimit, getClientIp, logSecurityAudit, sanitizeText } from "@/lib/security";
 
@@ -95,6 +96,7 @@ export async function POST(req: NextRequest) {
   const db = getDb();
   let pnr = "";
   let totalInr = 0;
+  let routeDetails: TravelRouteRow | undefined;
 
   try {
     db.exec("BEGIN IMMEDIATE;");
@@ -106,6 +108,7 @@ export async function POST(req: NextRequest) {
       db.exec("ROLLBACK;");
       return NextResponse.json({ error: "Selected flight route is no longer available." }, { status: 404 });
     }
+    routeDetails = { ...route };
     if (route.seats_left < travellerCount) {
       db.exec("ROLLBACK;");
       return NextResponse.json({ error: `Only ${route.seats_left} seats remaining on ${route.code}.` }, { status: 409 });
@@ -196,8 +199,41 @@ export async function POST(req: NextRequest) {
 
   logSecurityAudit("TRAVEL_BOOKED", user.id, pnr, ip, `routeId=${routeId};pax=${travellerCount};total=${totalInr}`);
 
+  let notifications: Awaited<ReturnType<typeof dispatchOrderNotifications>> = [];
+  if (routeDetails) {
+    try {
+      notifications = await dispatchOrderNotifications({
+        userId: user.id,
+        customerName: travellerName,
+        email: user.email,
+        phone: user.phone,
+        orderNumber: pnr,
+        awbNumber: routeDetails.code,
+        eventTitle: "Flight E-Ticket Confirmed",
+        totalAmount: totalInr,
+        paymentMethod: "UPI / Gateway",
+        paymentStatus: "PAID",
+        paymentRef: gatewayPaymentId,
+        estimatedDelivery: `${routeDetails.departure_time} – ${routeDetails.arrival_time}`,
+        deliveryAddressSummary: `${routeDetails.origin} → ${routeDetails.destination} (${routeDetails.cabin})`,
+        items: [
+          {
+            title: `${routeDetails.airline} ${routeDetails.code}: ${routeDetails.origin} → ${routeDetails.destination}`,
+            variant: routeDetails.cabin,
+            quantity: travellerCount,
+            unit_price: routeDetails.price_inr,
+          },
+        ],
+        baseUrl: req.nextUrl.origin,
+      });
+    } catch {
+      /* non-blocking */
+    }
+  }
+
   return NextResponse.json({
     ok: true,
+    notifications,
     booking: { pnr, totalInr, travellerName, travellerCount, paymentRef: gatewayPaymentId, status: "CONFIRMED" },
   });
 }

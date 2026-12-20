@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { getSessionUser, verifyAddressProofToken } from "@/lib/auth";
+import { dispatchOrderNotifications } from "@/lib/notifications";
 import { computeAuthoritativeShopTotals, verifyPaymentVerificationProof } from "@/lib/payment";
 import {
   assertSameOrigin,
@@ -280,11 +281,44 @@ export async function POST(req: NextRequest) {
     db.exec("COMMIT;");
     logSecurityAudit("ORDER_PLACED", user.id, orderNumber, ip, `Method=${paymentMethod} Total=${totalAmount}`);
 
+    const addrObj = shippingAddress as Record<string, string>;
+    let notifications: Awaited<ReturnType<typeof dispatchOrderNotifications>> = [];
+    try {
+      notifications = await dispatchOrderNotifications({
+        userId: user.id,
+        customerName: user.name || addrObj.full_name || "Shopper",
+        email: sanitizeText(body.notifyEmail, 120) || user.email,
+        phone: user.phone || addrObj.phone,
+        orderId,
+        orderNumber,
+        awbNumber,
+        eventTitle: isCod ? "Order Confirmed (Cash on Delivery)" : "Order Confirmed & Paid",
+        totalAmount,
+        paymentMethod,
+        paymentStatus,
+        paymentRef,
+        estimatedDelivery: `By ${estDate}`,
+        deliveryAddressSummary: `${addrObj.address_line || ""}, ${addrObj.locality || ""}, ${addrObj.city || ""}, ${addrObj.state || ""} - ${addrObj.pincode || ""}`,
+        isOpenBox: isOpenBox === 1,
+        obdOtp,
+        items: lineItems.map((it) => ({
+          title: it.title,
+          variant: it.variant,
+          quantity: it.quantity,
+          unit_price: it.price,
+        })),
+        baseUrl: req.nextUrl.origin,
+      });
+    } catch (notifyErr) {
+      console.error("Order notification dispatch error:", notifyErr);
+    }
+
     const created = db.prepare("SELECT * FROM orders WHERE id = ?").get(orderId) as Record<string, unknown>;
     return NextResponse.json(
       {
         ok: true,
         earnedCoins,
+        notifications,
         order: {
           ...created,
           shipping_address: shippingAddress,
