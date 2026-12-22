@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, ArrowRight, Sparkles } from "lucide-react";
+import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import type { BannerRow } from "@/lib/catalog";
 
 export function HeroCarousel({ banners }: { banners: BannerRow[] }) {
@@ -33,9 +33,6 @@ export function HeroCarousel({ banners }: { banners: BannerRow[] }) {
 
         <div className="absolute inset-0 flex items-center px-7 sm:px-14 md:px-20">
           <div className="max-w-xl text-white space-y-3 sm:space-y-4">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4A853]/15 border border-[#D4A853]/50 text-[#E7C677] text-[10px] sm:text-xs font-bold tracking-[0.14em] uppercase backdrop-blur-sm">
-              <Sparkles className="w-3 h-3" /> {active.badge}
-            </span>
             <h1 className="font-display text-2xl sm:text-4xl md:text-5xl font-extrabold leading-[1.12] tracking-tight text-white">
               {active.title}
             </h1>

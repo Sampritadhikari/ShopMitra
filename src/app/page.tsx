@@ -8,7 +8,6 @@ import {
   Coins,
   Sparkles,
   ArrowUpRight,
-  Crown,
 } from "lucide-react";
 import {
   getActiveBanners,
@@ -160,9 +159,6 @@ export default function HomePage() {
       {/* Luxury Concierge Dark Feature Banner */}
       <section className="rounded-3xl bg-gradient-to-r from-[#0B1120] via-[#131C33] to-[#1E1B4B] text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#D4A853]/25 shadow-xl">
         <div className="space-y-2 max-w-xl">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4A853]/15 border border-[#D4A853]/40 text-[#E7C677] text-[10.5px] font-bold uppercase tracking-[0.15em]">
-            <Crown className="w-3.5 h-3.5" /> MitraCrown Privilege
-          </span>
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
             Protected by Open-Box Verification &amp; Instant UPI Settlement
           </h2>
