@@ -97,6 +97,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cartItems, setCartItems] = useState<CartItemUI[]>([]);
   const [cartSummary, setCartSummary] = useState<CartSummaryUI>(EMPTY_SUMMARY);
   const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [loginPromptOpen, setLoginPromptOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [pincode, setPincode] = useState("560038");
   const [deliveryLocation, setDeliveryLocationState] = useState<{ city: string; pincode: string } | null>(null);
@@ -201,8 +203,42 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }
     } catch (e) {
       console.error("Failed refreshing shop state", e);
+    } finally {
+      setAuthChecked(true);
     }
   }, [applyAuthData]);
+
+  useEffect(() => {
+    if (!authChecked) return;
+    if (user || authModalOpen) {
+      setLoginPromptOpen(false);
+      return;
+    }
+    if (typeof window !== "undefined") {
+      try {
+        if (sessionStorage.getItem("shopmitra_login_prompt_dismissed") === "1") {
+          return;
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+    const timer = setTimeout(() => {
+      setLoginPromptOpen(true);
+    }, 1200);
+    return () => clearTimeout(timer);
+  }, [authChecked, user, authModalOpen]);
+
+  const dismissLoginPrompt = useCallback(() => {
+    setLoginPromptOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.setItem("shopmitra_login_prompt_dismissed", "1");
+      } catch {
+        /* ignore */
+      }
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -328,6 +364,52 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      {loginPromptOpen && !user && (
+        <div className="fixed bottom-5 right-5 z-[90] max-w-sm w-[calc(100vw-2.5rem)] bg-[#0B1120]/95 backdrop-blur-xl text-white border border-[#D4A853]/50 rounded-2xl p-4 shadow-[0_20px_50px_-10px_rgba(11,17,32,0.55),0_0_24px_rgba(212,168,83,0.22)]">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D4A853] to-[#9A7228] text-[#0B1120] font-display font-extrabold text-sm flex items-center justify-center shrink-0 shadow">
+                S
+              </div>
+              <div>
+                <div className="font-display font-bold text-sm text-white">
+                  Sign in to Shop<span className="text-[#D4A853]">Mitra</span>
+                </div>
+                <p className="text-xs text-slate-300 mt-0.5 leading-relaxed">
+                  Log in to unlock MitraCoins, faster checkout, Open-Box Delivery &amp; live order tracking.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={dismissLoginPrompt}
+              aria-label="Close login notification"
+              className="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded-full hover:bg-white/10 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+          <div className="mt-3.5 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={dismissLoginPrompt}
+              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              Later
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                dismissLoginPrompt();
+                setAuthModalOpen(true);
+              }}
+              className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] text-xs font-bold shadow-md transition-all cursor-pointer"
+            >
+              Sign In / Join
+            </button>
+          </div>
+        </div>
+      )}
       {toast && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0B1120] text-white border border-[#D4A853]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-[#D4A853]" />
