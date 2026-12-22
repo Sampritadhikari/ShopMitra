@@ -27,10 +27,45 @@ export function CategoryBar({ categories }: { categories: CategoryRow[] }) {
   const pathname = usePathname();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   const [allOpen, setAllOpen] = useState(false);
+  const [glowPos, setGlowPos] = useState<{ x: number; y: number; visible: boolean }>({
+    x: 0,
+    y: 0,
+    visible: false,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    setGlowPos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+      visible: true,
+    });
+  };
 
   return (
-    <nav className="bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E2DA] relative z-30">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6">
+    <nav
+      onMouseMove={handleMouseMove}
+      onMouseLeave={() => setGlowPos((prev) => ({ ...prev, visible: false }))}
+      className="bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E2DA] relative z-30"
+    >
+      {/* Interactive Cursor-Following Golden Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden transition-opacity duration-300"
+        style={{ opacity: glowPos.visible ? 1 : 0 }}
+      >
+        <div
+          className="absolute w-56 h-24 -translate-x-1/2 -translate-y-1/2 rounded-full blur-xl"
+          style={{
+            left: `${glowPos.x}px`,
+            top: `${glowPos.y}px`,
+            background:
+              "radial-gradient(circle, rgba(212,168,83,0.45) 0%, rgba(197,155,73,0.22) 45%, rgba(212,168,83,0) 75%)",
+          }}
+        />
+      </div>
+
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 relative">
         <div className="flex items-center justify-between gap-6 h-11">
           {/* Clean, Airy Editorial Links */}
           <div className="flex items-center gap-5 sm:gap-8 overflow-x-auto no-scrollbar">
@@ -53,10 +88,10 @@ export function CategoryBar({ categories }: { categories: CategoryRow[] }) {
                 >
                   <Link
                     href={item.href}
-                    className={`relative text-[12px] sm:text-[13px] tracking-[0.04em] whitespace-nowrap transition-colors py-1 ${
+                    className={`relative text-[12px] sm:text-[13px] tracking-[0.04em] whitespace-nowrap transition-all duration-200 px-2.5 py-1.5 rounded-full ${
                       isActive
-                        ? "font-bold text-[#0B1120]"
-                        : "font-medium text-[#475569] hover:text-[#0B1120]"
+                        ? "font-bold text-[#0B1120] shadow-[0_0_16px_rgba(212,168,83,0.4)] bg-[#D4A853]/15"
+                        : "font-medium text-[#475569] hover:text-[#8B651B] hover:bg-[#D4A853]/15 hover:shadow-[0_0_18px_rgba(212,168,83,0.55)]"
                     }`}
                   >
                     {item.label}
@@ -123,7 +158,7 @@ export function CategoryBar({ categories }: { categories: CategoryRow[] }) {
             <button
               type="button"
               onClick={() => setAllOpen((prev) => !prev)}
-              className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-wide text-[#0B1120] hover:text-[#312E81] cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-[12px] font-semibold tracking-wide text-[#0B1120] hover:text-[#8B651B] hover:bg-[#D4A853]/15 hover:shadow-[0_0_18px_rgba(212,168,83,0.55)] px-3 py-1.5 rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
               <Sparkles className="w-3.5 h-3.5 text-[#C59B49]" />
               <span>All Collections</span>
