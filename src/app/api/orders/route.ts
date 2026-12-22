@@ -98,6 +98,35 @@ export async function POST(req: NextRequest) {
       shippingAddress = verifiedAddr;
     }
   }
+  if (!shippingAddress && body.addressSnapshot && typeof body.addressSnapshot === "object") {
+    const snap = body.addressSnapshot as Record<string, unknown>;
+    const fullName = sanitizeText(snap.full_name, 80);
+    const phone = sanitizeText(snap.phone, 15).replace(/\D/g, "");
+    const pincode = sanitizeText(snap.pincode, 10).replace(/\D/g, "");
+    const locality = sanitizeText(snap.locality, 80);
+    const addressLine = sanitizeText(snap.address_line, 240);
+    const city = sanitizeText(snap.city, 60);
+    const state = sanitizeText(snap.state, 60);
+    const landmark = sanitizeText(snap.landmark, 120);
+    const addressType = snap.address_type === "Work" ? "Work" : "Home";
+
+    if (fullName && /^\d{10}$/.test(phone) && /^\d{6}$/.test(pincode) && addressLine && city && state) {
+      shippingAddress = {
+        id: addressId || 0,
+        user_id: user.id,
+        full_name: fullName,
+        phone,
+        pincode,
+        locality: locality || city,
+        address_line: addressLine,
+        city,
+        state,
+        landmark,
+        address_type: addressType,
+        is_default: 1,
+      };
+    }
+  }
   if (!shippingAddress) {
     return NextResponse.json({ error: "Please select a valid saved delivery address" }, { status: 400 });
   }

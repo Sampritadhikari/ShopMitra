@@ -314,6 +314,17 @@ function CheckoutContent() {
         body: JSON.stringify({
           addressId: selectedAddr.id,
           addressProof: selectedAddr.address_proof || "",
+          addressSnapshot: {
+            full_name: selectedAddr.full_name,
+            phone: selectedAddr.phone,
+            pincode: selectedAddr.pincode,
+            locality: selectedAddr.locality,
+            address_line: selectedAddr.address_line,
+            city: selectedAddr.city,
+            state: selectedAddr.state,
+            landmark: selectedAddr.landmark || "",
+            address_type: selectedAddr.address_type || "Home",
+          },
           buyNowItem: buyNowProduct
             ? { productId: buyNowProduct.id, variant: buyNowVariant, quantity: buyNowQty }
             : null,
