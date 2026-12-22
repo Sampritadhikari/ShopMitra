@@ -323,7 +323,9 @@ export function Navbar() {
             {/* Account / Login */}
             <div
               className="relative"
-              onMouseEnter={() => setUserMenuOpen(true)}
+              onMouseEnter={() => {
+                if (user) setUserMenuOpen(true);
+              }}
               onMouseLeave={() => setUserMenuOpen(false)}
             >
               {user ? (
@@ -349,7 +351,7 @@ export function Navbar() {
                 </button>
               )}
 
-              {!user && loginPromptOpen && !userMenuOpen && (
+              {!user && loginPromptOpen && (
                 <div className="absolute right-0 top-full pt-3 w-72 z-50">
                   <div className="relative bg-[#0B1120]/95 backdrop-blur-xl text-white border border-[#D4A853]/55 rounded-2xl p-4 shadow-[0_20px_50px_-10px_rgba(11,17,32,0.65),0_0_24px_rgba(212,168,83,0.28)]">
                     <span
@@ -382,22 +384,19 @@ export function Navbar() {
                       >
                         Later
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          dismissLoginPrompt();
-                          setAuthModalOpen(true);
-                        }}
-                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] text-[11px] font-bold shadow-md transition-all cursor-pointer"
+                      <Link
+                        href="/login"
+                        onClick={dismissLoginPrompt}
+                        className="px-4 py-1.5 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] text-[11px] font-bold shadow-md transition-all cursor-pointer"
                       >
-                        Sign In / Join
-                      </button>
+                        Login
+                      </Link>
                     </div>
                   </div>
                 </div>
               )}
 
-              {userMenuOpen && (
+              {user && userMenuOpen && (
                 <div className="absolute right-0 top-full pt-2 w-64 z-50">
                   <div className="bg-white text-[#0F172A] rounded-2xl shadow-2xl border border-[#E7E2DA] overflow-hidden text-sm">
                     {!user ? (
