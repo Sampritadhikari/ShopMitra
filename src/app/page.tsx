@@ -8,6 +8,7 @@ import {
   Coins,
   Sparkles,
   ArrowUpRight,
+  Crown,
 } from "lucide-react";
 import {
   getActiveBanners,
@@ -42,22 +43,25 @@ export default function HomePage() {
   const catalogStats = getCatalogSummaryStats();
   const categories = getCategoriesWithSubs();
 
-  const smartphoneDeals = queryProducts({ subcategory: "smartphones", limit: 10 }).items;
-  const electronicsDeals = queryProducts({ category: "electronics", limit: 10 }).items;
-  const topDiscountDeals = queryProducts({ sort: "discount", limit: 10 }).items;
+  const smartphoneDeals = queryProducts({ subcategory: "smartphones", limit: 8 }).items;
+  const electronicsDeals = queryProducts({ category: "electronics", limit: 8 }).items;
+  const topDiscountDeals = queryProducts({ sort: "discount", limit: 8 }).items;
   const fashionPicks = queryProducts({ category: "fashion", limit: 4 }).items;
   const homePicks = queryProducts({ category: "home-furniture", limit: 4 }).items;
   const appliancePicks = queryProducts({ category: "appliances", limit: 4 }).items;
 
   return (
-    <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-5 sm:py-7 space-y-8">
+    <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-10">
       {/* Editorial Hero Carousel */}
       <HeroCarousel banners={banners} />
 
-      {/* Luxury Privilege & Trust Bento Strip */}
-      <div className="luxury-card rounded-2xl px-5 py-4 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {/* Minimalist Luxury Privilege Strip */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {highlights.map((h, idx) => (
-          <div key={h.id} className="flex items-center gap-3">
+          <div
+            key={h.id}
+            className="luxury-card rounded-2xl px-4 py-3.5 flex items-center gap-3.5"
+          >
             <div
               className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                 idx % 2 === 0
@@ -68,21 +72,67 @@ export default function HomePage() {
               {renderHighlightIcon(h.icon_name)}
             </div>
             <div>
-              <div className="font-display font-bold text-xs sm:text-sm text-[#0F172A]">{h.title}</div>
+              <div className="font-display font-bold text-xs sm:text-sm text-[#0F172A]">
+                {h.title}
+              </div>
               <div className="text-[11px] sm:text-xs text-slate-600">{h.subtitle}</div>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Shelf 1: Flagship 5G Smartphones */}
-      <section className="luxury-card rounded-3xl p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+      {/* Signature Departments — Large Visual Editorial Tiles */}
+      <section className="space-y-4">
+        <div className="flex items-end justify-between">
           <div>
-            <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#C59B49]">
+              Signature Departments
+            </span>
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
+              Curated Worlds
+            </h2>
+          </div>
+          <Link
+            href="/search"
+            className="text-xs font-bold text-[#312E81] hover:underline inline-flex items-center gap-1"
+          >
+            View All {catalogStats.totalProducts.toLocaleString("en-IN")}+ Pieces{" "}
+            <ChevronRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          {categories.slice(0, 8).map((cat) => (
+            <Link
+              key={cat.slug}
+              href={`/category/${cat.slug}`}
+              className="group luxury-card rounded-2xl p-3 flex flex-col items-center text-center hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="w-full aspect-square rounded-xl bg-[#FAF8F5] flex items-center justify-center p-3 mb-2.5 overflow-hidden">
+                <img
+                  src={cat.image}
+                  alt={cat.name}
+                  className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="font-display text-xs font-bold text-[#0F172A] group-hover:text-[#312E81] line-clamp-1">
+                {cat.name}
+              </div>
+              <div className="text-[10.5px] font-semibold text-[#C59B49] mt-0.5">
+                {cat.product_count}+ Items
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Flagship 5G Smartphones — Clean 4-Col Editorial Grid */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#C59B49]">
               Flagship Tech
             </span>
-            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
               Curated 5G Smartphones
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
@@ -96,10 +146,39 @@ export default function HomePage() {
             Explore All (105+) <ChevronRight className="w-3.5 h-3.5 text-[#D4A853]" />
           </Link>
         </div>
-        <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {smartphoneDeals.map((p) => (
-            <ProductCard key={p.id} product={p} compact />
+            <ProductCard key={p.id} product={p} />
           ))}
+        </div>
+      </section>
+
+      {/* Luxury Concierge Dark Feature Banner */}
+      <section className="rounded-3xl bg-gradient-to-r from-[#0B1120] via-[#131C33] to-[#1E1B4B] text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#D4A853]/25 shadow-xl">
+        <div className="space-y-2 max-w-xl">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D4A853]/15 border border-[#D4A853]/40 text-[#E7C677] text-[10.5px] font-bold uppercase tracking-[0.15em]">
+            <Crown className="w-3.5 h-3.5" /> MitraCrown Privilege
+          </span>
+          <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
+            Protected by Open-Box Verification &amp; Instant UPI Settlement
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Inspect every flagship device at your doorstep before sharing your 4-digit OTP. Earn MitraCoins on every order.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3 shrink-0">
+          <Link
+            href="/search?sort=rating"
+            className="px-6 py-3 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] font-bold text-xs sm:text-sm shadow-lg transition-all"
+          >
+            Shop Top Rated
+          </Link>
+          <Link
+            href="/orders"
+            className="px-6 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white font-bold text-xs sm:text-sm transition-all"
+          >
+            Track Orders
+          </Link>
         </div>
       </section>
 
@@ -169,14 +248,14 @@ export default function HomePage() {
         ))}
       </section>
 
-      {/* Shelf 2: Best of Electronics */}
-      <section className="luxury-card rounded-3xl p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+      {/* Best of Electronics — Clean 4-Col Grid */}
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
+            <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#C59B49]">
               Audio &amp; Computing
             </span>
-            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
+            <h2 className="font-display text-xl sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
               Best of Electronics
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
@@ -190,67 +269,9 @@ export default function HomePage() {
             Explore All (420+) <ChevronRight className="w-3.5 h-3.5 text-[#D4A853]" />
           </Link>
         </div>
-        <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
           {electronicsDeals.map((p) => (
-            <ProductCard key={p.id} product={p} compact />
-          ))}
-        </div>
-      </section>
-
-      {/* Full Subcategory Explorer Grid */}
-      <section className="luxury-card rounded-3xl p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-3 mb-6">
-          <div>
-            <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
-              Complete Directory
-            </span>
-            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] flex items-center gap-2 mt-0.5">
-              <Sparkles className="w-5 h-5 text-[#C59B49]" /> Shop All Categories &amp; Subcategories
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Every category &amp; subcategory stocked with {catalogStats.minSubcategoryCount}+ curated INR products
-            </p>
-          </div>
-          <Link href="/search" className="text-xs font-bold text-[#312E81] hover:underline">
-            Browse All {catalogStats.totalProducts.toLocaleString("en-IN")}+ Products →
-          </Link>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {categories.map((cat) => (
-            <div
-              key={cat.slug}
-              className="border border-[#E7E2DA] rounded-2xl p-4 bg-[#FAF8F5] hover:border-[#C59B49] transition-colors"
-            >
-              <Link href={`/category/${cat.slug}`} className="flex items-center gap-3 mb-3.5 group">
-                <img
-                  src={cat.image}
-                  alt={cat.name}
-                  className="w-12 h-12 rounded-xl object-contain bg-white border border-[#E7E2DA] p-1.5 shrink-0"
-                />
-                <div>
-                  <div className="font-display text-sm font-bold text-[#0F172A] group-hover:text-[#312E81]">
-                    {cat.name}
-                  </div>
-                  <div className="text-[11px] font-bold text-[#C59B49]">
-                    {cat.product_count} Items
-                  </div>
-                </div>
-              </Link>
-              <div className="space-y-1.5">
-                {cat.subcategories?.map((sub) => (
-                  <Link
-                    key={sub.slug}
-                    href={`/subcategory/${sub.slug}`}
-                    className="flex items-center justify-between text-xs px-3 py-2 rounded-xl bg-white border border-[#E7E2DA] hover:border-[#312E81]/40 hover:text-[#312E81] transition-colors"
-                  >
-                    <span className="font-semibold text-[#0F172A] truncate">{sub.name}</span>
-                    <span className="text-[10.5px] font-bold text-[#0F766E] shrink-0 ml-2 tabular-nums">
-                      {sub.product_count}+
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </div>
+            <ProductCard key={p.id} product={p} />
           ))}
         </div>
       </section>
@@ -258,15 +279,15 @@ export default function HomePage() {
       {/* Dynamic Recently Viewed / Crown Picks Shelf */}
       <RecentlyViewedShelf />
 
-      {/* Shelf 3: Mega Savings */}
+      {/* Private Sale: Mega Savings */}
       <section className="luxury-card rounded-3xl p-5 sm:p-7">
         <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
           <div>
             <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
               Private Sale
             </span>
-            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] mt-0.5">
-              Mega Savings • Biggest Markdowns
+            <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] mt-0.5 flex items-center gap-2">
+              <Sparkles className="w-5 h-5 text-[#C59B49]" /> Mega Savings • Biggest Markdowns
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
               Handpicked offers across top Indian &amp; global brands
