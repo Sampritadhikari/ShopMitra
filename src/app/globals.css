@@ -46,14 +46,18 @@
   font-variant-numeric: tabular-nums;
 }
 
-.luxury-card {
-  background-color: var(--sm-surface);
-  border: 1px solid var(--sm-border);
-  box-shadow: 0 4px 20px -6px rgba(11, 17, 32, 0.06);
-}
+@layer components {
+  .luxury-card {
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-border);
+    box-shadow: 0 4px 20px -6px rgba(11, 17, 32, 0.06);
+    transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+  }
 
-.luxury-card:hover {
-  box-shadow: 0 14px 34px -10px rgba(11, 17, 32, 0.12);
+  .luxury-card:hover {
+    border-color: #d4a853;
+    box-shadow: 0 16px 38px -10px rgba(212, 168, 83, 0.42);
+  }
 }
 
 /* Clean custom scrollbars for horizontal shelves */
