@@ -33,7 +33,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "ShopMitra | Curated Luxury & Flagship Marketplace — India",
   description:
-    "Discover 3,570+ curated flagship products in INR with MitraAssured authenticity, Razorpay/SecurePay UPI/Card/EMI/COD checkout, Open-Box Delivery & MitraKart Live Tracking.",
+    "Discover 3,570+ curated flagship products in INR with MitraAssured authenticity, Razorpay/SecurePay UPI/Card/EMI/COD checkout & MitraKart Live Tracking.",
 };
 
 export default function RootLayout({

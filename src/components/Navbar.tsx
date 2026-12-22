@@ -191,7 +191,7 @@ export function Navbar() {
               <Crown className="w-3.5 h-3.5 text-[#D4A853]" />
               <span className="font-medium">
                 Complimentary Express Delivery on ₹499+ <span className="hidden sm:inline text-slate-500 mx-1.5">•</span>{" "}
-                <span className="hidden sm:inline">Open-Box Verified Authenticity</span>
+                <span className="hidden sm:inline">100% Authentic &amp; MitraAssured</span>
               </span>
             </div>
             <div className="flex items-center gap-4">
@@ -513,7 +513,7 @@ export function Navbar() {
             </div>
             <div className="p-5 space-y-4 text-xs">
               <p className="text-slate-600">
-                Enter your Indian 6-digit pincode or use GPS to see accurate delivery timelines &amp; Open-Box serviceability.
+                Enter your Indian 6-digit pincode or use GPS to see accurate delivery timelines &amp; serviceability.
               </p>
 
               <div className="space-y-2">

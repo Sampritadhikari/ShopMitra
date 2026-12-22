@@ -139,7 +139,7 @@ export default function HomePage() {
               Curated 5G Smartphones
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
-              Open-Box Delivery Verification • Starting {formatINR(13999)}
+              MitraAssured Authenticity • Starting {formatINR(13999)}
             </p>
           </div>
           <Link
@@ -160,10 +160,10 @@ export default function HomePage() {
       <section className="rounded-3xl bg-gradient-to-r from-[#0B1120] via-[#131C33] to-[#1E1B4B] text-white p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-[#D4A853]/25 shadow-xl">
         <div className="space-y-2 max-w-xl">
           <h2 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Protected by Open-Box Verification &amp; Instant UPI Settlement
+            Protected by MitraAssured Authenticity &amp; Instant UPI Settlement
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Inspect every flagship device at your doorstep before sharing your 4-digit OTP. Earn MitraCoins on every order.
+            Shop curated flagship devices with verified express delivery and earn MitraCoins on every order.
           </p>
         </div>
         <div className="flex flex-wrap gap-3 shrink-0">

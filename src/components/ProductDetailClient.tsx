@@ -101,7 +101,7 @@ export function ProductDetailClient({
         setPinStatus(
           `Delivery by ${data.estimatedDate} to ${data.city} (${data.pincode}) • Hub: ${data.hubName} • ${
             product.price >= 499 ? "FREE Delivery" : "₹40 Delivery"
-          }${data.obdAvailable ? " • Open-Box Eligible" : ""}`
+          }${data.codAvailable ? " • COD Available" : ""}`
         );
       } else {
         setPinStatus(data.error || "Not serviceable for this pincode");
@@ -425,21 +425,6 @@ export function ProductDetailClient({
               </div>
               {pinStatus && <div className="text-xs font-bold text-gray-900">{pinStatus}</div>}
 
-              {product.is_open_box_eligible === 1 && (
-                <div className="pt-2.5 border-t border-emerald-200/70 flex items-start gap-2.5 text-xs">
-                  <PackageCheck className="w-5 h-5 text-[#0B1120] shrink-0 mt-0.5" />
-                  <div>
-                    <div className="font-bold text-[#0B1120]">
-                      Open-Box Delivery Eligible (Doorstep Verification)
-                    </div>
-                    <p className="text-gray-600 text-[11.5px] leading-relaxed mt-0.5">
-                      Our MitraKart Wishmaster will open the outer &amp; brand packaging in front of you at
-                      delivery. Inspect the item for physical damage or missing accessories before
-                      sharing your 4-digit delivery OTP.
-                    </p>
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Highlights & Seller */}

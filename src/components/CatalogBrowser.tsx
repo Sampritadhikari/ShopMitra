@@ -221,7 +221,7 @@ export function CatalogBrowser({
             </div>
           </div>
 
-          {/* MitraAssured & Open-Box Toggles */}
+          {/* MitraAssured Toggle */}
           <div className="p-4 space-y-2.5">
             <label className="flex items-center gap-2.5 text-xs font-semibold text-gray-800 cursor-pointer">
               <input
@@ -232,16 +232,6 @@ export function CatalogBrowser({
               />
               <ShieldCheck className="w-4 h-4 text-[#C59B49]" />
               <span>MitraAssured Only</span>
-            </label>
-            <label className="flex items-center gap-2.5 text-xs font-semibold text-gray-800 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={openBoxOnly}
-                onChange={(e) => setOpenBoxOnly(e.target.checked)}
-                className="accent-[#0B1120] w-4 h-4"
-              />
-              <PackageCheck className="w-4 h-4 text-[#0B1120]" />
-              <span>Open-Box Delivery</span>
             </label>
           </div>
 

@@ -25,7 +25,7 @@ export default function LoginPage() {
         </div>
         <h1 className="text-2xl font-bold text-gray-900">Sign in to ShopMitra</h1>
         <p className="text-sm text-gray-600 max-w-md mx-auto">
-          Access your orders, live MitraKart Open-Box Delivery OTPs, saved addresses, Wishlist &amp; MitraCoins.
+          Access your orders, live MitraKart delivery updates, saved addresses, Wishlist &amp; MitraCoins.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-left max-w-2xl mx-auto pt-2">
           <div className="p-3.5 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
@@ -35,8 +35,8 @@ export default function LoginPage() {
           </div>
           <div className="p-3.5 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
             <PackageCheck className="w-5 h-5 text-[#C59B49] mb-1.5" />
-            <div className="font-bold">Open-Box Security</div>
-            <div className="text-gray-500 mt-0.5">Inspect electronics at doorstep before OTP</div>
+            <div className="font-bold">MitraAssured Quality</div>
+            <div className="text-gray-500 mt-0.5">100% authentic products from verified hubs</div>
           </div>
           <div className="p-3.5 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
             <Truck className="w-5 h-5 text-[#0B1120] mb-1.5" />

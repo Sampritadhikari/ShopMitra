@@ -1345,7 +1345,7 @@ function CheckoutContent() {
           </div>
           <div className="px-5 py-3 bg-[#FAF8F5] border-t border-gray-200 text-xs text-gray-600 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-[#0B1120] shrink-0" />
-            Safe &amp; Encrypted INR Payments • Open-Box Delivery Protected
+            Safe &amp; Encrypted INR Payments • 100% Authentic &amp; Protected
           </div>
         </div>
       </div>

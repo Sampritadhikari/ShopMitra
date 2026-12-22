@@ -157,7 +157,7 @@ export function AuthModal() {
             <p className="text-emerald-100/85 text-sm leading-relaxed">
               {step === "verify"
                 ? "Enter the 6-digit verification code sent to your registered mobile or email."
-                : "Get instant access to your Orders, Wishlist, MitraCoins & Open-Box Delivery OTPs."}
+                : "Get instant access to your Orders, Wishlist, MitraCoins & Express Delivery."}
             </p>
           </div>
 

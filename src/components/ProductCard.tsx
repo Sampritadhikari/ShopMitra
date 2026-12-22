@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Heart, Star, ShieldCheck, PackageCheck, ShoppingBag } from "lucide-react";
+import { Heart, Star, ShieldCheck, ShoppingBag } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { formatINR, formatIndianCount } from "@/lib/format";
 import type { ProductRow } from "@/lib/catalog";
@@ -41,13 +41,6 @@ export function ProductCard({
           className={`w-4 h-4 ${isWished ? "fill-rose-600 text-rose-600" : "text-slate-400"}`}
         />
       </button>
-
-      {/* Open-Box Delivery micro-pill */}
-      {product.is_open_box_eligible === 1 && !compact && (
-        <span className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0B1120]/90 text-white text-[10px] font-semibold backdrop-blur-xs">
-          <PackageCheck className="w-3 h-3 text-[#D4A853]" /> Open-Box
-        </span>
-      )}
 
       {/* Image Stage */}
       <Link href={`/product/${product.slug}`} className="block p-3 pb-0">

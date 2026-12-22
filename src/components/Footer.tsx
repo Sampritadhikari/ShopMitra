@@ -18,7 +18,7 @@ export function Footer({ categories = [] }: { categories?: CategoryRow[] }) {
             </span>
           </div>
           <p className="text-[11.5px] leading-relaxed text-slate-400">
-            India&apos;s curated luxury &amp; flagship marketplace with Open-Box Delivery verification.
+            India&apos;s curated luxury &amp; flagship marketplace with verified express delivery.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ export function Footer({ categories = [] }: { categories?: CategoryRow[] }) {
           </h4>
           <ul className="space-y-2.5 text-slate-300">
             <li><Link href="/orders" className="hover:text-white">Payments &amp; UPI</Link></li>
-            <li><Link href="/orders" className="hover:text-white">Open-Box Delivery</Link></li>
+            <li><Link href="/orders" className="hover:text-white">Express Delivery</Link></li>
             <li><Link href="/orders" className="hover:text-white">Returns &amp; Refunds</Link></li>
             <li><Link href="/search" className="hover:text-white">Warranty Support</Link></li>
           </ul>
@@ -101,7 +101,7 @@ export function Footer({ categories = [] }: { categories?: CategoryRow[] }) {
               <Truck className="w-4 h-4 text-[#D4A853]" /> MitraKart Express
             </Link>
             <span className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#D4A853]" /> Open-Box Verified
+              <ShieldCheck className="w-4 h-4 text-[#D4A853]" /> MitraAssured Quality
             </span>
             <span className="flex items-center gap-1.5">
               <Crown className="w-4 h-4 text-[#D4A853]" /> MitraCrown Privilege

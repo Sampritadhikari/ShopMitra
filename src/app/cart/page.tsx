@@ -105,12 +105,6 @@ export default function CartPage() {
                     </div>
                   </div>
 
-                  {item.is_open_box_eligible === 1 && (
-                    <div className="inline-flex items-center gap-1 text-[11px] text-[#0B1120] bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-medium">
-                      <PackageCheck className="w-3.5 h-3.5" /> Open-Box Delivery Verification Included
-                    </div>
-                  )}
-
                   <div className="flex items-baseline gap-2.5 pt-1">
                     <span className="text-lg font-extrabold text-gray-950">
                       {formatINR(item.price * item.quantity)}
