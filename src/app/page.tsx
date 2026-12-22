@@ -60,19 +60,23 @@ export default function HomePage() {
         {highlights.map((h, idx) => (
           <div
             key={h.id}
-            className="luxury-card rounded-2xl px-4 py-3.5 flex items-center gap-3.5"
+            className="group relative overflow-hidden luxury-card rounded-2xl px-4 py-4 flex items-center gap-3.5 transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4A853] hover:shadow-[0_14px_34px_-10px_rgba(212,168,83,0.45)] cursor-default"
           >
             <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#D4A853]/10 via-transparent to-[#312E81]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+            />
+            <div
+              className={`relative w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:shadow-[0_0_16px_rgba(212,168,83,0.5)] ${
                 idx % 2 === 0
                   ? "bg-[#0B1120] text-[#D4A853]"
-                  : "bg-[#FBF5E6] text-[#C59B49] border border-[#C59B49]/30"
+                  : "bg-[#FBF5E6] text-[#C59B49] border border-[#C59B49]/30 group-hover:bg-[#0B1120] group-hover:text-[#D4A853]"
               }`}
             >
               {renderHighlightIcon(h.icon_name)}
             </div>
-            <div>
-              <div className="font-display font-bold text-xs sm:text-sm text-[#0F172A]">
+            <div className="relative">
+              <div className="font-display font-bold text-xs sm:text-sm text-[#0F172A] group-hover:text-[#8B651B] transition-colors">
                 {h.title}
               </div>
               <div className="text-[11px] sm:text-xs text-slate-600">{h.subtitle}</div>
