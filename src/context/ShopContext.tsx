@@ -329,8 +329,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     >
       {children}
       {toast && (
-        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0F1C18] text-white border border-[#D4AF37]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
-          <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0B1120] text-white border border-[#D4A853]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
+          <span className="w-2 h-2 rounded-full bg-[#D4A853]" />
           {toast}
         </div>
       )}

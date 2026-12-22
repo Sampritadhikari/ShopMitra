@@ -146,9 +146,9 @@ export function AuthModal() {
         </button>
 
         {/* Left Flipkart-style Brand Panel in Royal Emerald & Champagne Gold */}
-        <div className="md:col-span-5 bg-gradient-to-br from-[#064E3B] via-[#053E2F] to-[#03291F] text-white p-8 flex flex-col justify-between">
+        <div className="md:col-span-5 bg-gradient-to-br from-[#0B1120] via-[#1E293B] to-[#03291F] text-white p-8 flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#E5C158] text-xs font-semibold mb-5">
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#D4A853]/15 border border-[#D4A853]/40 text-[#E7C677] text-xs font-semibold mb-5">
               <Crown className="w-3.5 h-3.5" /> ShopMitra Crown Access
             </div>
             <h2 className="text-2xl font-bold tracking-tight mb-3">
@@ -163,11 +163,11 @@ export function AuthModal() {
 
           <div className="mt-8 space-y-2.5 pt-6 border-t border-white/10 text-xs text-emerald-100/80">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#D4AF37]" />
+              <ShieldCheck className="w-4 h-4 text-[#D4A853]" />
               <span>100% Genuine MitraAssured Products</span>
             </div>
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#D4AF37]" />
+              <Sparkles className="w-4 h-4 text-[#D4A853]" />
               <span>Earn MitraCoins on every ₹100 spent</span>
             </div>
           </div>
@@ -186,7 +186,7 @@ export function AuthModal() {
                 }}
                 className={`pb-2.5 border-b-2 transition-colors ${
                   mode === "otp"
-                    ? "border-[#064E3B] text-[#064E3B] font-semibold"
+                    ? "border-[#0B1120] text-[#0B1120] font-semibold"
                     : "border-transparent text-gray-500 hover:text-gray-800"
                 }`}
               >
@@ -200,7 +200,7 @@ export function AuthModal() {
                 }}
                 className={`pb-2.5 border-b-2 transition-colors ${
                   mode === "password"
-                    ? "border-[#064E3B] text-[#064E3B] font-semibold"
+                    ? "border-[#0B1120] text-[#0B1120] font-semibold"
                     : "border-transparent text-gray-500 hover:text-gray-800"
                 }`}
               >
@@ -226,25 +226,25 @@ export function AuthModal() {
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="e.g. 9876543210 or name@example.in"
-                    className="w-full border-b-2 border-gray-300 focus:border-[#064E3B] py-2 text-sm outline-none transition-colors"
+                    className="w-full border-b-2 border-gray-300 focus:border-[#0B1120] py-2 text-sm outline-none transition-colors"
                   />
                 </div>
                 <p className="text-[11px] text-gray-500 leading-relaxed">
                   By continuing, you agree to ShopMitra&apos;s{" "}
-                  <span className="text-[#064E3B] font-semibold cursor-pointer">Terms of Use</span> and{" "}
-                  <span className="text-[#064E3B] font-semibold cursor-pointer">Privacy Policy</span>.
+                  <span className="text-[#0B1120] font-semibold cursor-pointer">Terms of Use</span> and{" "}
+                  <span className="text-[#0B1120] font-semibold cursor-pointer">Privacy Policy</span>.
                 </p>
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-sm bg-[#C68B28] hover:bg-[#B0791E] text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-3 rounded-sm bg-[#C59B49] hover:bg-[#B0883A] text-white font-semibold text-sm shadow-sm transition-colors flex items-center justify-center gap-2 cursor-pointer"
                 >
                   {loading ? "Sending OTP..." : "Request OTP"} <ArrowRight className="w-4 h-4" />
                 </button>
 
                 <div className="pt-3 border-t border-gray-200">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1.5">
-                    <UserCheck className="w-3.5 h-3.5 text-[#C68B28]" /> Instant 1-Click Demo Sign-In
+                    <UserCheck className="w-3.5 h-3.5 text-[#C59B49]" /> Instant 1-Click Demo Sign-In
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     <button
@@ -253,7 +253,7 @@ export function AuthModal() {
                       onClick={() => handlePasswordLogin("aarav@shopmitra.in", "mitra123")}
                       className="p-2 text-left rounded border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-xs transition-colors cursor-pointer"
                     >
-                      <div className="font-bold text-[#064E3B]">Customer</div>
+                      <div className="font-bold text-[#0B1120]">Customer</div>
                       <div className="text-[10.5px] text-gray-600 truncate">Aarav Sharma</div>
                     </button>
                     <button
@@ -288,7 +288,7 @@ export function AuthModal() {
                   <button
                     type="button"
                     onClick={() => setStep("identifier")}
-                    className="text-[#064E3B] font-semibold hover:underline"
+                    className="text-[#0B1120] font-semibold hover:underline"
                   >
                     Change
                   </button>
@@ -312,7 +312,7 @@ export function AuthModal() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Enter your name"
-                      className="w-full border border-gray-300 focus:border-[#064E3B] rounded px-3 py-2 text-sm outline-none"
+                      className="w-full border border-gray-300 focus:border-[#0B1120] rounded px-3 py-2 text-sm outline-none"
                     />
                   </div>
                 )}
@@ -329,7 +329,7 @@ export function AuthModal() {
                         maxLength={1}
                         value={d}
                         onChange={(e) => handleDigitChange(idx, e.target.value)}
-                        className="h-11 text-center text-lg font-bold border-b-2 border-gray-300 focus:border-[#064E3B] outline-none bg-gray-50 rounded-t"
+                        className="h-11 text-center text-lg font-bold border-b-2 border-gray-300 focus:border-[#0B1120] outline-none bg-gray-50 rounded-t"
                       />
                     ))}
                   </div>
@@ -343,7 +343,7 @@ export function AuthModal() {
                     <button
                       type="button"
                       onClick={handleRequestOtp}
-                      className="text-[#064E3B] font-semibold hover:underline"
+                      className="text-[#0B1120] font-semibold hover:underline"
                     >
                       Resend OTP
                     </button>
@@ -353,7 +353,7 @@ export function AuthModal() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full py-3 rounded-sm bg-[#064E3B] hover:bg-[#053E2F] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer"
+                  className="w-full py-3 rounded-sm bg-[#0B1120] hover:bg-[#1E293B] text-white font-semibold text-sm shadow-sm transition-colors cursor-pointer"
                 >
                   {loading ? "Verifying..." : "Verify & Continue"}
                 </button>
@@ -375,7 +375,7 @@ export function AuthModal() {
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     placeholder="Email or Mobile Number"
-                    className="w-full border border-gray-300 focus:border-[#064E3B] rounded px-3 py-2 text-sm outline-none"
+                    className="w-full border border-gray-300 focus:border-[#0B1120] rounded px-3 py-2 text-sm outline-none"
                   />
                   <input
                     type="password"
@@ -383,12 +383,12 @@ export function AuthModal() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Password"
-                    className="w-full border border-gray-300 focus:border-[#064E3B] rounded px-3 py-2 text-sm outline-none"
+                    className="w-full border border-gray-300 focus:border-[#0B1120] rounded px-3 py-2 text-sm outline-none"
                   />
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-2.5 rounded-sm bg-[#064E3B] hover:bg-[#053E2F] text-white font-semibold text-sm cursor-pointer"
+                    className="w-full py-2.5 rounded-sm bg-[#0B1120] hover:bg-[#1E293B] text-white font-semibold text-sm cursor-pointer"
                   >
                     Sign In
                   </button>
@@ -396,7 +396,7 @@ export function AuthModal() {
 
                 <div className="pt-3 border-t border-gray-200">
                   <div className="text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-2 flex items-center gap-1.5">
-                    <UserCheck className="w-3.5 h-3.5 text-[#C68B28]" /> Instant 1-Click Role Switcher
+                    <UserCheck className="w-3.5 h-3.5 text-[#C59B49]" /> Instant 1-Click Role Switcher
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <button
@@ -404,7 +404,7 @@ export function AuthModal() {
                       onClick={() => handlePasswordLogin("aarav@shopmitra.in", "mitra123")}
                       className="p-2 text-left rounded border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-xs transition-colors cursor-pointer"
                     >
-                      <div className="font-bold text-[#064E3B]">Customer</div>
+                      <div className="font-bold text-[#0B1120]">Customer</div>
                       <div className="text-[11px] text-gray-600 truncate">Aarav Sharma</div>
                     </button>
                     <button
@@ -437,7 +437,7 @@ export function AuthModal() {
                 setMode("otp");
                 setStep("identifier");
               }}
-              className="text-[#064E3B] font-semibold hover:underline"
+              className="text-[#0B1120] font-semibold hover:underline"
             >
               Create an account via OTP
             </button>

@@ -414,13 +414,13 @@ function CheckoutContent() {
   if (placedOrder) {
     return (
       <div className="max-w-[820px] mx-auto px-4 py-8">
-        <div className="bg-white rounded-md border border-[#E2E8E5] overflow-hidden shadow-lg">
-          <div className="bg-gradient-to-r from-[#064E3B] to-[#047857] text-white p-6 sm:p-8 flex items-center gap-4">
-            <div className="w-14 h-14 rounded-full bg-[#D4AF37] text-[#053E2F] flex items-center justify-center shrink-0">
+        <div className="bg-white rounded-md border border-[#E7E2DA] overflow-hidden shadow-lg">
+          <div className="bg-gradient-to-r from-[#0B1120] to-[#0F766E] text-white p-6 sm:p-8 flex items-center gap-4">
+            <div className="w-14 h-14 rounded-full bg-[#D4A853] text-[#1E293B] flex items-center justify-center shrink-0">
               <CheckCircle2 className="w-8 h-8" />
             </div>
             <div>
-              <div className="text-xs font-bold uppercase tracking-wider text-[#E5C158]">
+              <div className="text-xs font-bold uppercase tracking-wider text-[#E7C677]">
                 Order Confirmed Successfully
               </div>
               <h1 className="text-xl sm:text-2xl font-extrabold mt-0.5">
@@ -435,16 +435,16 @@ function CheckoutContent() {
 
           <div className="p-6 space-y-5 text-sm">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              <div className="p-3.5 rounded bg-[#F7FAF9] border border-[#DCE7E2]">
+              <div className="p-3.5 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
                 <div className="text-xs text-gray-500">Total Paid / Payable</div>
                 <div className="text-lg font-extrabold text-gray-900 mt-0.5">
                   {formatINR(placedOrder.total_amount)}
                 </div>
-                <div className="text-[11px] font-semibold text-[#047857]">
+                <div className="text-[11px] font-semibold text-[#0F766E]">
                   {placedOrder.payment_method} • {placedOrder.payment_status}
                 </div>
               </div>
-              <div className="p-3.5 rounded bg-[#F7FAF9] border border-[#DCE7E2]">
+              <div className="p-3.5 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
                 <div className="text-xs text-gray-500">Estimated Delivery</div>
                 <div className="text-base font-bold text-gray-900 mt-0.5">
                   {placedOrder.estimated_delivery}
@@ -462,9 +462,9 @@ function CheckoutContent() {
 
             {placedOrder.is_open_box === 1 && (
               <div className="p-4 rounded-md bg-emerald-50 border border-emerald-200 flex items-start gap-3">
-                <PackageCheck className="w-6 h-6 text-[#064E3B] shrink-0 mt-0.5" />
+                <PackageCheck className="w-6 h-6 text-[#0B1120] shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold text-[#064E3B] text-sm">
+                  <div className="font-bold text-[#0B1120] text-sm">
                     Open-Box Delivery Security OTP: <span className="tracking-widest bg-white px-2 py-0.5 rounded border border-emerald-300 ml-1">{placedOrder.obd_otp}</span>
                   </div>
                   <p className="text-xs text-emerald-900 mt-1 leading-relaxed">
@@ -476,10 +476,10 @@ function CheckoutContent() {
             )}
 
             {/* Order Confirmation Email & SMS Dispatch Card */}
-            <div className="p-4 rounded-md bg-[#F7FAF9] border border-[#DCE7E2] space-y-3 text-xs">
+            <div className="p-4 rounded-md bg-[#FAF8F5] border border-[#E7E2DA] space-y-3 text-xs">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <div className="font-bold text-sm text-[#064E3B] flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#C68B28]" /> Order Confirmation Sent to Your Mail / Mobile
+                <div className="font-bold text-sm text-[#0B1120] flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#C59B49]" /> Order Confirmation Sent to Your Mail / Mobile
                 </div>
                 <span className="text-[11px] font-semibold text-gray-500">
                   Order #{placedOrder.order_number}
@@ -493,9 +493,9 @@ function CheckoutContent() {
                       <div className="flex items-center justify-between gap-2 flex-wrap">
                         <div className="flex items-center gap-2">
                           {nf.channel === "EMAIL" ? (
-                            <Mail className="w-3.5 h-3.5 text-[#064E3B]" />
+                            <Mail className="w-3.5 h-3.5 text-[#0B1120]" />
                           ) : (
-                            <MessageSquareText className="w-3.5 h-3.5 text-[#C68B28]" />
+                            <MessageSquareText className="w-3.5 h-3.5 text-[#C59B49]" />
                           )}
                           <span className="font-bold text-gray-900">{nf.channel}:</span>
                           <span className="font-mono text-gray-700">{nf.recipient}</span>
@@ -504,7 +504,7 @@ function CheckoutContent() {
                           <span
                             className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                               nf.status === "SENT"
-                                ? "bg-emerald-100 text-[#047857]"
+                                ? "bg-emerald-100 text-[#0F766E]"
                                 : nf.status === "FAILED"
                                 ? "bg-rose-100 text-rose-700"
                                 : "bg-amber-100 text-amber-800"
@@ -515,7 +515,7 @@ function CheckoutContent() {
                           <button
                             type="button"
                             onClick={() => setPreviewNotifIdx(previewNotifIdx === idx ? null : idx)}
-                            className="text-[#064E3B] font-bold hover:underline cursor-pointer"
+                            className="text-[#0B1120] font-bold hover:underline cursor-pointer"
                           >
                             {previewNotifIdx === idx ? "Hide Details" : "View Message"}
                           </button>
@@ -572,12 +572,12 @@ function CheckoutContent() {
                   value={resendEmailInput}
                   onChange={(e) => setResendEmailInput(e.target.value)}
                   placeholder="Send order copy to Email or 10-digit Mobile..."
-                  className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#064E3B]"
+                  className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#0B1120]"
                 />
                 <button
                   type="submit"
                   disabled={resendingNotif}
-                  className="px-4 py-1.5 rounded bg-[#064E3B] text-white font-bold cursor-pointer disabled:opacity-60"
+                  className="px-4 py-1.5 rounded bg-[#0B1120] text-white font-bold cursor-pointer disabled:opacity-60"
                 >
                   {resendingNotif ? "Sending..." : "Send Copy"}
                 </button>
@@ -587,13 +587,13 @@ function CheckoutContent() {
             <div className="flex flex-wrap gap-3 pt-2">
               <Link
                 href={`/orders?track=${placedOrder.order_number}`}
-                className="px-6 py-2.5 rounded-[3px] bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold text-xs sm:text-sm inline-flex items-center gap-2"
               >
                 Track Live Order <ArrowRight className="w-4 h-4" />
               </Link>
               <Link
                 href="/"
-                className="px-6 py-2.5 rounded-[3px] border border-gray-300 hover:bg-gray-50 text-gray-800 font-semibold text-xs sm:text-sm"
+                className="px-6 py-2.5 rounded-xl border border-gray-300 hover:bg-gray-50 text-gray-800 font-semibold text-xs sm:text-sm"
               >
                 Continue Shopping
               </Link>
@@ -607,9 +607,9 @@ function CheckoutContent() {
   if (activeItems.length === 0) {
     return (
       <div className="max-w-[900px] mx-auto px-4 py-12 text-center">
-        <div className="bg-white rounded-md border border-[#E2E8E5] p-10 space-y-3">
+        <div className="bg-white rounded-md border border-[#E7E2DA] p-10 space-y-3">
           <h1 className="text-lg font-bold">No items selected for checkout</h1>
-          <Link href="/" className="inline-block px-6 py-2.5 rounded bg-[#064E3B] text-white text-sm font-bold">
+          <Link href="/" className="inline-block px-6 py-2.5 rounded bg-[#0B1120] text-white text-sm font-bold">
             Browse Products
           </Link>
         </div>
@@ -626,23 +626,23 @@ function CheckoutContent() {
         {/* LEFT: 4-Step Flipkart Checkout Accordion */}
         <div className="lg:col-span-8 space-y-3">
           {/* STEP 1: LOGIN OR SIGNUP */}
-          <div className="bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden shadow-xs">
             <div
               className={`px-5 py-3 flex items-center justify-between ${
-                step === 1 ? "bg-[#064E3B] text-white" : "bg-white text-gray-900"
+                step === 1 ? "bg-[#0B1120] text-white" : "bg-white text-gray-900"
               }`}
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`w-5 h-5 rounded-sm text-xs font-bold flex items-center justify-center ${
-                    step === 1 ? "bg-white text-[#064E3B]" : "bg-gray-100 text-[#064E3B]"
+                    step === 1 ? "bg-white text-[#0B1120]" : "bg-gray-100 text-[#0B1120]"
                   }`}
                 >
                   1
                 </span>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    Login {user && step !== 1 && <Check className="w-3.5 h-3.5 text-[#047857]" />}
+                    Login {user && step !== 1 && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
                   </div>
                   {user && step !== 1 && (
                     <div className="text-xs text-gray-700 mt-0.5">
@@ -655,7 +655,7 @@ function CheckoutContent() {
                 <button
                   type="button"
                   onClick={() => setAuthModalOpen(true)}
-                  className="px-4 py-1.5 rounded bg-[#C68B28] hover:bg-[#B0791E] text-white text-xs font-bold cursor-pointer"
+                  className="px-4 py-1.5 rounded bg-[#C59B49] hover:bg-[#B0883A] text-white text-xs font-bold cursor-pointer"
                 >
                   Login / OTP
                 </button>
@@ -694,14 +694,14 @@ function CheckoutContent() {
                         setQuickSigningIn(false);
                       }
                     }}
-                    className="px-4 py-2.5 rounded border border-[#064E3B] text-[#064E3B] hover:bg-emerald-50 text-xs font-bold cursor-pointer disabled:opacity-60"
+                    className="px-4 py-2.5 rounded border border-[#0B1120] text-[#0B1120] hover:bg-emerald-50 text-xs font-bold cursor-pointer disabled:opacity-60"
                   >
                     {quickSigningIn ? "Signing in..." : "1-Click Demo Login"}
                   </button>
                   <button
                     type="button"
                     onClick={() => setAuthModalOpen(true)}
-                    className="px-6 py-2.5 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white text-xs font-bold cursor-pointer"
+                    className="px-6 py-2.5 rounded bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer"
                   >
                     Continue to Login
                   </button>
@@ -711,23 +711,23 @@ function CheckoutContent() {
           </div>
 
           {/* STEP 2: DELIVERY ADDRESS */}
-          <div className="bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden shadow-xs">
             <div
               className={`px-5 py-3 flex items-center justify-between ${
-                step === 2 ? "bg-[#064E3B] text-white" : "bg-white text-gray-900"
+                step === 2 ? "bg-[#0B1120] text-white" : "bg-white text-gray-900"
               }`}
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`w-5 h-5 rounded-sm text-xs font-bold flex items-center justify-center ${
-                    step === 2 ? "bg-white text-[#064E3B]" : "bg-gray-100 text-[#064E3B]"
+                    step === 2 ? "bg-white text-[#0B1120]" : "bg-gray-100 text-[#0B1120]"
                   }`}
                 >
                   2
                 </span>
                 <div>
                   <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                    Delivery Address {step > 2 && selectedAddress && <Check className="w-3.5 h-3.5 text-[#047857]" />}
+                    Delivery Address {step > 2 && selectedAddress && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
                   </div>
                   {step > 2 && selectedAddress && (
                     <div className="text-xs text-gray-700 mt-0.5">
@@ -740,7 +740,7 @@ function CheckoutContent() {
               {step > 2 && (
                 <button
                   onClick={() => setStep(2)}
-                  className="px-3.5 py-1 border border-gray-300 rounded text-xs font-bold text-[#064E3B] hover:bg-gray-50 cursor-pointer"
+                  className="px-3.5 py-1 border border-gray-300 rounded text-xs font-bold text-[#0B1120] hover:bg-gray-50 cursor-pointer"
                 >
                   CHANGE
                 </button>
@@ -756,7 +756,7 @@ function CheckoutContent() {
                       key={addr.id}
                       onClick={() => setSelectedAddressId(addr.id)}
                       className={`p-4 rounded border transition-colors cursor-pointer ${
-                        active ? "border-[#064E3B] bg-emerald-50/40" : "border-gray-200 hover:bg-gray-50"
+                        active ? "border-[#0B1120] bg-emerald-50/40" : "border-gray-200 hover:bg-gray-50"
                       }`}
                     >
                       <div className="flex items-start gap-3">
@@ -764,7 +764,7 @@ function CheckoutContent() {
                           type="radio"
                           checked={active}
                           onChange={() => setSelectedAddressId(addr.id)}
-                          className="mt-1 accent-[#064E3B]"
+                          className="mt-1 accent-[#0B1120]"
                         />
                         <div className="flex-1 text-xs space-y-1">
                           <div className="flex items-center gap-2 flex-wrap">
@@ -785,7 +785,7 @@ function CheckoutContent() {
                                 e.stopPropagation();
                                 setStep(3);
                               }}
-                              className="mt-2 px-6 py-2.5 rounded-[3px] bg-[#C68B28] hover:bg-[#B0791E] text-white font-bold text-xs cursor-pointer"
+                              className="mt-2 px-6 py-2.5 rounded-xl bg-[#C59B49] hover:bg-[#B0883A] text-white font-bold text-xs cursor-pointer"
                             >
                               DELIVER HERE
                             </button>
@@ -799,13 +799,13 @@ function CheckoutContent() {
                 <button
                   type="button"
                   onClick={() => setShowAddAddress(!showAddAddress)}
-                  className="w-full py-3 px-4 rounded border border-dashed border-[#064E3B]/40 text-[#064E3B] text-xs font-bold flex items-center gap-2 hover:bg-emerald-50/50 cursor-pointer"
+                  className="w-full py-3 px-4 rounded border border-dashed border-[#0B1120]/40 text-[#0B1120] text-xs font-bold flex items-center gap-2 hover:bg-emerald-50/50 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" /> Add a new delivery address
                 </button>
 
                 {showAddAddress && (
-                  <form onSubmit={handleSaveAddress} className="p-4 rounded bg-[#F7FAF9] border border-[#DCE7E2] space-y-3 text-xs">
+                  <form onSubmit={handleSaveAddress} className="p-4 rounded bg-[#FAF8F5] border border-[#E7E2DA] space-y-3 text-xs">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <input
                         required
@@ -874,7 +874,7 @@ function CheckoutContent() {
                     </div>
                     <button
                       type="submit"
-                      className="px-6 py-2.5 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                      className="px-6 py-2.5 rounded bg-[#0B1120] text-white font-bold cursor-pointer"
                     >
                       Save &amp; Deliver Here
                     </button>
@@ -885,28 +885,28 @@ function CheckoutContent() {
           </div>
 
           {/* STEP 3: ORDER SUMMARY & COUPONS */}
-          <div className="bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden shadow-xs">
             <div
               className={`px-5 py-3 flex items-center justify-between ${
-                step === 3 ? "bg-[#064E3B] text-white" : "bg-white text-gray-900"
+                step === 3 ? "bg-[#0B1120] text-white" : "bg-white text-gray-900"
               }`}
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`w-5 h-5 rounded-sm text-xs font-bold flex items-center justify-center ${
-                    step === 3 ? "bg-white text-[#064E3B]" : "bg-gray-100 text-[#064E3B]"
+                    step === 3 ? "bg-white text-[#0B1120]" : "bg-gray-100 text-[#0B1120]"
                   }`}
                 >
                   3
                 </span>
                 <div className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                  Order Summary {step > 3 && <Check className="w-3.5 h-3.5 text-[#047857]" />}
+                  Order Summary {step > 3 && <Check className="w-3.5 h-3.5 text-[#0F766E]" />}
                 </div>
               </div>
               {step > 3 && (
                 <button
                   onClick={() => setStep(3)}
-                  className="px-3.5 py-1 border border-gray-300 rounded text-xs font-bold text-[#064E3B] cursor-pointer"
+                  className="px-3.5 py-1 border border-gray-300 rounded text-xs font-bold text-[#0B1120] cursor-pointer"
                 >
                   CHANGE
                 </button>
@@ -927,7 +927,7 @@ function CheckoutContent() {
                         <div className="flex items-baseline gap-2">
                           <span className="font-bold text-base text-gray-950">{formatINR(it.price * it.quantity)}</span>
                           <span className="line-through text-gray-400">{formatINR(it.mrp * it.quantity)}</span>
-                          <span className="text-[#047857] font-bold">{it.discount_percent}% Off</span>
+                          <span className="text-[#0F766E] font-bold">{it.discount_percent}% Off</span>
                         </div>
                       </div>
                     </div>
@@ -935,9 +935,9 @@ function CheckoutContent() {
                 </div>
 
                 {/* Coupons & MitraCoins */}
-                <div className="p-4 rounded bg-[#F7FAF9] border border-[#DCE7E2] space-y-3">
+                <div className="p-4 rounded bg-[#FAF8F5] border border-[#E7E2DA] space-y-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Tag className="w-4 h-4 text-[#064E3B]" />
+                    <Tag className="w-4 h-4 text-[#0B1120]" />
                     <span className="text-xs font-bold text-gray-800">Apply Promo Code:</span>
                     {availableCoupons.map((cp) => (
                       <button
@@ -945,7 +945,7 @@ function CheckoutContent() {
                         type="button"
                         onClick={() => applyCoupon(cp.code)}
                         title={cp.title}
-                        className="px-2 py-0.5 rounded border border-dashed border-[#064E3B]/50 bg-white hover:bg-emerald-50 text-[11px] font-bold text-[#064E3B] cursor-pointer"
+                        className="px-2 py-0.5 rounded border border-dashed border-[#0B1120]/50 bg-white hover:bg-emerald-50 text-[11px] font-bold text-[#0B1120] cursor-pointer"
                       >
                         {cp.code}
                       </button>
@@ -962,14 +962,14 @@ function CheckoutContent() {
                     <button
                       type="button"
                       onClick={() => applyCoupon()}
-                      className="px-4 py-1.5 rounded bg-[#064E3B] text-white text-xs font-bold cursor-pointer"
+                      className="px-4 py-1.5 rounded bg-[#0B1120] text-white text-xs font-bold cursor-pointer"
                     >
                       Apply
                     </button>
                   </div>
                   {couponErr && <div className="text-xs text-rose-600 font-medium">{couponErr}</div>}
                   {appliedCoupon && (
-                    <div className="text-xs font-bold text-[#047857]">
+                    <div className="text-xs font-bold text-[#0F766E]">
                       Applied {appliedCoupon.code}: − {formatINR(appliedCoupon.discount)} ({appliedCoupon.title})
                     </div>
                   )}
@@ -981,12 +981,12 @@ function CheckoutContent() {
                           type="checkbox"
                           checked={useCoins}
                           onChange={(e) => setUseCoins(e.target.checked)}
-                          className="accent-[#064E3B] w-4 h-4"
+                          className="accent-[#0B1120] w-4 h-4"
                         />
-                        <Coins className="w-4 h-4 text-[#C68B28]" />
+                        <Coins className="w-4 h-4 text-[#C59B49]" />
                         Redeem MitraCoins (Balance: {user.mitra_coins} coins)
                       </span>
-                      <span className="font-bold text-[#047857]">
+                      <span className="font-bold text-[#0F766E]">
                         Save up to {formatINR(Math.min(user.mitra_coins, Math.floor(pricing.subtotal * 0.1)))}
                       </span>
                     </label>
@@ -1007,13 +1007,13 @@ function CheckoutContent() {
                       value={notifyEmail}
                       onChange={(e) => setNotifyEmail(e.target.value)}
                       placeholder="Notification Email (optional if signed in via Mobile)"
-                      className="w-full sm:max-w-xs border border-gray-300 rounded px-2.5 py-1.5 text-xs bg-white outline-none focus:border-[#064E3B]"
+                      className="w-full sm:max-w-xs border border-gray-300 rounded px-2.5 py-1.5 text-xs bg-white outline-none focus:border-[#0B1120]"
                     />
                   </div>
                   <button
                     type="button"
                     onClick={() => setStep(4)}
-                    className="px-8 py-3 rounded-[3px] bg-[#C68B28] hover:bg-[#B0791E] text-white font-bold text-sm cursor-pointer shrink-0"
+                    className="px-8 py-3 rounded-xl bg-[#C59B49] hover:bg-[#B0883A] text-white font-bold text-sm cursor-pointer shrink-0"
                   >
                     CONTINUE TO PAYMENT
                   </button>
@@ -1023,16 +1023,16 @@ function CheckoutContent() {
           </div>
 
           {/* STEP 4: FLIPKART-STYLE MULTI-GATEWAY PAYMENT OPTIONS */}
-          <div className="bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden shadow-xs">
+          <div className="bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden shadow-xs">
             <div
               className={`px-5 py-3 flex items-center justify-between ${
-                step === 4 ? "bg-[#064E3B] text-white" : "bg-white text-gray-900"
+                step === 4 ? "bg-[#0B1120] text-white" : "bg-white text-gray-900"
               }`}
             >
               <div className="flex items-center gap-3">
                 <span
                   className={`w-5 h-5 rounded-sm text-xs font-bold flex items-center justify-center ${
-                    step === 4 ? "bg-white text-[#064E3B]" : "bg-gray-100 text-[#064E3B]"
+                    step === 4 ? "bg-white text-[#0B1120]" : "bg-gray-100 text-[#0B1120]"
                   }`}
                 >
                   4
@@ -1047,7 +1047,7 @@ function CheckoutContent() {
             {step === 4 && (
               <div className="grid grid-cols-1 md:grid-cols-12">
                 {/* Left Payment Method Tabs */}
-                <div className="md:col-span-4 bg-[#F7FAF9] border-b md:border-b-0 md:border-r border-gray-200 divide-y divide-gray-200">
+                <div className="md:col-span-4 bg-[#FAF8F5] border-b md:border-b-0 md:border-r border-gray-200 divide-y divide-gray-200">
                   {[
                     { id: "UPI", label: "UPI", sub: "GPay, PhonePe, Paytm", icon: Smartphone },
                     { id: "CARD", label: "Credit / Debit / ATM Card", sub: "Visa, Mastercard, RuPay", icon: CreditCard },
@@ -1064,12 +1064,12 @@ function CheckoutContent() {
                         type="button"
                         onClick={() => setPayMethod(m.id as typeof payMethod)}
                         className={`w-full text-left px-4 py-3.5 flex items-start gap-3 transition-colors cursor-pointer ${
-                          active ? "bg-white border-l-4 border-[#064E3B]" : "hover:bg-white/60"
+                          active ? "bg-white border-l-4 border-[#0B1120]" : "hover:bg-white/60"
                         }`}
                       >
-                        <Icon className={`w-4 h-4 mt-0.5 ${active ? "text-[#064E3B]" : "text-gray-500"}`} />
+                        <Icon className={`w-4 h-4 mt-0.5 ${active ? "text-[#0B1120]" : "text-gray-500"}`} />
                         <div>
-                          <div className={`text-xs font-bold ${active ? "text-[#064E3B]" : "text-gray-800"}`}>
+                          <div className={`text-xs font-bold ${active ? "text-[#0B1120]" : "text-gray-800"}`}>
                             {m.label}
                           </div>
                           <div className="text-[11px] text-gray-500">{m.sub}</div>
@@ -1089,7 +1089,7 @@ function CheckoutContent() {
                             type="radio"
                             checked={upiMode === "app"}
                             onChange={() => setUpiMode("app")}
-                            className="accent-[#064E3B]"
+                            className="accent-[#0B1120]"
                           />
                           Choose UPI App
                         </label>
@@ -1098,7 +1098,7 @@ function CheckoutContent() {
                             type="radio"
                             checked={upiMode === "vpa"}
                             onChange={() => setUpiMode("vpa")}
-                            className="accent-[#064E3B]"
+                            className="accent-[#0B1120]"
                           />
                           Enter Your UPI ID
                         </label>
@@ -1113,7 +1113,7 @@ function CheckoutContent() {
                               onClick={() => setUpiApp(app)}
                               className={`p-3 rounded border text-left font-bold cursor-pointer ${
                                 upiApp === app
-                                  ? "border-[#064E3B] bg-emerald-50 text-[#064E3B]"
+                                  ? "border-[#0B1120] bg-emerald-50 text-[#0B1120]"
                                   : "border-gray-200 text-gray-700"
                               }`}
                             >
@@ -1132,18 +1132,18 @@ function CheckoutContent() {
                                 setUpiVerified(false);
                               }}
                               placeholder="yourname@okhdfcbank"
-                              className="flex-1 border border-gray-300 rounded px-3 py-2 text-xs outline-none focus:border-[#064E3B]"
+                              className="flex-1 border border-gray-300 rounded px-3 py-2 text-xs outline-none focus:border-[#0B1120]"
                             />
                             <button
                               type="button"
                               onClick={() => setUpiVerified(upiId.includes("@"))}
-                              className="px-4 py-2 rounded bg-emerald-50 border border-[#064E3B]/30 text-[#064E3B] text-xs font-bold cursor-pointer"
+                              className="px-4 py-2 rounded bg-emerald-50 border border-[#0B1120]/30 text-[#0B1120] text-xs font-bold cursor-pointer"
                             >
                               Verify
                             </button>
                           </div>
                           {upiVerified && (
-                            <div className="text-xs text-[#047857] font-semibold">
+                            <div className="text-xs text-[#0F766E] font-semibold">
                               ✓ Verified VPA: {upiId} ({user?.name})
                             </div>
                           )}
@@ -1162,7 +1162,7 @@ function CheckoutContent() {
                         value={cardNumber}
                         onChange={(e) => setCardNumber(e.target.value)}
                         placeholder="Card Number"
-                        className="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#064E3B]"
+                        className="w-full border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#0B1120]"
                       />
                       <div className="grid grid-cols-2 gap-3">
                         <input
@@ -1170,7 +1170,7 @@ function CheckoutContent() {
                           value={cardExpiry}
                           onChange={(e) => setCardExpiry(e.target.value)}
                           placeholder="Valid Thru (MM/YY)"
-                          className="border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#064E3B]"
+                          className="border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#0B1120]"
                         />
                         <input
                           type="password"
@@ -1178,7 +1178,7 @@ function CheckoutContent() {
                           value={cardCvv}
                           onChange={(e) => setCardCvv(e.target.value)}
                           placeholder="CVV"
-                          className="border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#064E3B]"
+                          className="border border-gray-300 rounded px-3 py-2.5 outline-none focus:border-[#0B1120]"
                         />
                       </div>
                     </div>
@@ -1193,7 +1193,7 @@ function CheckoutContent() {
                           onClick={() => setSelectedBank(bank)}
                           className={`p-3 rounded border text-left font-semibold cursor-pointer ${
                             selectedBank === bank
-                              ? "border-[#064E3B] bg-emerald-50 text-[#064E3B]"
+                              ? "border-[#0B1120] bg-emerald-50 text-[#0B1120]"
                               : "border-gray-200 text-gray-700"
                           }`}
                         >
@@ -1215,7 +1215,7 @@ function CheckoutContent() {
                             onClick={() => setEmiTenure(months)}
                             className={`w-full p-3 rounded border flex items-center justify-between cursor-pointer ${
                               emiTenure === months
-                                ? "border-[#064E3B] bg-emerald-50 text-[#064E3B] font-bold"
+                                ? "border-[#0B1120] bg-emerald-50 text-[#0B1120] font-bold"
                                 : "border-gray-200 text-gray-700"
                             }`}
                           >
@@ -1236,7 +1236,7 @@ function CheckoutContent() {
                           onClick={() => setWalletBrand(w)}
                           className={`w-full p-3 rounded border text-left font-semibold cursor-pointer ${
                             walletBrand === w
-                              ? "border-[#064E3B] bg-emerald-50 text-[#064E3B]"
+                              ? "border-[#0B1120] bg-emerald-50 text-[#0B1120]"
                               : "border-gray-200 text-gray-700"
                           }`}
                         >
@@ -1256,7 +1256,7 @@ function CheckoutContent() {
                         Enter the 3-digit verification code below to confirm:
                       </p>
                       <div className="flex items-center gap-3">
-                        <div className="px-4 py-2 rounded bg-white border-2 border-[#064E3B] font-mono text-lg font-extrabold tracking-[0.3em] text-[#064E3B] select-none">
+                        <div className="px-4 py-2 rounded bg-white border-2 border-[#0B1120] font-mono text-lg font-extrabold tracking-[0.3em] text-[#0B1120] select-none">
                           {codChallenge}
                         </div>
                         <button
@@ -1286,7 +1286,7 @@ function CheckoutContent() {
                       type="button"
                       disabled={placing}
                       onClick={initiatePayment}
-                      className="w-full sm:w-auto px-10 py-3.5 rounded-[3px] bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
+                      className="w-full sm:w-auto px-10 py-3.5 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold text-sm shadow-md transition-colors cursor-pointer"
                     >
                       {payMethod === "COD"
                         ? `CONFIRM COD ORDER (${formatINR(pricing.totalPayable)})`
@@ -1300,7 +1300,7 @@ function CheckoutContent() {
         </div>
 
         {/* RIGHT: Price Details */}
-        <div className="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden">
+        <div className="lg:col-span-4 lg:sticky lg:top-20 bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-gray-200 text-xs font-bold uppercase tracking-wider text-gray-500">
             Price Details
           </div>
@@ -1311,18 +1311,18 @@ function CheckoutContent() {
             </div>
             <div className="flex justify-between">
               <span>Discount</span>
-              <span className="text-[#047857] font-semibold">− {formatINR(pricing.productDiscount)}</span>
+              <span className="text-[#0F766E] font-semibold">− {formatINR(pricing.productDiscount)}</span>
             </div>
             {pricing.couponDiscount > 0 && (
               <div className="flex justify-between">
                 <span>Coupon ({appliedCoupon?.code})</span>
-                <span className="text-[#047857] font-semibold">− {formatINR(pricing.couponDiscount)}</span>
+                <span className="text-[#0F766E] font-semibold">− {formatINR(pricing.couponDiscount)}</span>
               </div>
             )}
             {pricing.coinsDiscount > 0 && (
               <div className="flex justify-between">
                 <span>MitraCoins Redeemed</span>
-                <span className="text-[#047857] font-semibold">− {formatINR(pricing.coinsDiscount)}</span>
+                <span className="text-[#0F766E] font-semibold">− {formatINR(pricing.coinsDiscount)}</span>
               </div>
             )}
             <div className="flex justify-between">
@@ -1331,7 +1331,7 @@ function CheckoutContent() {
             </div>
             <div className="flex justify-between">
               <span>Delivery Charges</span>
-              <span className="text-[#047857] font-bold">
+              <span className="text-[#0F766E] font-bold">
                 {pricing.deliveryFee === 0 ? "FREE" : formatINR(pricing.deliveryFee)}
               </span>
             </div>
@@ -1339,12 +1339,12 @@ function CheckoutContent() {
               <span>Total Payable</span>
               <span>{formatINR(pricing.totalPayable)}</span>
             </div>
-            <div className="pt-2 border-t border-gray-100 text-xs font-bold text-[#047857]">
+            <div className="pt-2 border-t border-gray-100 text-xs font-bold text-[#0F766E]">
               Total Savings: {formatINR(pricing.totalSavings)}
             </div>
           </div>
-          <div className="px-5 py-3 bg-[#F7FAF9] border-t border-gray-200 text-xs text-gray-600 flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-[#064E3B] shrink-0" />
+          <div className="px-5 py-3 bg-[#FAF8F5] border-t border-gray-200 text-xs text-gray-600 flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-[#0B1120] shrink-0" />
             Safe &amp; Encrypted INR Payments • Open-Box Delivery Protected
           </div>
         </div>

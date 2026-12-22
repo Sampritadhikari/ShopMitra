@@ -1,28 +1,62 @@
 @import "tailwindcss";
 
 :root {
-  --sm-emerald: #064e3b;
-  --sm-emerald-dark: #053e2f;
-  --sm-emerald-light: #047857;
-  --sm-gold: #c68b28;
-  --sm-gold-bright: #d4af37;
-  --sm-gold-soft: #fef3c7;
-  --sm-obsidian: #0f1c18;
-  --sm-canvas: #f1f4f3;
+  --sm-obsidian: #0b1120;
+  --sm-obsidian-soft: #111827;
+  --sm-indigo: #312e81;
+  --sm-indigo-hover: #3730a3;
+  --sm-gold: #c59b49;
+  --sm-gold-bright: #d4a853;
+  --sm-gold-soft: #fbf5e6;
+  --sm-teal: #0f766e;
+  --sm-canvas: #f7f5f2;
   --sm-surface: #ffffff;
-  --sm-border: #e2e8e5;
-  --sm-ink: #111827;
-  --sm-muted: #5b6662;
+  --sm-border: #e7e2da;
+  --sm-ink: #0f172a;
+  --sm-muted: #475569;
 }
 
-body {
-  background-color: var(--sm-canvas);
-  color: var(--sm-ink);
-  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@layer base {
+  body {
+    background-color: var(--sm-canvas);
+    color: var(--sm-ink);
+    font-family: var(--font-sans), "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
 }
 
-/* Clean custom scrollbars for Flipkart-style horizontal shelves */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.luxury-card {
+  background-color: var(--sm-surface);
+  border: 1px solid var(--sm-border);
+  box-shadow: 0 4px 20px -6px rgba(11, 17, 32, 0.06);
+}
+
+.luxury-card:hover {
+  box-shadow: 0 14px 34px -10px rgba(11, 17, 32, 0.12);
+}
+
+/* Clean custom scrollbars for horizontal shelves */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }

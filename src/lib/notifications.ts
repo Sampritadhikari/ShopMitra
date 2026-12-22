@@ -78,7 +78,7 @@ function buildOrderEmailHtml(p: OrderNotificationPayload, trackUrl: string): str
   const obdBanner =
     p.isOpenBox && p.obdOtp
       ? `<div style="margin:16px 0;padding:14px;background:#ecfdf5;border:1px solid #6ee7b7;border-radius:6px;">
-          <div style="font-weight:700;color:#064e3b;font-size:13px;">Open-Box Delivery Verification OTP: <span style="background:#ffffff;padding:2px 8px;border:1px solid #10b981;border-radius:4px;letter-spacing:3px;">${escapeHtml(
+          <div style="font-weight:700;color:#0B1120;font-size:13px;">Open-Box Delivery Verification OTP: <span style="background:#ffffff;padding:2px 8px;border:1px solid #10b981;border-radius:4px;letter-spacing:3px;">${escapeHtml(
             p.obdOtp
           )}</span></div>
           <div style="font-size:12px;color:#065f46;margin-top:4px;">Share this OTP with your MitraKart Wishmaster ONLY after inspecting your product at delivery.</div>
@@ -86,9 +86,9 @@ function buildOrderEmailHtml(p: OrderNotificationPayload, trackUrl: string): str
       : "";
 
   return `
-    <div style="font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:0 auto;border:1px solid #e2e8e5;border-radius:8px;overflow:hidden;background:#ffffff;">
-      <div style="background:#064e3b;color:#ffffff;padding:22px 24px;">
-        <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:#e5c158;text-transform:uppercase;">ShopMitra Marketplace</div>
+    <div style="font-family:Arial,Helvetica,sans-serif;max-width:620px;margin:0 auto;border:1px solid #E7E2DA;border-radius:8px;overflow:hidden;background:#ffffff;">
+      <div style="background:#0B1120;color:#ffffff;padding:22px 24px;">
+        <div style="font-size:11px;font-weight:700;letter-spacing:1.4px;color:#E7C677;text-transform:uppercase;">ShopMitra Marketplace</div>
         <h1 style="margin:6px 0 0;font-size:20px;">${escapeHtml(p.eventTitle)}</h1>
         <p style="margin:6px 0 0;font-size:13px;color:#d1fae5;">Order ID: <strong>${escapeHtml(
           p.orderNumber
@@ -100,7 +100,7 @@ function buildOrderEmailHtml(p: OrderNotificationPayload, trackUrl: string): str
         ${obdBanner}
         <table style="width:100%;border-collapse:collapse;margin:14px 0;">
           <thead>
-            <tr style="background:#f7faf9;border-bottom:2px solid #d1e0da;">
+            <tr style="background:#FAF8F5;border-bottom:2px solid #d1e0da;">
               <th style="padding:8px;text-align:left;font-size:12px;color:#4b5563;">Item</th>
               <th style="padding:8px;text-align:center;font-size:12px;color:#4b5563;">Qty</th>
               <th style="padding:8px;text-align:right;font-size:12px;color:#4b5563;">Amount</th>
@@ -108,7 +108,7 @@ function buildOrderEmailHtml(p: OrderNotificationPayload, trackUrl: string): str
           </thead>
           <tbody>${rowsHtml}</tbody>
         </table>
-        <div style="background:#f7faf9;padding:12px 14px;border-radius:6px;border:1px solid #dce7e2;">
+        <div style="background:#FAF8F5;padding:12px 14px;border-radius:6px;border:1px solid #E7E2DA;">
           <div><strong>Total Amount:</strong> ${escapeHtml(formatInrPlain(p.totalAmount))} (${escapeHtml(
             p.paymentMethod
           )} • ${escapeHtml(p.paymentStatus)}${p.paymentRef ? ` • Ref: ${escapeHtml(p.paymentRef)}` : ""})</div>
@@ -118,10 +118,10 @@ function buildOrderEmailHtml(p: OrderNotificationPayload, trackUrl: string): str
         <div style="margin-top:18px;text-align:center;">
           <a href="${escapeHtml(
             trackUrl
-          )}" style="display:inline-block;padding:11px 22px;background:#c68b28;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:700;font-size:13px;">Track Live Shipment</a>
+          )}" style="display:inline-block;padding:11px 22px;background:#C59B49;color:#ffffff;text-decoration:none;border-radius:4px;font-weight:700;font-size:13px;">Track Live Shipment</a>
         </div>
       </div>
-      <div style="background:#0b1a16;color:#9ca3af;padding:14px 24px;font-size:11px;text-align:center;">
+      <div style="background:#0B1120;color:#9ca3af;padding:14px 24px;font-size:11px;text-align:center;">
         ShopMitra Retail Pvt Ltd • 24x7 Care: 1800-202-9898 • care@shopmitra.in
       </div>
     </div>

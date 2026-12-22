@@ -247,8 +247,8 @@ export default function AdminPortalPage() {
   if (!isAdmin) {
     return (
       <div className="max-w-[760px] mx-auto px-4 py-12">
-        <div className="bg-white rounded-md border border-[#E2E8E5] p-8 sm:p-10 text-center space-y-4 shadow-sm">
-          <div className="w-16 h-16 rounded-full bg-amber-50 text-[#C68B28] mx-auto flex items-center justify-center border border-[#D4AF37]/40">
+        <div className="bg-white rounded-md border border-[#E7E2DA] p-8 sm:p-10 text-center space-y-4 shadow-sm">
+          <div className="w-16 h-16 rounded-full bg-amber-50 text-[#C59B49] mx-auto flex items-center justify-center border border-[#D4A853]/40">
             <Store className="w-8 h-8" />
           </div>
           <h1 className="text-2xl font-extrabold text-gray-900">
@@ -260,7 +260,7 @@ export default function AdminPortalPage() {
           </p>
           <button
             onClick={quickLoginAdmin}
-            className="px-7 py-3 rounded-[3px] bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold text-sm shadow cursor-pointer"
+            className="px-7 py-3 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold text-sm shadow cursor-pointer"
           >
             1-Click Login as Admin (Priya Nair)
           </button>
@@ -273,13 +273,13 @@ export default function AdminPortalPage() {
   return (
     <div className="max-w-[1400px] mx-auto px-2 sm:px-4 py-4 space-y-4">
       {/* Admin Header */}
-      <div className="bg-gradient-to-r from-[#0F1C18] via-[#053E2F] to-[#064E3B] text-white rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow">
+      <div className="bg-gradient-to-r from-[#0B1120] via-[#1E293B] to-[#0B1120] text-white rounded-md p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow">
         <div>
-          <div className="text-[11px] font-bold uppercase tracking-wider text-[#E5C158]">
+          <div className="text-[11px] font-bold uppercase tracking-wider text-[#E7C677]">
             ShopMitra Seller Hub &amp; Marketplace Admin
           </div>
           <h1 className="text-xl font-extrabold flex items-center gap-2 mt-0.5">
-            <Store className="w-5 h-5 text-[#E5C158]" /> Operations Command — {user.name}
+            <Store className="w-5 h-5 text-[#E7C677]" /> Operations Command — {user.name}
           </h1>
         </div>
 
@@ -296,7 +296,7 @@ export default function AdminPortalPage() {
               onClick={() => setTab(t.id as typeof tab)}
               className={`px-4 py-2 rounded transition-colors cursor-pointer ${
                 tab === t.id
-                  ? "bg-[#C68B28] text-white shadow"
+                  ? "bg-[#C59B49] text-white shadow"
                   : "bg-white/10 text-emerald-100 hover:bg-white/20"
               }`}
             >
@@ -310,44 +310,44 @@ export default function AdminPortalPage() {
       {tab === "overview" && stats && (
         <div className="space-y-4">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div className="bg-white p-4 rounded border border-[#E2E8E5]">
+            <div className="bg-white p-4 rounded border border-[#E7E2DA]">
               <div className="text-xs text-gray-500 flex items-center justify-between">
                 <span>Gross Merchandise Value</span>
-                <TrendingUp className="w-4 h-4 text-[#047857]" />
+                <TrendingUp className="w-4 h-4 text-[#0F766E]" />
               </div>
               <div className="text-2xl font-extrabold text-gray-950 mt-1">
                 {formatINR(stats.kpi.gmv)}
               </div>
-              <div className="text-[11px] text-[#047857] font-semibold mt-0.5">
+              <div className="text-[11px] text-[#0F766E] font-semibold mt-0.5">
                 {stats.kpi.total_orders} Total Orders
               </div>
             </div>
-            <div className="bg-white p-4 rounded border border-[#E2E8E5]">
+            <div className="bg-white p-4 rounded border border-[#E7E2DA]">
               <div className="text-xs text-gray-500 flex items-center justify-between">
                 <span>Pending Seller Dispatch</span>
-                <Package className="w-4 h-4 text-[#C68B28]" />
+                <Package className="w-4 h-4 text-[#C59B49]" />
               </div>
               <div className="text-2xl font-extrabold text-gray-950 mt-1">
                 {stats.kpi.pending_dispatch}
               </div>
               <div className="text-[11px] text-gray-500 mt-0.5">Ready for AWB generation</div>
             </div>
-            <div className="bg-white p-4 rounded border border-[#E2E8E5]">
+            <div className="bg-white p-4 rounded border border-[#E7E2DA]">
               <div className="text-xs text-gray-500 flex items-center justify-between">
                 <span>Active MitraKart Shipments</span>
-                <Truck className="w-4 h-4 text-[#064E3B]" />
+                <Truck className="w-4 h-4 text-[#0B1120]" />
               </div>
               <div className="text-2xl font-extrabold text-gray-950 mt-1">
                 {stats.kpi.active_shipments}
               </div>
-              <div className="text-[11px] text-[#047857] font-semibold mt-0.5">
+              <div className="text-[11px] text-[#0F766E] font-semibold mt-0.5">
                 {stats.kpi.delivered_orders} Delivered
               </div>
             </div>
-            <div className="bg-white p-4 rounded border border-[#E2E8E5]">
+            <div className="bg-white p-4 rounded border border-[#E7E2DA]">
               <div className="text-xs text-gray-500 flex items-center justify-between">
                 <span>Active Catalog Depth</span>
-                <Boxes className="w-4 h-4 text-[#064E3B]" />
+                <Boxes className="w-4 h-4 text-[#0B1120]" />
               </div>
               <div className="text-2xl font-extrabold text-gray-950 mt-1">
                 {formatIndianCount(stats.productStats.total_products)}
@@ -359,7 +359,7 @@ export default function AdminPortalPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-            <div className="bg-white rounded border border-[#E2E8E5] p-5">
+            <div className="bg-white rounded border border-[#E7E2DA] p-5">
               <h2 className="text-sm font-bold text-gray-900 mb-3">
                 Category Distribution &amp; Live INR Revenue
               </h2>
@@ -375,7 +375,7 @@ export default function AdminPortalPage() {
                           <span className="shrink-0 text-right">
                             {c.item_count} items • Avg {formatINR(c.avg_price)}
                             {(c.revenue || 0) > 0 && (
-                              <span className="ml-1.5 text-[#047857]">
+                              <span className="ml-1.5 text-[#0F766E]">
                                 • Rev {formatINR(c.revenue || 0)}
                               </span>
                             )}
@@ -383,7 +383,7 @@ export default function AdminPortalPage() {
                         </div>
                         <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
                           <div
-                            className="h-full bg-[#064E3B] rounded-full transition-all"
+                            className="h-full bg-[#0B1120] rounded-full transition-all"
                             style={{ width: `${widthPct}%` }}
                           />
                         </div>
@@ -394,7 +394,7 @@ export default function AdminPortalPage() {
               </div>
             </div>
 
-            <div className="bg-white rounded border border-[#E2E8E5] p-5">
+            <div className="bg-white rounded border border-[#E7E2DA] p-5">
               <h2 className="text-sm font-bold text-gray-900 mb-3">
                 Subcategory Verification (Minimum 100+ Items Per Subcategory)
               </h2>
@@ -402,10 +402,10 @@ export default function AdminPortalPage() {
                 {stats.subcategoryCounts.map((s) => (
                   <div
                     key={s.slug}
-                    className="flex items-center justify-between px-3 py-2 rounded bg-[#F7FAF9] border border-[#DCE7E2]"
+                    className="flex items-center justify-between px-3 py-2 rounded bg-[#FAF8F5] border border-[#E7E2DA]"
                   >
                     <span className="truncate font-medium text-gray-800">{s.name}</span>
-                    <span className="font-bold text-[#047857] ml-2 shrink-0">
+                    <span className="font-bold text-[#0F766E] ml-2 shrink-0">
                       {s.item_count} ✓
                     </span>
                   </div>
@@ -418,7 +418,7 @@ export default function AdminPortalPage() {
 
       {/* TAB 2: ORDERS & DISPATCH */}
       {tab === "orders" && stats && (
-        <div className="bg-white rounded border border-[#E2E8E5] overflow-hidden">
+        <div className="bg-white rounded border border-[#E7E2DA] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-gray-200 font-bold text-sm text-gray-900">
             Order Fulfillment &amp; MitraKart Dispatch Queue
           </div>
@@ -439,7 +439,7 @@ export default function AdminPortalPage() {
                   <tr key={ord.id} className="hover:bg-gray-50/70">
                     <td className="p-3">
                       <div className="font-bold text-gray-900">{ord.order_number}</div>
-                      <div className="font-mono text-[#064E3B] text-[11px]">{ord.awb_number}</div>
+                      <div className="font-mono text-[#0B1120] text-[11px]">{ord.awb_number}</div>
                     </td>
                     <td className="p-3">
                       <div className="font-semibold">{ord.customer_name}</div>
@@ -449,7 +449,7 @@ export default function AdminPortalPage() {
                     </td>
                     <td className="p-3 font-bold text-gray-900">{formatINR(ord.total_amount)}</td>
                     <td className="p-3">
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#064E3B] font-bold text-[10.5px]">
+                      <span className="px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-[#0B1120] font-bold text-[10.5px]">
                         {ord.delivery_status.replace(/_/g, " ")}
                       </span>
                     </td>
@@ -480,7 +480,7 @@ export default function AdminPortalPage() {
                               hub_location: "Seller Hub Verified",
                             })
                           }
-                          className="px-2.5 py-1 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-[#0B1120] text-white font-bold cursor-pointer"
                         >
                           Confirm Order
                         </button>
@@ -493,7 +493,7 @@ export default function AdminPortalPage() {
                               hub_location: "Bengaluru FC-02 Packing Bay",
                             })
                           }
-                          className="px-2.5 py-1 rounded bg-[#C68B28] text-white font-bold cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-[#C59B49] text-white font-bold cursor-pointer"
                         >
                           Pack &amp; Generate Label
                         </button>
@@ -507,13 +507,13 @@ export default function AdminPortalPage() {
                               hub_location: "Last-Mile Delivery Dispatch",
                             })
                           }
-                          className="px-2.5 py-1 rounded bg-[#047857] text-white font-bold cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-[#0F766E] text-white font-bold cursor-pointer"
                         >
                           Dispatch to Rider
                         </button>
                       )}
                       {ord.delivery_status === "DELIVERED" && (
-                        <span className="text-[#047857] font-bold inline-flex items-center gap-1">
+                        <span className="text-[#0F766E] font-bold inline-flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Fulfilled
                         </span>
                       )}
@@ -528,10 +528,10 @@ export default function AdminPortalPage() {
 
       {/* TAB 3: PAYMENT GATEWAY TRANSACTIONS LEDGER */}
       {tab === "payments" && stats && (
-        <div className="bg-white rounded border border-[#E2E8E5] overflow-hidden">
+        <div className="bg-white rounded border border-[#E7E2DA] overflow-hidden">
           <div className="px-5 py-3.5 border-b border-gray-200 flex items-center justify-between">
             <h2 className="font-bold text-sm text-gray-900 flex items-center gap-2">
-              <CreditCard className="w-4 h-4 text-[#064E3B]" /> Live Payment Gateway Transactions Ledger
+              <CreditCard className="w-4 h-4 text-[#0B1120]" /> Live Payment Gateway Transactions Ledger
             </h2>
             <span className="text-[11px] font-semibold text-gray-500">
               Razorpay / ShopMitra SecurePay • INR
@@ -553,7 +553,7 @@ export default function AdminPortalPage() {
               <tbody className="divide-y divide-gray-100">
                 {(stats.paymentTransactions || []).map((tx) => (
                   <tr key={tx.id} className="hover:bg-gray-50">
-                    <td className="p-3 font-mono text-[11px] font-bold text-[#064E3B]">{tx.gateway_order_id}</td>
+                    <td className="p-3 font-mono text-[11px] font-bold text-[#0B1120]">{tx.gateway_order_id}</td>
                     <td className="p-3 font-mono text-[11px] text-gray-700">{tx.gateway_payment_id || "—"}</td>
                     <td className="p-3">
                       <div className="font-semibold text-gray-900">{tx.customer_name || "Shopper"}</div>
@@ -568,7 +568,7 @@ export default function AdminPortalPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full font-bold text-[10.5px] ${
                           tx.status === "CAPTURED"
-                            ? "bg-emerald-100 text-[#047857]"
+                            ? "bg-emerald-100 text-[#0F766E]"
                             : tx.status === "FAILED"
                             ? "bg-rose-100 text-rose-700"
                             : "bg-amber-100 text-amber-800"
@@ -589,7 +589,7 @@ export default function AdminPortalPage() {
       {/* TAB 4: CATALOG MANAGEMENT */}
       {tab === "catalog" && (
         <div className="space-y-3">
-          <div className="bg-white rounded border border-[#E2E8E5] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white rounded border border-[#E7E2DA] p-4 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 flex-1">
               <div className="flex items-center gap-2 border border-gray-300 rounded px-3 py-1.5 w-64">
                 <Search className="w-4 h-4 text-gray-400" />
@@ -616,13 +616,13 @@ export default function AdminPortalPage() {
             </div>
             <button
               onClick={() => setAddModalOpen(true)}
-              className="px-4 py-2 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add New Product
             </button>
           </div>
 
-          <div className="bg-white rounded border border-[#E2E8E5] overflow-x-auto">
+          <div className="bg-white rounded border border-[#E7E2DA] overflow-x-auto">
             <table className="w-full text-xs text-left">
               <thead className="bg-gray-50 border-b border-gray-200 text-gray-600 uppercase">
                 <tr>
@@ -643,14 +643,14 @@ export default function AdminPortalPage() {
                       <span className="font-semibold text-gray-900 truncate">{p.title}</span>
                     </td>
                     <td className="p-3 text-gray-600">
-                      {p.category_slug} / <span className="text-[#064E3B]">{p.subcategory_slug}</span>
+                      {p.category_slug} / <span className="text-[#0B1120]">{p.subcategory_slug}</span>
                     </td>
                     <td className="p-3 font-bold text-gray-950">{formatINR(p.price)}</td>
                     <td className="p-3 font-semibold">{p.stock} units</td>
                     <td className="p-3">
                       <button
                         onClick={() => setEditingProduct({ ...p })}
-                        className="px-3 py-1 rounded border border-gray-300 hover:border-[#064E3B] text-[#064E3B] font-bold inline-flex items-center gap-1 cursor-pointer"
+                        className="px-3 py-1 rounded border border-gray-300 hover:border-[#0B1120] text-[#0B1120] font-bold inline-flex items-center gap-1 cursor-pointer"
                       >
                         <Edit3 className="w-3 h-3" /> Edit
                       </button>
@@ -666,11 +666,11 @@ export default function AdminPortalPage() {
       {/* TAB 4: MARKETING & USERS */}
       {tab === "marketing" && stats && (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-4">
+          <div className="bg-white rounded border border-[#E7E2DA] p-5 space-y-4">
             <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              <Tag className="w-4 h-4 text-[#C68B28]" /> Promo Coupons Manager
+              <Tag className="w-4 h-4 text-[#C59B49]" /> Promo Coupons Manager
             </h2>
-            <form onSubmit={handleCreateCoupon} className="grid grid-cols-2 gap-2.5 text-xs bg-[#F7FAF9] p-3.5 rounded border border-[#DCE7E2]">
+            <form onSubmit={handleCreateCoupon} className="grid grid-cols-2 gap-2.5 text-xs bg-[#FAF8F5] p-3.5 rounded border border-[#E7E2DA]">
               <input
                 required
                 placeholder="Code (e.g. DIWALI500)"
@@ -703,7 +703,7 @@ export default function AdminPortalPage() {
               />
               <button
                 type="submit"
-                className="col-span-2 py-2 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                className="col-span-2 py-2 rounded bg-[#0B1120] text-white font-bold cursor-pointer"
               >
                 Save / Activate Coupon
               </button>
@@ -713,7 +713,7 @@ export default function AdminPortalPage() {
               {stats.coupons.map((cp) => (
                 <div key={cp.code} className="py-2.5 flex items-center justify-between">
                   <div>
-                    <span className="font-mono font-bold text-[#064E3B]">{cp.code}</span>
+                    <span className="font-mono font-bold text-[#0B1120]">{cp.code}</span>
                     <div className="text-gray-600">{cp.title}</div>
                   </div>
                   <button
@@ -726,7 +726,7 @@ export default function AdminPortalPage() {
                       loadAll();
                     }}
                     className={`px-2.5 py-1 rounded text-[11px] font-bold cursor-pointer ${
-                      cp.active ? "bg-emerald-100 text-[#047857]" : "bg-gray-200 text-gray-600"
+                      cp.active ? "bg-emerald-100 text-[#0F766E]" : "bg-gray-200 text-gray-600"
                     }`}
                   >
                     {cp.active ? "ACTIVE" : "PAUSED"}
@@ -736,9 +736,9 @@ export default function AdminPortalPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+          <div className="bg-white rounded border border-[#E7E2DA] p-5 space-y-3">
             <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#064E3B]" /> Registered Users &amp; Riders
+              <Users className="w-4 h-4 text-[#0B1120]" /> Registered Users &amp; Riders
             </h2>
             <div className="divide-y divide-gray-100 text-xs">
               {stats.recentCustomers.map((u) => (
@@ -751,7 +751,7 @@ export default function AdminPortalPage() {
                     <span className="px-2 py-0.5 rounded bg-gray-100 font-bold uppercase text-[10px]">
                       {u.role}
                     </span>
-                    <div className="text-[11px] text-[#C68B28] font-semibold mt-0.5">
+                    <div className="text-[11px] text-[#C59B49] font-semibold mt-0.5">
                       {u.mitra_coins} Coins
                     </div>
                   </div>
@@ -761,9 +761,9 @@ export default function AdminPortalPage() {
           </div>
 
           {/* Dynamic Hero Banners & Storefront Highlights Control */}
-          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+          <div className="bg-white rounded border border-[#E7E2DA] p-5 space-y-3">
             <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              <ImageIcon className="w-4 h-4 text-[#064E3B]" /> Live Storefront Hero Banners
+              <ImageIcon className="w-4 h-4 text-[#0B1120]" /> Live Storefront Hero Banners
             </h2>
             <div className="divide-y divide-gray-100 text-xs">
               {(stats.banners || []).map((b) => (
@@ -784,7 +784,7 @@ export default function AdminPortalPage() {
                       loadAll();
                     }}
                     className={`px-2.5 py-1 rounded text-[11px] font-bold shrink-0 cursor-pointer ${
-                      b.active ? "bg-emerald-100 text-[#047857]" : "bg-gray-200 text-gray-600"
+                      b.active ? "bg-emerald-100 text-[#0F766E]" : "bg-gray-200 text-gray-600"
                     }`}
                   >
                     {b.active ? "LIVE" : "HIDDEN"}
@@ -794,9 +794,9 @@ export default function AdminPortalPage() {
             </div>
           </div>
 
-          <div className="bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+          <div className="bg-white rounded border border-[#E7E2DA] p-5 space-y-3">
             <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-[#C68B28]" /> Storefront Highlights &amp; Travel Fares
+              <Sparkles className="w-4 h-4 text-[#C59B49]" /> Storefront Highlights &amp; Travel Fares
             </h2>
             <div className="divide-y divide-gray-100 text-xs">
               {(stats.highlights || []).map((h) => (
@@ -815,7 +815,7 @@ export default function AdminPortalPage() {
                       loadAll();
                     }}
                     className={`px-2.5 py-1 rounded text-[11px] font-bold shrink-0 cursor-pointer ${
-                      h.active ? "bg-emerald-100 text-[#047857]" : "bg-gray-200 text-gray-600"
+                      h.active ? "bg-emerald-100 text-[#0F766E]" : "bg-gray-200 text-gray-600"
                     }`}
                   >
                     {h.active ? "VISIBLE" : "OFF"}
@@ -826,14 +826,14 @@ export default function AdminPortalPage() {
             {(stats.travelRoutes || []).length > 0 && (
               <div className="pt-2 border-t border-gray-200 space-y-1.5 text-xs">
                 <div className="font-bold text-gray-700 flex items-center gap-1.5">
-                  <Plane className="w-3.5 h-3.5 text-[#064E3B]" /> Live Travel Inventory
+                  <Plane className="w-3.5 h-3.5 text-[#0B1120]" /> Live Travel Inventory
                 </div>
                 {(stats.travelRoutes || []).map((r) => (
                   <div key={r.id} className="flex items-center justify-between text-[11.5px] py-1">
                     <span className="font-medium text-gray-800">
                       {r.code}: {r.origin} → {r.destination}
                     </span>
-                    <span className="font-bold text-[#064E3B]">
+                    <span className="font-bold text-[#0B1120]">
                       {formatINR(r.price_inr)} ({r.seats_left} seats)
                     </span>
                   </div>
@@ -843,9 +843,9 @@ export default function AdminPortalPage() {
           </div>
 
           {stats.notifications && stats.notifications.length > 0 && (
-            <div className="lg:col-span-2 bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+            <div className="lg:col-span-2 bg-white rounded border border-[#E7E2DA] p-5 space-y-3">
               <h2 className="text-sm font-bold text-gray-900 flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#C68B28]" /> Recent Order Email &amp; SMS Dispatches ({stats.notifications.length})
+                <Mail className="w-4 h-4 text-[#C59B49]" /> Recent Order Email &amp; SMS Dispatches ({stats.notifications.length})
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
@@ -862,7 +862,7 @@ export default function AdminPortalPage() {
                   <tbody className="divide-y divide-gray-100">
                     {stats.notifications.map((nf) => (
                       <tr key={nf.id} className="hover:bg-gray-50">
-                        <td className="p-2.5 font-mono font-bold text-[#064E3B]">{nf.order_number}</td>
+                        <td className="p-2.5 font-mono font-bold text-[#0B1120]">{nf.order_number}</td>
                         <td className="p-2.5 font-bold">{nf.channel}</td>
                         <td className="p-2.5 font-mono">{nf.recipient}</td>
                         <td className="p-2.5 text-gray-600">{nf.provider}</td>
@@ -870,7 +870,7 @@ export default function AdminPortalPage() {
                           <span
                             className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                               nf.status === "SENT"
-                                ? "bg-emerald-100 text-[#047857]"
+                                ? "bg-emerald-100 text-[#0F766E]"
                                 : nf.status === "FAILED"
                                 ? "bg-rose-100 text-rose-700"
                                 : "bg-amber-100 text-amber-800"
@@ -889,7 +889,7 @@ export default function AdminPortalPage() {
           )}
 
           {stats.auditLogs && stats.auditLogs.length > 0 && (
-            <div className="lg:col-span-2 bg-white rounded border border-[#E2E8E5] p-5 space-y-3">
+            <div className="lg:col-span-2 bg-white rounded border border-[#E7E2DA] p-5 space-y-3">
               <h2 className="text-sm font-bold text-gray-900">
                 Security Audit Log (Recent Auth, Order &amp; Admin Events)
               </h2>
@@ -907,7 +907,7 @@ export default function AdminPortalPage() {
                   <tbody className="divide-y divide-gray-100">
                     {stats.auditLogs.map((log) => (
                       <tr key={log.id} className="hover:bg-gray-50">
-                        <td className="p-2.5 font-mono font-bold text-[#064E3B]">{log.action}</td>
+                        <td className="p-2.5 font-mono font-bold text-[#0B1120]">{log.action}</td>
                         <td className="p-2.5">{log.target}</td>
                         <td className="p-2.5 text-gray-600">{log.details || "—"}</td>
                         <td className="p-2.5 font-mono text-gray-500">{log.ip}</td>
@@ -965,7 +965,7 @@ export default function AdminPortalPage() {
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                className="flex-1 py-2 rounded bg-[#0B1120] text-white font-bold cursor-pointer"
               >
                 Save Changes
               </button>
@@ -1045,7 +1045,7 @@ export default function AdminPortalPage() {
                 type="checkbox"
                 checked={newProd.is_open_box_eligible}
                 onChange={(e) => setNewProd({ ...newProd, is_open_box_eligible: e.target.checked })}
-                className="accent-[#064E3B]"
+                className="accent-[#0B1120]"
               />
               Eligible for Open-Box Delivery Verification
             </label>
@@ -1059,7 +1059,7 @@ export default function AdminPortalPage() {
               </button>
               <button
                 type="submit"
-                className="flex-1 py-2 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                className="flex-1 py-2 rounded bg-[#0B1120] text-white font-bold cursor-pointer"
               >
                 Publish Listing
               </button>

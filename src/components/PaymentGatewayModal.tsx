@@ -152,7 +152,7 @@ export function PaymentGatewayModal({
         description: `Order ${session.orderId}`,
         order_id: session.orderId,
         prefill: session.prefill,
-        theme: { color: "#064E3B" },
+        theme: { color: "#0B1120" },
         modal: {
           ondismiss: () => {
             if (!cancelled) onClose();
@@ -227,7 +227,7 @@ export function PaymentGatewayModal({
     return (
       <div className="fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
         <div className="bg-white rounded-md shadow-2xl max-w-sm w-full p-6 text-center space-y-3 border border-gray-200">
-          <Lock className="w-8 h-8 text-[#064E3B] mx-auto" />
+          <Lock className="w-8 h-8 text-[#0B1120] mx-auto" />
           <h3 className="font-bold text-base text-gray-900">Razorpay Live Checkout</h3>
           <p className="text-xs text-gray-600">
             {razorpayLaunching
@@ -240,7 +240,7 @@ export function PaymentGatewayModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded bg-[#064E3B] text-white text-xs font-bold cursor-pointer"
+              className="px-4 py-2 rounded bg-[#0B1120] text-white text-xs font-bold cursor-pointer"
             >
               Close
             </button>
@@ -298,9 +298,9 @@ export function PaymentGatewayModal({
     <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
       <div className="bg-white rounded-md shadow-2xl max-w-md w-full overflow-hidden border border-gray-200">
         {/* Gateway Header */}
-        <div className="bg-gradient-to-r from-[#053E2F] via-[#064E3B] to-[#047857] text-white px-5 py-4 flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#1E293B] via-[#0B1120] to-[#0F766E] text-white px-5 py-4 flex items-center justify-between">
           <div>
-            <div className="text-[10px] uppercase tracking-widest text-[#E5C158] font-bold flex items-center gap-1.5">
+            <div className="text-[10px] uppercase tracking-widest text-[#E7C677] font-bold flex items-center gap-1.5">
               <ShieldCheck className="w-3.5 h-3.5" /> ShopMitra SecurePay • PCI-DSS Vault
             </div>
             <div className="text-sm font-bold mt-0.5">{session.merchantName}</div>
@@ -319,16 +319,16 @@ export function PaymentGatewayModal({
 
         <form onSubmit={handleAuthorize} className="p-5 space-y-4 text-xs">
           {/* Amount & Countdown Banner */}
-          <div className="flex items-center justify-between p-3 rounded bg-[#F7FAF9] border border-[#DCE7E2]">
+          <div className="flex items-center justify-between p-3 rounded bg-[#FAF8F5] border border-[#E7E2DA]">
             <div>
               <div className="text-[11px] text-gray-500">Payable Amount</div>
               <div className="text-xl font-extrabold text-gray-950">{formatINR(session.amountInr)}</div>
             </div>
             <div className="text-right">
               <div className="text-[11px] text-gray-500 flex items-center justify-end gap-1">
-                <Clock className="w-3 h-3 text-[#C68B28]" /> Session Expires In
+                <Clock className="w-3 h-3 text-[#C59B49]" /> Session Expires In
               </div>
-              <div className="font-mono font-bold text-sm text-[#064E3B]">
+              <div className="font-mono font-bold text-sm text-[#0B1120]">
                 {mm}:{ss}
               </div>
             </div>
@@ -342,7 +342,7 @@ export function PaymentGatewayModal({
                   onClick={() => setUpiMode("qr")}
                   className={`py-2 px-3 rounded border font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                     upiMode === "qr"
-                      ? "border-[#064E3B] bg-emerald-50 text-[#064E3B]"
+                      ? "border-[#0B1120] bg-emerald-50 text-[#0B1120]"
                       : "border-gray-200 text-gray-600"
                   }`}
                 >
@@ -353,7 +353,7 @@ export function PaymentGatewayModal({
                   onClick={() => setUpiMode("vpa")}
                   className={`py-2 px-3 rounded border font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                     upiMode === "vpa"
-                      ? "border-[#064E3B] bg-emerald-50 text-[#064E3B]"
+                      ? "border-[#0B1120] bg-emerald-50 text-[#0B1120]"
                       : "border-gray-200 text-gray-600"
                   }`}
                 >
@@ -386,7 +386,7 @@ export function PaymentGatewayModal({
                   {session.upiUri && (
                     <a
                       href={session.upiUri}
-                      className="text-[11px] font-bold text-[#064E3B] hover:underline"
+                      className="text-[11px] font-bold text-[#0B1120] hover:underline"
                     >
                       Tap to Open Installed UPI App →
                     </a>
@@ -401,7 +401,7 @@ export function PaymentGatewayModal({
                     value={upiId}
                     onChange={(e) => setUpiId(e.target.value)}
                     placeholder="name@okhdfcbank"
-                    className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
+                    className="w-full border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0B1120]"
                   />
                 </div>
               )}
@@ -411,7 +411,7 @@ export function PaymentGatewayModal({
           {(method === "CARD" || method === "EMI") && (
             <div className="space-y-2.5">
               <div className="flex items-center gap-1.5 font-bold text-gray-700">
-                <CreditCard className="w-4 h-4 text-[#064E3B]" />
+                <CreditCard className="w-4 h-4 text-[#0B1120]" />
                 {method === "EMI" ? `EMI Card Authorization (${initialDetails?.emiTenure || "6 Months"})` : "Card Tokenization & Luhn Check"}
               </div>
               <input
@@ -420,7 +420,7 @@ export function PaymentGatewayModal({
                 value={cardNumber}
                 onChange={(e) => setCardNumber(e.target.value)}
                 placeholder="4242 4242 4242 4242"
-                className="w-full border border-gray-300 rounded px-3 py-2 font-mono outline-none focus:border-[#064E3B]"
+                className="w-full border border-gray-300 rounded px-3 py-2 font-mono outline-none focus:border-[#0B1120]"
               />
               <div className="grid grid-cols-2 gap-2.5">
                 <input
@@ -429,7 +429,7 @@ export function PaymentGatewayModal({
                   value={expiry}
                   onChange={(e) => setExpiry(e.target.value)}
                   placeholder="MM/YY"
-                  className="border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
+                  className="border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0B1120]"
                 />
                 <input
                   required
@@ -438,7 +438,7 @@ export function PaymentGatewayModal({
                   value={cvv}
                   onChange={(e) => setCvv(e.target.value)}
                   placeholder="CVV"
-                  className="border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
+                  className="border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#0B1120]"
                 />
               </div>
               <div className="text-[11px] text-gray-500">
@@ -450,12 +450,12 @@ export function PaymentGatewayModal({
           {method === "NETBANKING" && (
             <div className="space-y-2">
               <label className="block font-bold text-gray-700 flex items-center gap-1.5">
-                <Landmark className="w-4 h-4 text-[#064E3B]" /> Selected Bank Gateway
+                <Landmark className="w-4 h-4 text-[#0B1120]" /> Selected Bank Gateway
               </label>
               <select
                 value={bankName}
                 onChange={(e) => setBankName(e.target.value)}
-                className="w-full border border-gray-300 rounded px-3 py-2 font-semibold bg-white outline-none focus:border-[#064E3B]"
+                className="w-full border border-gray-300 rounded px-3 py-2 font-semibold bg-white outline-none focus:border-[#0B1120]"
               >
                 {[
                   "HDFC Bank",
@@ -472,7 +472,7 @@ export function PaymentGatewayModal({
           )}
 
           {method === "WALLET" && (
-            <div className="p-3 rounded bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-[#064E3B] font-semibold">
+            <div className="p-3 rounded bg-emerald-50 border border-emerald-200 flex items-center gap-2 text-[#0B1120] font-semibold">
               <Wallet className="w-4 h-4 shrink-0" />
               <span>Authorizing via {initialDetails?.walletProvider || "ShopMitra Pay Later"}</span>
             </div>
@@ -496,9 +496,9 @@ export function PaymentGatewayModal({
             <button
               type="submit"
               disabled={processing || secondsLeft <= 0}
-              className="flex-1 py-2.5 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
+              className="flex-1 py-2.5 rounded bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-60"
             >
-              <CheckCircle2 className="w-4 h-4 text-[#E5C158]" />
+              <CheckCircle2 className="w-4 h-4 text-[#E7C677]" />
               {processing ? "Verifying..." : `Authorize ${formatINR(session.amountInr)}`}
             </button>
           </div>

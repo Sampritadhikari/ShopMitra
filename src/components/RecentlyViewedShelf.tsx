@@ -52,21 +52,24 @@ export function RecentlyViewedShelf() {
   if (!loaded || items.length === 0) return null;
 
   return (
-    <section className="bg-white rounded-[4px] border border-[#E2E8E5] p-4">
-      <div className="flex items-center justify-between mb-3.5">
+    <section className="luxury-card rounded-3xl p-5 sm:p-7">
+      <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
         <div>
-          <h2 className="text-base sm:text-xl font-bold text-gray-900 flex items-center gap-2">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
+            {isRecent ? "Continue Exploring" : "Editor's Choice"}
+          </span>
+          <h2 className="font-display text-lg sm:text-2xl font-extrabold text-[#0F172A] flex items-center gap-2 mt-0.5">
             {isRecent ? (
               <>
-                <History className="w-5 h-5 text-[#064E3B]" /> Recently Viewed Items
+                <History className="w-5 h-5 text-[#312E81]" /> Recently Viewed Pieces
               </>
             ) : (
               <>
-                <Sparkles className="w-5 h-5 text-[#C68B28]" /> Top Rated Crown Picks For You
+                <Sparkles className="w-5 h-5 text-[#C59B49]" /> Crown Rated Picks For You
               </>
             )}
           </h2>
-          <p className="text-xs text-gray-500">
+          <p className="text-xs sm:text-sm text-slate-600 mt-0.5">
             {isRecent
               ? "Live pricing & stock refreshed from our marketplace catalog"
               : "Customer-favourite products with 4.5+ verified ratings"}
@@ -74,12 +77,12 @@ export function RecentlyViewedShelf() {
         </div>
         <Link
           href="/search?sort=rating"
-          className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#064E3B] hover:bg-[#053E2F] text-white text-xs font-semibold transition-colors"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0B1120] hover:bg-[#312E81] text-white text-xs font-bold transition-colors"
         >
-          View All <ChevronRight className="w-3.5 h-3.5" />
+          View All <ChevronRight className="w-3.5 h-3.5 text-[#D4A853]" />
         </Link>
       </div>
-      <div className="flex gap-3 overflow-x-auto no-scrollbar pb-1">
+      <div className="flex gap-4 overflow-x-auto no-scrollbar pb-2">
         {items.map((p) => (
           <ProductCard key={p.id} product={p} compact />
         ))}

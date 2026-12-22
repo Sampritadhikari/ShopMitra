@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Search,
-  ShoppingCart,
+  ShoppingBag,
   UserCircle2,
   ChevronDown,
   ChevronRight,
@@ -23,6 +23,7 @@ import {
   LocateFixed,
   CheckCircle2,
   Loader2,
+  Crown,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { formatINR } from "@/lib/format";
@@ -183,81 +184,85 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-white text-[#111827] border-b border-gray-200">
-        {/* ROW 1: Brand Switcher Pills + Delivery Location Prompt */}
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 pt-2.5 pb-1.5 flex items-center justify-between gap-3">
-          {/* Left: Rounded Pills (ShopMitra + Travel) */}
-          <div className="flex items-center gap-2.5">
-            <Link
-              href="/"
-              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 rounded-xl font-extrabold italic text-sm sm:text-[15px] tracking-tight transition-all shadow-xs ${
-                !isTravel
-                  ? "bg-[#064E3B] text-white ring-1 ring-[#D4AF37]/40"
-                  : "bg-[#F1F4F3] text-gray-800 hover:bg-emerald-50"
-              }`}
-            >
-              <span className="w-5 h-5 rounded-md bg-[#D4AF37] text-[#053E2F] font-black not-italic text-xs flex items-center justify-center shadow-xs">
+      <header className="sticky top-0 z-40 bg-[#0B1120]/95 backdrop-blur-xl text-white border-b border-white/10 shadow-[0_8px_30px_rgba(11,17,32,0.18)]">
+        {/* Luxury Top Announcement Bar */}
+        <div className="bg-[#070B14] border-b border-white/10">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-1.5 flex items-center justify-between text-[11px] text-slate-300">
+            <div className="flex items-center gap-2 tracking-wide">
+              <Crown className="w-3.5 h-3.5 text-[#D4A853]" />
+              <span className="font-medium">
+                Complimentary Express Delivery on ₹499+ <span className="hidden sm:inline text-slate-500 mx-1.5">•</span>{" "}
+                <span className="hidden sm:inline">Open-Box Verified Authenticity</span>
+              </span>
+            </div>
+            <div className="flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => setLocModalOpen(true)}
+                className="flex items-center gap-1.5 text-slate-200 hover:text-[#D4A853] transition-colors cursor-pointer"
+              >
+                <MapPin className="w-3 h-3 text-[#D4A853]" />
+                {deliveryLocation ? (
+                  <span>
+                    {deliveryLocation.city} <strong className="text-white font-mono">{deliveryLocation.pincode}</strong>
+                  </span>
+                ) : (
+                  <span>Select Pincode</span>
+                )}
+              </button>
+              <Link href="/orders" className="hidden md:inline hover:text-[#D4A853] transition-colors">
+                Track Order
+              </Link>
+              <Link href="/travel" className="hidden md:inline-flex items-center gap-1 text-[#D4A853] hover:underline">
+                <Plane className="w-3 h-3" /> Travel Concierge
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Navigation Row */}
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex items-center gap-4 md:gap-7">
+          {/* Brand Logo */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Link href="/" className="group flex items-center gap-2.5">
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#D4A853] via-[#C59B49] to-[#9A7228] text-[#0B1120] font-display font-extrabold text-base flex items-center justify-center shadow-md ring-1 ring-white/20 group-hover:scale-105 transition-transform">
                 S
               </span>
-              <span>
-                Shop<span className={!isTravel ? "text-[#E5C158]" : "text-[#064E3B]"}>Mitra</span>
-              </span>
+              <div className="leading-none">
+                <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
+                  Shop<span className="text-[#D4A853]">Mitra</span>
+                </div>
+                <div className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-slate-400">
+                  Luxury Edit
+                </div>
+              </div>
             </Link>
 
             <Link
               href="/travel"
-              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 rounded-xl font-bold italic text-sm sm:text-[15px] transition-all ${
+              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ml-1 border ${
                 isTravel
-                  ? "bg-[#064E3B] text-white shadow-xs"
-                  : "bg-[#F2F4F3] hover:bg-emerald-50 text-gray-800"
+                  ? "bg-[#D4A853] text-[#0B1120] border-[#D4A853]"
+                  : "bg-white/5 text-slate-200 border-white/15 hover:bg-white/10"
               }`}
             >
-              <Plane
-                className={`w-4 h-4 -rotate-12 ${
-                  isTravel ? "text-[#E5C158]" : "text-[#C68B28]"
-                }`}
-              />
-              <span>Travel</span>
+              <Plane className="w-3.5 h-3.5 -rotate-12" />
+              <span>Flights</span>
             </Link>
           </div>
 
-          {/* Right: Location Prompt */}
-          <button
-            type="button"
-            onClick={() => setLocModalOpen(true)}
-            className="flex items-center gap-1.5 text-xs sm:text-[13px] hover:bg-gray-50 px-2 py-1 rounded cursor-pointer transition-colors"
-          >
-            <MapPin className="w-3.5 h-3.5 text-gray-900 fill-gray-900 shrink-0" />
-            {deliveryLocation ? (
-              <>
-                <span className="text-gray-700 font-medium hidden sm:inline">
-                  Delivering to <strong className="text-gray-900">{deliveryLocation.city}</strong>
-                </span>
-                <span className="font-bold text-[#064E3B] inline-flex items-center">
-                  {deliveryLocation.pincode} <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="text-gray-800 font-medium hidden sm:inline">Location not set</span>
-                <span className="font-semibold text-[#064E3B] hover:underline inline-flex items-center">
-                  Select delivery location <ChevronRight className="w-3.5 h-3.5" />
-                </span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* ROW 2: Wide Outlined Search Input + Login + More + Cart */}
-        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 py-2 flex items-center gap-3 md:gap-7">
-          {/* Wide Rounded Search Bar (Emerald Outline replacing Flipkart Blue) */}
-          <div ref={searchRef} className="relative flex-1">
+          {/* Sleek Pill Search Bar */}
+          <div ref={searchRef} className="relative flex-1 max-w-2xl mx-auto">
             <form
               onSubmit={handleSearchSubmit}
-              className="flex items-center bg-white rounded-xl border-[1.5px] border-[#064E3B]/55 focus-within:border-[#064E3B] focus-within:ring-2 focus-within:ring-[#064E3B]/15 px-3.5 py-2 transition-all"
+              className="group flex items-center bg-white/10 hover:bg-white/15 focus-within:bg-white rounded-full border border-white/15 focus-within:border-[#D4A853] px-4 py-2 transition-all"
             >
-              <button type="submit" aria-label="Search" className="mr-2.5 text-gray-500 hover:text-[#064E3B] cursor-pointer">
-                <Search className="w-5 h-5" />
+              <button
+                type="submit"
+                aria-label="Search"
+                className="mr-2.5 text-slate-300 group-focus-within:text-[#312E81] cursor-pointer"
+              >
+                <Search className="w-4 h-4" />
               </button>
               <input
                 type="text"
@@ -267,54 +272,56 @@ export function Navbar() {
                   setQuery(e.target.value);
                   setShowSuggest(true);
                 }}
-                placeholder="Search for Products, Brands and More"
-                className="w-full text-sm text-gray-900 placeholder:text-gray-500 outline-none bg-transparent"
+                placeholder="Search flagship smartphones, designer wear, luxury home..."
+                className="w-full text-sm text-white group-focus-within:text-[#0F172A] placeholder:text-slate-300 group-focus-within:placeholder:text-slate-400 outline-none bg-transparent"
               />
             </form>
 
             {showSuggest && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-full mt-1.5 bg-white text-gray-900 rounded-xl shadow-2xl border border-gray-200 overflow-hidden z-50">
-                <div className="px-4 py-1.5 bg-[#F7FAF9] border-b border-gray-100 text-[11px] font-semibold uppercase tracking-wider text-[#064E3B]">
-                  {query.trim() ? "Matching Products" : "Trending Across India"}
+              <div className="absolute left-0 right-0 top-full mt-2 bg-white text-[#0F172A] rounded-2xl shadow-2xl border border-[#E7E2DA] overflow-hidden z-50">
+                <div className="px-4 py-2 bg-[#FAF8F5] border-b border-[#E7E2DA] text-[11px] font-bold uppercase tracking-wider text-[#312E81]">
+                  {query.trim() ? "Curated Matches" : "Trending Flagships"}
                 </div>
-                <div className="divide-y divide-gray-100 max-h-[380px] overflow-y-auto">
+                <div className="divide-y divide-[#F1ECE4] max-h-[380px] overflow-y-auto">
                   {suggestions.map((item) => (
                     <Link
                       key={item.slug}
                       href={`/product/${item.slug}`}
                       onClick={() => setShowSuggest(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-emerald-50/70 transition-colors"
+                      className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5] transition-colors"
                     >
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="w-9 h-9 object-contain bg-white rounded border border-gray-100 shrink-0"
+                        className="w-10 h-10 object-contain bg-white rounded-lg border border-[#E7E2DA] shrink-0 p-1"
                       />
                       <div className="flex-1 min-w-0">
-                        <div className="text-xs font-medium text-gray-900 truncate">{item.title}</div>
-                        <div className="text-[11px] text-[#047857] font-medium">
-                          in {item.subcategory_slug.replace(/-/g, " ")}
+                        <div className="text-xs font-semibold text-[#0F172A] truncate">{item.title}</div>
+                        <div className="text-[11px] text-[#0F766E] font-medium capitalize">
+                          {item.subcategory_slug.replace(/-/g, " ")}
                         </div>
                       </div>
-                      <div className="text-xs font-bold text-gray-900 shrink-0">{formatINR(item.price)}</div>
+                      <div className="text-xs font-bold text-[#0F172A] tabular-nums shrink-0">
+                        {formatINR(item.price)}
+                      </div>
                     </Link>
                   ))}
                 </div>
                 {query.trim() && (
                   <button
                     onClick={handleSearchSubmit}
-                    className="w-full py-2 text-xs font-semibold text-[#064E3B] bg-emerald-50 hover:bg-emerald-100 text-center cursor-pointer"
+                    className="w-full py-2.5 text-xs font-bold text-[#312E81] bg-[#FAF8F5] hover:bg-indigo-50 text-center cursor-pointer border-t border-[#E7E2DA]"
                   >
-                    View all results for &ldquo;{query}&rdquo;
+                    Explore all results for &ldquo;{query}&rdquo; →
                   </button>
                 )}
               </div>
             )}
           </div>
 
-          {/* Right Action Cluster: Login v | More v | Cart */}
-          <div className="flex items-center gap-3 sm:gap-6 shrink-0 text-[14px] font-medium text-gray-900">
-            {/* Login Dropdown */}
+          {/* Right Action Cluster */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 text-xs sm:text-[13px] font-semibold">
+            {/* Account / Login */}
             <div
               className="relative"
               onMouseEnter={() => setUserMenuOpen(true)}
@@ -323,65 +330,64 @@ export function Navbar() {
               {user ? (
                 <Link
                   href="/orders"
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#064E3B] transition-colors"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/10 hover:bg-white/15 border border-white/10 transition-colors"
                 >
-                  <UserCircle2 className="w-5 h-5 text-[#064E3B]" />
-                  <span className="max-w-[90px] truncate font-semibold">{user.name.split(" ")[0]}</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+                  <UserCircle2 className="w-4 h-4 text-[#D4A853]" />
+                  <span className="max-w-[90px] truncate">{user.name.split(" ")[0]}</span>
+                  <ChevronDown className="w-3.5 h-3.5 text-slate-300" />
                 </Link>
               ) : (
                 <button
                   type="button"
                   onClick={() => setAuthModalOpen(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#064E3B] transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
                 >
-                  <UserCircle2 className="w-5 h-5 text-gray-700" />
-                  <span>Login</span>
-                  <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+                  <UserCircle2 className="w-4 h-4 text-[#D4A853]" />
+                  <span>Sign In</span>
                 </button>
               )}
 
               {userMenuOpen && (
-                <div className="absolute right-0 top-full pt-1 w-60 z-50">
-                  <div className="bg-white rounded-lg shadow-2xl border border-gray-200 overflow-hidden text-sm">
+                <div className="absolute right-0 top-full pt-2 w-64 z-50">
+                  <div className="bg-white text-[#0F172A] rounded-2xl shadow-2xl border border-[#E7E2DA] overflow-hidden text-sm">
                     {!user ? (
-                      <div className="px-4 py-3 bg-[#F7FAF9] border-b border-gray-100 flex items-center justify-between">
-                        <span className="text-xs font-medium text-gray-600">New customer?</span>
+                      <div className="px-4 py-3 bg-[#FAF8F5] border-b border-[#E7E2DA] flex items-center justify-between">
+                        <span className="text-xs font-medium text-slate-600">New to ShopMitra?</span>
                         <button
                           type="button"
                           onClick={() => {
                             setUserMenuOpen(false);
                             setAuthModalOpen(true);
                           }}
-                          className="text-xs font-bold text-[#064E3B] hover:underline cursor-pointer"
+                          className="text-xs font-bold text-[#312E81] hover:underline cursor-pointer"
                         >
-                          Sign Up
+                          Create Account
                         </button>
                       </div>
                     ) : (
-                      <div className="px-4 py-2.5 bg-emerald-50 border-b border-emerald-100">
-                        <div className="font-bold text-[#064E3B] text-xs">{user.name}</div>
-                        <div className="text-[11px] text-emerald-800 flex items-center gap-1 mt-0.5">
-                          <Coins className="w-3 h-3 text-[#C68B28]" /> {user.mitra_coins} MitraCoins
+                      <div className="px-4 py-3 bg-[#0B1120] text-white border-b border-white/10">
+                        <div className="font-bold text-xs">{user.name}</div>
+                        <div className="text-[11px] text-[#D4A853] flex items-center gap-1 mt-0.5">
+                          <Coins className="w-3 h-3" /> {user.mitra_coins} MitraCoins
                         </div>
                       </div>
                     )}
-                    <div className="py-1 text-xs font-medium">
-                      <Link href="/orders" className="flex items-center gap-2.5 px-4 py-2 hover:bg-emerald-50/70">
-                        <Package className="w-4 h-4 text-[#064E3B]" /> My Orders &amp; Tracking
+                    <div className="py-1.5 text-xs font-medium">
+                      <Link href="/orders" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                        <Package className="w-4 h-4 text-[#312E81]" /> My Orders &amp; Tracking
                       </Link>
-                      <Link href="/wishlist" className="flex items-center justify-between px-4 py-2 hover:bg-emerald-50/70">
+                      <Link href="/wishlist" className="flex items-center justify-between px-4 py-2.5 hover:bg-[#FAF8F5]">
                         <span className="flex items-center gap-2.5">
-                          <Heart className="w-4 h-4 text-[#064E3B]" /> Wishlist
+                          <Heart className="w-4 h-4 text-[#312E81]" /> Wishlist
                         </span>
                         {wishlistIds.length > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-[#064E3B] text-[10px] font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-[#312E81] text-[10px] font-bold">
                             {wishlistIds.length}
                           </span>
                         )}
                       </Link>
-                      <Link href="/orders" className="flex items-center gap-2.5 px-4 py-2 hover:bg-emerald-50/70">
-                        <Sparkles className="w-4 h-4 text-[#C68B28]" /> MitraCrown Zone
+                      <Link href="/orders" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                        <Sparkles className="w-4 h-4 text-[#C59B49]" /> MitraCrown Privilege
                       </Link>
                       {user && (
                         <button
@@ -390,9 +396,9 @@ export function Navbar() {
                             setUserMenuOpen(false);
                             logout();
                           }}
-                          className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-rose-50 text-rose-700 border-t border-gray-100 mt-1 cursor-pointer"
+                          className="w-full flex items-center gap-2.5 px-4 py-2.5 hover:bg-rose-50 text-rose-700 border-t border-[#E7E2DA] mt-1 cursor-pointer"
                         >
-                          <LogOut className="w-4 h-4" /> Logout
+                          <LogOut className="w-4 h-4" /> Sign Out
                         </button>
                       )}
                     </div>
@@ -401,68 +407,66 @@ export function Navbar() {
               )}
             </div>
 
-            {/* More Dropdown (Seller Hub / Admin, MitraKart Delivery, Track, Support) */}
+            {/* More Dropdown */}
             <div
-              className="relative"
+              className="relative hidden md:block"
               onMouseEnter={() => setMoreMenuOpen(true)}
               onMouseLeave={() => setMoreMenuOpen(false)}
             >
               <button
                 type="button"
-                className="flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#064E3B] transition-colors cursor-pointer"
+                className="flex items-center gap-1 px-3 py-2 rounded-full hover:bg-white/10 transition-colors cursor-pointer text-slate-200"
               >
-                <span>More</span>
-                <ChevronDown className="w-3.5 h-3.5 text-gray-500" />
+                <span>Portals</span>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
               </button>
 
               {moreMenuOpen && (
-                <div className="absolute right-0 top-full pt-1 w-64 z-50">
-                  <div className="bg-white rounded-lg shadow-2xl border border-gray-200 py-1.5 text-xs font-medium">
-                    <Link href="/admin" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-emerald-50/70 text-gray-900">
-                      <Store className="w-4 h-4 text-[#C68B28]" />
+                <div className="absolute right-0 top-full pt-2 w-68 z-50">
+                  <div className="bg-white text-[#0F172A] rounded-2xl shadow-2xl border border-[#E7E2DA] py-2 text-xs font-medium">
+                    <Link href="/admin" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                      <Store className="w-4 h-4 text-[#C59B49]" />
                       <div>
-                        <div className="font-bold">Seller Hub &amp; Admin Portal</div>
-                        <div className="text-[10.5px] text-gray-500">Manage catalog, orders &amp; coupons</div>
+                        <div className="font-bold">Seller Hub &amp; Admin</div>
+                        <div className="text-[10.5px] text-slate-500">Catalog, orders &amp; coupons</div>
                       </div>
                     </Link>
-                    <Link href="/delivery" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-emerald-50/70 text-gray-900">
-                      <Truck className="w-4 h-4 text-[#064E3B]" />
+                    <Link href="/delivery" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                      <Truck className="w-4 h-4 text-[#312E81]" />
                       <div>
-                        <div className="font-bold">MitraKart Delivery Portal</div>
-                        <div className="text-[10.5px] text-gray-500">Wishmaster Field-X &amp; OBD OTP</div>
+                        <div className="font-bold">MitraKart Logistics</div>
+                        <div className="text-[10.5px] text-slate-500">Field-X &amp; OBD OTP verification</div>
                       </div>
                     </Link>
-                    <Link href="/orders" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-emerald-50/70 text-gray-900">
-                      <Package className="w-4 h-4 text-[#064E3B]" />
+                    <Link href="/orders" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                      <Package className="w-4 h-4 text-[#312E81]" />
                       <span>Track Any AWB / Order</span>
                     </Link>
-                    <Link href="/travel" className="flex items-center gap-2.5 px-4 py-2.5 hover:bg-emerald-50/70 text-gray-900">
-                      <Plane className="w-4 h-4 text-[#C68B28]" />
+                    <Link href="/travel" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
+                      <Plane className="w-4 h-4 text-[#C59B49]" />
                       <span>ShopMitra Travel &amp; Flights</span>
                     </Link>
-                    <div className="border-t border-gray-100 mt-1 pt-1 px-4 py-2 flex items-center gap-2 text-gray-600">
-                      <Headphones className="w-4 h-4 text-[#064E3B]" />
-                      <span>24x7 Care: 1800-202-9898</span>
+                    <div className="border-t border-[#E7E2DA] mt-1.5 pt-2 px-4 py-1.5 flex items-center gap-2 text-slate-600">
+                      <Headphones className="w-4 h-4 text-[#312E81]" />
+                      <span>Concierge: 1800-202-9898</span>
                     </div>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Cart */}
+            {/* Shopping Bag */}
             <Link
               href="/cart"
-              className="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-emerald-50 hover:text-[#064E3B] transition-colors"
+              className="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#DFB664] hover:to-[#CE9F45] text-[#0B1120] font-bold shadow-md transition-all"
             >
-              <div className="relative">
-                <ShoppingCart className="w-5 h-5 text-gray-800" />
-                {cartSummary.count > 0 && (
-                  <span className="absolute -top-2 -right-2 min-w-[17px] h-[17px] px-1 rounded-full bg-[#C68B28] text-white text-[10px] font-extrabold flex items-center justify-center shadow">
-                    {cartSummary.count}
-                  </span>
-                )}
-              </div>
-              <span className="hidden sm:inline font-medium">Cart</span>
+              <ShoppingBag className="w-4 h-4" />
+              <span className="hidden sm:inline">Bag</span>
+              {cartSummary.count > 0 && (
+                <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-[#0B1120] text-[#D4A853] text-[10px] font-extrabold flex items-center justify-center tabular-nums">
+                  {cartSummary.count}
+                </span>
+              )}
             </Link>
           </div>
         </div>
@@ -470,28 +474,27 @@ export function Navbar() {
 
       {/* Delivery Location Pincode Selector Modal */}
       {locModalOpen && (
-        <div className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg shadow-2xl max-w-md w-full overflow-hidden border border-gray-200">
-            <div className="px-5 py-3.5 bg-[#064E3B] text-white flex items-center justify-between">
-              <div className="font-bold text-sm flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#E5C158]" /> Select Delivery Location
+        <div className="fixed inset-0 z-50 bg-[#0B1120]/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden border border-[#E7E2DA]">
+            <div className="px-5 py-4 bg-[#0B1120] text-white flex items-center justify-between">
+              <div className="font-display font-bold text-sm flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#D4A853]" /> Select Delivery Location
               </div>
-              <button onClick={() => setLocModalOpen(false)} className="p-1 hover:bg-white/10 rounded cursor-pointer">
+              <button onClick={() => setLocModalOpen(false)} className="p-1 hover:bg-white/10 rounded-full cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
             <div className="p-5 space-y-4 text-xs">
-              <p className="text-gray-600">
+              <p className="text-slate-600">
                 Enter your Indian 6-digit pincode or use GPS to see accurate delivery timelines &amp; Open-Box serviceability.
               </p>
 
-              {/* Current Location GPS Button & Accept Confirmation */}
               <div className="space-y-2">
                 <button
                   type="button"
                   disabled={detectingLoc}
                   onClick={handleDetectCurrentLocation}
-                  className="w-full py-2.5 px-4 rounded-md border border-[#064E3B]/35 bg-emerald-50/70 hover:bg-emerald-100/80 text-[#064E3B] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-xl border border-[#312E81]/25 bg-[#FAF8F5] hover:bg-indigo-50/70 text-[#312E81] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   {detectingLoc ? (
                     <>
@@ -499,33 +502,33 @@ export function Navbar() {
                     </>
                   ) : (
                     <>
-                      <LocateFixed className="w-4 h-4 text-[#C68B28]" /> Use My Current Location (GPS)
+                      <LocateFixed className="w-4 h-4 text-[#C59B49]" /> Use My Current Location (GPS)
                     </>
                   )}
                 </button>
 
                 {locErr && (
-                  <div className="p-2.5 rounded bg-rose-50 border border-rose-200 text-rose-700 font-medium">
+                  <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-medium">
                     {locErr}
                   </div>
                 )}
 
                 {detectedLoc && (
-                  <div className="p-3 rounded-md bg-emerald-50 border border-emerald-300 flex items-center justify-between gap-3">
+                  <div className="p-3 rounded-xl bg-teal-50 border border-teal-200 flex items-center justify-between gap-3">
                     <div>
-                      <div className="font-bold text-[#064E3B] flex items-center gap-1.5">
-                        <CheckCircle2 className="w-4 h-4 text-[#047857]" /> Detected: {detectedLoc.city} ({detectedLoc.pincode})
+                      <div className="font-bold text-[#0F766E] flex items-center gap-1.5">
+                        <CheckCircle2 className="w-4 h-4" /> Detected: {detectedLoc.city} ({detectedLoc.pincode})
                       </div>
                       {detectedLoc.locality && (
-                        <div className="text-[11px] text-emerald-800 mt-0.5">{detectedLoc.locality}</div>
+                        <div className="text-[11px] text-teal-800 mt-0.5">{detectedLoc.locality}</div>
                       )}
                     </div>
                     <button
                       type="button"
                       onClick={() => applyLocation(detectedLoc.city, detectedLoc.pincode)}
-                      className="px-3.5 py-1.5 rounded bg-[#064E3B] hover:bg-[#053E2F] text-white font-bold shrink-0 cursor-pointer"
+                      className="px-3.5 py-1.5 rounded-lg bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold shrink-0 cursor-pointer"
                     >
-                      Accept Location
+                      Accept
                     </button>
                   </div>
                 )}
@@ -563,25 +566,25 @@ export function Navbar() {
                   value={pinDraft}
                   onChange={(e) => setPinDraft(e.target.value)}
                   placeholder="Enter Pincode (e.g. 700001)"
-                  className="flex-1 border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
+                  className="flex-1 border border-[#E7E2DA] rounded-xl px-3 py-2 outline-none focus:border-[#312E81]"
                 />
                 <input
                   type="text"
                   value={cityDraft}
                   onChange={(e) => setCityDraft(e.target.value)}
                   placeholder="City (optional)"
-                  className="w-28 border border-gray-300 rounded px-3 py-2 outline-none focus:border-[#064E3B]"
+                  className="w-28 border border-[#E7E2DA] rounded-xl px-3 py-2 outline-none focus:border-[#312E81]"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded bg-[#064E3B] text-white font-bold cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#0B1120] hover:bg-[#1E293B] text-white font-bold cursor-pointer"
                 >
                   Apply
                 </button>
               </form>
               <div>
-                <div className="text-[11px] font-bold uppercase text-gray-500 mb-2">
-                  Popular Delivery Hubs (Live DB)
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">
+                  Popular Delivery Hubs
                 </div>
                 <div className="grid grid-cols-2 gap-2">
                   {popularCities.map((c) => (
@@ -589,10 +592,10 @@ export function Navbar() {
                       key={c.pincode}
                       type="button"
                       onClick={() => applyLocation(c.city, c.pincode)}
-                      className="p-2.5 rounded border border-gray-200 hover:border-[#064E3B] hover:bg-emerald-50/60 text-left flex items-center justify-between cursor-pointer"
+                      className="p-2.5 rounded-xl border border-[#E7E2DA] hover:border-[#312E81] hover:bg-[#FAF8F5] text-left flex items-center justify-between cursor-pointer transition-colors"
                     >
-                      <span className="font-bold text-gray-800">{c.city}</span>
-                      <span className="text-[#064E3B] font-mono">{c.pincode}</span>
+                      <span className="font-bold text-[#0F172A]">{c.city}</span>
+                      <span className="text-[#312E81] font-mono">{c.pincode}</span>
                     </button>
                   ))}
                 </div>

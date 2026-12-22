@@ -193,9 +193,9 @@ function OrdersContent() {
     const isReturn = ord.delivery_status.startsWith("RETURN");
 
     return (
-      <div key={ord.id} className="bg-white rounded-[4px] border border-[#E2E8E5] overflow-hidden shadow-xs">
+      <div key={ord.id} className="bg-white rounded-2xl border border-[#E7E2DA] overflow-hidden shadow-xs">
         {/* Top Bar */}
-        <div className="px-5 py-3.5 bg-[#F7FAF9] border-b border-gray-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="px-5 py-3.5 bg-[#FAF8F5] border-b border-gray-200 flex flex-wrap items-center justify-between gap-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <div>
               <span className="text-gray-500">Order ID:</span>{" "}
@@ -203,7 +203,7 @@ function OrdersContent() {
             </div>
             <div>
               <span className="text-gray-500">MitraKart AWB:</span>{" "}
-              <strong className="text-[#064E3B] font-mono">{ord.awb_number}</strong>
+              <strong className="text-[#0B1120] font-mono">{ord.awb_number}</strong>
             </div>
             <div>
               <span className="text-gray-500">Payment:</span>{" "}
@@ -218,24 +218,24 @@ function OrdersContent() {
               onClick={() => setInvoiceOrder(ord)}
               className="px-2.5 py-1 rounded border border-gray-300 bg-white hover:bg-gray-50 font-semibold text-gray-700 inline-flex items-center gap-1 cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5 text-[#064E3B]" /> Tax Invoice
+              <FileText className="w-3.5 h-3.5 text-[#0B1120]" /> Tax Invoice
             </button>
             <button
               type="button"
               onClick={() => openNotificationsModal(ord)}
-              className="px-2.5 py-1 rounded border border-[#064E3B]/30 bg-emerald-50/70 hover:bg-emerald-100 font-semibold text-[#064E3B] inline-flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1 rounded border border-[#0B1120]/30 bg-emerald-50/70 hover:bg-emerald-100 font-semibold text-[#0B1120] inline-flex items-center gap-1 cursor-pointer"
             >
               <Mail className="w-3.5 h-3.5" /> Mail &amp; SMS Alerts
             </button>
             <span
               className={`px-2.5 py-1 rounded-full font-bold text-[11px] ${
                 ord.delivery_status === "DELIVERED"
-                  ? "bg-emerald-100 text-[#047857]"
+                  ? "bg-emerald-100 text-[#0F766E]"
                   : isCancelled
                   ? "bg-rose-100 text-rose-700"
                   : isReturn
                   ? "bg-amber-100 text-amber-800"
-                  : "bg-[#064E3B] text-white"
+                  : "bg-[#0B1120] text-white"
               }`}
             >
               {ord.delivery_status.replace(/_/g, " ")}
@@ -253,7 +253,7 @@ function OrdersContent() {
                     <img src={it.image} alt={it.title} className="w-full h-full object-contain" />
                   </Link>
                   <div className="text-xs space-y-0.5 min-w-0">
-                    <Link href={`/product/${it.product_slug}`} className="font-semibold text-sm text-gray-900 hover:text-[#064E3B] block truncate">
+                    <Link href={`/product/${it.product_slug}`} className="font-semibold text-sm text-gray-900 hover:text-[#0B1120] block truncate">
                       {it.title}
                     </Link>
                     <div className="text-gray-500">
@@ -267,7 +267,7 @@ function OrdersContent() {
 
             <div className="md:w-72 p-3.5 rounded bg-[#FAFBFB] border border-gray-200 text-xs space-y-1.5">
               <div className="font-bold text-gray-900 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#064E3B]" /> Delivery Address
+                <MapPin className="w-3.5 h-3.5 text-[#0B1120]" /> Delivery Address
               </div>
               <div className="text-gray-700">
                 <strong>{ord.shipping_address.full_name}</strong> ({ord.shipping_address.phone})
@@ -294,7 +294,7 @@ function OrdersContent() {
               <div className="flex items-start gap-3">
                 <PackageCheck
                   className={`w-6 h-6 shrink-0 mt-0.5 ${
-                    ord.obd_verified ? "text-[#047857]" : "text-[#C68B28]"
+                    ord.obd_verified ? "text-[#0F766E]" : "text-[#C59B49]"
                   }`}
                 />
                 <div className="text-xs">
@@ -309,7 +309,7 @@ function OrdersContent() {
                       : "Inspect outer seal, product model & accessories when Wishmaster opens box. Share OTP ONLY if satisfied."}
                   </p>
                   {ord.assigned_agent_name && (
-                    <div className="mt-1 font-semibold text-[#064E3B] flex items-center gap-2">
+                    <div className="mt-1 font-semibold text-[#0B1120] flex items-center gap-2">
                       <Phone className="w-3.5 h-3.5" /> Wishmaster: {ord.assigned_agent_name} (
                       {ord.assigned_agent_phone})
                     </div>
@@ -317,9 +317,9 @@ function OrdersContent() {
                 </div>
               </div>
               {!ord.obd_verified && ord.obd_otp && (
-                <div className="bg-white border-2 border-[#064E3B] rounded px-4 py-2 text-center shrink-0">
+                <div className="bg-white border-2 border-[#0B1120] rounded px-4 py-2 text-center shrink-0">
                   <div className="text-[10px] font-bold uppercase text-gray-500">Your OBD OTP</div>
-                  <div className="text-xl font-extrabold tracking-[0.25em] text-[#064E3B]">
+                  <div className="text-xl font-extrabold tracking-[0.25em] text-[#0B1120]">
                     {ord.obd_otp}
                   </div>
                 </div>
@@ -332,8 +332,8 @@ function OrdersContent() {
             <div className="pt-2">
               <div className="text-xs font-bold text-gray-700 mb-3 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Truck className="w-4 h-4 text-[#064E3B]" /> Live MitraKart Shipment Journey •{" "}
-                  <span className="text-[#047857]">{ord.current_hub}</span>
+                  <Truck className="w-4 h-4 text-[#0B1120]" /> Live MitraKart Shipment Journey •{" "}
+                  <span className="text-[#0F766E]">{ord.current_hub}</span>
                 </span>
                 <span className="text-gray-500">ETA: {ord.estimated_delivery}</span>
               </div>
@@ -347,7 +347,7 @@ function OrdersContent() {
                       <div
                         className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold border-2 transition-all ${
                           done
-                            ? "bg-[#047857] border-[#047857] text-white"
+                            ? "bg-[#0F766E] border-[#0F766E] text-white"
                             : "bg-white border-gray-300 text-gray-400"
                         } ${current ? "ring-4 ring-emerald-200" : ""}`}
                       >
@@ -370,18 +370,18 @@ function OrdersContent() {
           {/* Chronological Hub Scan Log */}
           <div className="border-t border-gray-100 pt-4">
             <div className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-2.5 flex items-center gap-1.5">
-              <Clock className="w-3.5 h-3.5 text-[#064E3B]" /> Detailed Hub &amp; Courier Scan Log
+              <Clock className="w-3.5 h-3.5 text-[#0B1120]" /> Detailed Hub &amp; Courier Scan Log
             </div>
             <div className="space-y-2.5 pl-3 border-l-2 border-emerald-200">
               {ord.events.map((ev) => (
                 <div key={ev.id} className="relative pl-3 text-xs">
-                  <span className="absolute -left-[19px] top-1 w-2.5 h-2.5 rounded-full bg-[#064E3B] ring-2 ring-white" />
+                  <span className="absolute -left-[19px] top-1 w-2.5 h-2.5 rounded-full bg-[#0B1120] ring-2 ring-white" />
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-bold text-gray-900">{ev.title}</span>
                     <span className="text-[11px] text-gray-500">{formatDateTimeIST(ev.created_at)}</span>
                   </div>
                   <div className="text-gray-600">{ev.description}</div>
-                  <div className="text-[11px] text-[#047857] font-medium">
+                  <div className="text-[11px] text-[#0F766E] font-medium">
                     {ev.hub_location} • {ev.actor_name}
                   </div>
                 </div>
@@ -420,14 +420,14 @@ function OrdersContent() {
   return (
     <div className="max-w-[1200px] mx-auto px-2 sm:px-4 py-4 space-y-4">
       {/* Ekart-Style Public Tracking Lookup Bar */}
-      <div className="bg-gradient-to-r from-[#064E3B] to-[#053E2F] text-white rounded-md p-5 sm:p-6 shadow-md">
+      <div className="bg-gradient-to-r from-[#0B1120] to-[#1E293B] text-white rounded-md p-5 sm:p-6 shadow-md">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[#E5C158]">
+            <div className="text-[11px] font-bold uppercase tracking-wider text-[#E7C677]">
               MitraKart Logistics Tracking Portal
             </div>
             <h1 className="text-xl font-extrabold mt-0.5 flex items-center gap-2">
-              <Package className="w-5 h-5 text-[#E5C158]" /> Track Any Order or AWB Shipment
+              <Package className="w-5 h-5 text-[#E7C677]" /> Track Any Order or AWB Shipment
             </h1>
             <p className="text-xs text-emerald-100 mt-1">
               Try sample AWB <code className="bg-white/15 px-1.5 py-0.5 rounded">MKPC00849201</code> or{" "}
@@ -450,7 +450,7 @@ function OrdersContent() {
             />
             <button
               type="submit"
-              className="px-5 py-2 rounded bg-[#C68B28] hover:bg-[#B0791E] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
+              className="px-5 py-2 rounded bg-[#C59B49] hover:bg-[#B0883A] text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Search className="w-3.5 h-3.5" /> Track
             </button>
@@ -466,7 +466,7 @@ function OrdersContent() {
 
       {trackedOrder && (
         <div className="space-y-2">
-          <div className="text-xs font-bold uppercase tracking-wider text-[#064E3B]">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#0B1120]">
             Tracked Shipment Result
           </div>
           {renderTrackingCard(trackedOrder)}
@@ -477,18 +477,18 @@ function OrdersContent() {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-gray-900">My Orders &amp; Live Deliveries</h2>
-          <Link href="/delivery" className="text-xs font-bold text-[#064E3B] hover:underline">
+          <Link href="/delivery" className="text-xs font-bold text-[#0B1120] hover:underline">
             Open Delivery Agent Portal →
           </Link>
         </div>
 
         {!user ? (
-          <div className="bg-white rounded-md border border-[#E2E8E5] p-10 text-center space-y-3">
-            <ShieldCheck className="w-10 h-10 text-[#064E3B] mx-auto" />
+          <div className="bg-white rounded-md border border-[#E7E2DA] p-10 text-center space-y-3">
+            <ShieldCheck className="w-10 h-10 text-[#0B1120] mx-auto" />
             <div className="font-bold text-gray-900">Sign in to view all your orders &amp; OBD OTPs</div>
             <button
               onClick={() => setAuthModalOpen(true)}
-              className="px-6 py-2.5 rounded bg-[#064E3B] text-white text-xs font-bold cursor-pointer"
+              className="px-6 py-2.5 rounded bg-[#0B1120] text-white text-xs font-bold cursor-pointer"
             >
               Login to My Orders
             </button>
@@ -496,9 +496,9 @@ function OrdersContent() {
         ) : loading ? (
           <div className="p-8 text-center text-sm text-gray-500">Loading your orders...</div>
         ) : orders.length === 0 ? (
-          <div className="bg-white rounded-md border border-[#E2E8E5] p-10 text-center space-y-3">
+          <div className="bg-white rounded-md border border-[#E7E2DA] p-10 text-center space-y-3">
             <div className="font-bold text-gray-800">You haven&apos;t placed any orders yet</div>
-            <Link href="/" className="inline-block px-6 py-2 rounded bg-[#064E3B] text-white text-xs font-bold">
+            <Link href="/" className="inline-block px-6 py-2 rounded bg-[#0B1120] text-white text-xs font-bold">
               Start Shopping
             </Link>
           </div>
@@ -513,7 +513,7 @@ function OrdersContent() {
           <div className="bg-white rounded-md shadow-2xl max-w-2xl w-full p-6 space-y-4 text-xs">
             <div className="flex justify-between items-start border-b border-gray-200 pb-3">
               <div>
-                <div className="text-lg font-extrabold text-[#064E3B]">ShopMitra Tax Invoice</div>
+                <div className="text-lg font-extrabold text-[#0B1120]">ShopMitra Tax Invoice</div>
                 <div className="text-gray-500">GSTIN: 29AABCS1429B1Z5 • Bengaluru, India</div>
               </div>
               <button
@@ -572,8 +572,8 @@ function OrdersContent() {
           <div className="bg-white rounded-md shadow-2xl max-w-2xl w-full p-6 space-y-4 text-xs max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-start border-b border-gray-200 pb-3">
               <div>
-                <div className="text-base font-extrabold text-[#064E3B] flex items-center gap-2">
-                  <Mail className="w-4 h-4 text-[#C68B28]" /> Order Email &amp; Mobile Alerts — #{notifModalOrder.order_number}
+                <div className="text-base font-extrabold text-[#0B1120] flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#C59B49]" /> Order Email &amp; Mobile Alerts — #{notifModalOrder.order_number}
                 </div>
                 <div className="text-gray-500 mt-0.5">
                   Dispatched order details, AWB ({notifModalOrder.awb_number}) &amp; customer delivery alerts
@@ -614,19 +614,19 @@ function OrdersContent() {
                   setSendingAlert(false);
                 }
               }}
-              className="flex gap-2 bg-[#F7FAF9] p-3 rounded border border-[#DCE7E2]"
+              className="flex gap-2 bg-[#FAF8F5] p-3 rounded border border-[#E7E2DA]"
             >
               <input
                 type="text"
                 value={resendTarget}
                 onChange={(e) => setResendTarget(e.target.value)}
                 placeholder="Enter Email or 10-Digit Mobile to send receipt..."
-                className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#064E3B]"
+                className="flex-1 border border-gray-300 rounded px-3 py-1.5 bg-white outline-none focus:border-[#0B1120]"
               />
               <button
                 type="submit"
                 disabled={sendingAlert}
-                className="px-4 py-1.5 rounded bg-[#064E3B] text-white font-bold cursor-pointer disabled:opacity-60"
+                className="px-4 py-1.5 rounded bg-[#0B1120] text-white font-bold cursor-pointer disabled:opacity-60"
               >
                 {sendingAlert ? "Sending..." : "Send / Resend Alert"}
               </button>
@@ -644,7 +644,7 @@ function OrdersContent() {
                   <div key={nf.id} className="border border-gray-200 rounded p-3.5 space-y-2">
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div>
-                        <span className="px-2 py-0.5 rounded bg-[#064E3B] text-white font-bold text-[10px] mr-2">
+                        <span className="px-2 py-0.5 rounded bg-[#0B1120] text-white font-bold text-[10px] mr-2">
                           {nf.channel}
                         </span>
                         <span className="font-mono font-bold text-gray-900">{nf.recipient}</span>
@@ -652,7 +652,7 @@ function OrdersContent() {
                       <span
                         className={`px-2 py-0.5 rounded font-bold text-[10px] ${
                           nf.status === "SENT"
-                            ? "bg-emerald-100 text-[#047857]"
+                            ? "bg-emerald-100 text-[#0F766E]"
                             : nf.status === "FAILED"
                             ? "bg-rose-100 text-rose-700"
                             : "bg-amber-100 text-amber-800"

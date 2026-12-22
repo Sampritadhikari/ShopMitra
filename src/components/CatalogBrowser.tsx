@@ -119,11 +119,11 @@ export function CatalogBrowser({
     <div className="max-w-[1440px] mx-auto px-2 sm:px-4 py-3">
       {/* Breadcrumb */}
       <div className="text-xs text-gray-500 mb-2.5 flex items-center gap-1.5 flex-wrap">
-        <Link href="/" className="hover:text-[#064E3B]">Home</Link>
+        <Link href="/" className="hover:text-[#0B1120]">Home</Link>
         {activeCategory && (
           <>
             <span>/</span>
-            <Link href={`/category/${activeCategory.slug}`} className="hover:text-[#064E3B]">
+            <Link href={`/category/${activeCategory.slug}`} className="hover:text-[#0B1120]">
               {activeCategory.name}
             </Link>
           </>
@@ -135,17 +135,17 @@ export function CatalogBrowser({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-start">
         {/* Left Flipkart-style Sidebar Filters */}
         <aside
-          className={`lg:col-span-3 bg-white rounded-[4px] border border-[#E2E8E5] divide-y divide-gray-200 ${
+          className={`lg:col-span-3 bg-white rounded-2xl border border-[#E7E2DA] divide-y divide-gray-200 ${
             mobileFiltersOpen ? "block" : "hidden lg:block"
           }`}
         >
           <div className="p-4 flex items-center justify-between">
             <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
-              <SlidersHorizontal className="w-4 h-4 text-[#064E3B]" /> Filters
+              <SlidersHorizontal className="w-4 h-4 text-[#0B1120]" /> Filters
             </h2>
             <button
               onClick={clearFilters}
-              className="text-xs font-bold uppercase text-[#064E3B] hover:underline cursor-pointer"
+              className="text-xs font-bold uppercase text-[#0B1120] hover:underline cursor-pointer"
             >
               Clear All
             </button>
@@ -163,7 +163,7 @@ export function CatalogBrowser({
                     href={`/category/${cat.slug}`}
                     className={`block text-xs py-1 px-2 rounded ${
                       categorySlug === cat.slug && !subcategorySlug
-                        ? "bg-emerald-50 text-[#064E3B] font-bold"
+                        ? "bg-emerald-50 text-[#0B1120] font-bold"
                         : "text-gray-700 hover:bg-gray-50 font-medium"
                     }`}
                   >
@@ -178,8 +178,8 @@ export function CatalogBrowser({
                           href={`/subcategory/${sub.slug}`}
                           className={`block text-xs py-1 px-2 rounded ${
                             subcategorySlug === sub.slug
-                              ? "bg-[#064E3B] text-white font-semibold"
-                              : "text-gray-600 hover:text-[#064E3B]"
+                              ? "bg-[#0B1120] text-white font-semibold"
+                              : "text-gray-600 hover:text-[#0B1120]"
                           }`}
                         >
                           {sub.name} ({sub.product_count})
@@ -210,7 +210,7 @@ export function CatalogBrowser({
                     }}
                     className={`w-full text-left text-xs px-2.5 py-1.5 rounded transition-colors cursor-pointer ${
                       active
-                        ? "bg-emerald-50 text-[#064E3B] font-bold border border-emerald-200"
+                        ? "bg-emerald-50 text-[#0B1120] font-bold border border-emerald-200"
                         : "text-gray-700 hover:bg-gray-50"
                     }`}
                   >
@@ -228,9 +228,9 @@ export function CatalogBrowser({
                 type="checkbox"
                 checked={assuredOnly}
                 onChange={(e) => setAssuredOnly(e.target.checked)}
-                className="accent-[#064E3B] w-4 h-4"
+                className="accent-[#0B1120] w-4 h-4"
               />
-              <ShieldCheck className="w-4 h-4 text-[#C68B28]" />
+              <ShieldCheck className="w-4 h-4 text-[#C59B49]" />
               <span>MitraAssured Only</span>
             </label>
             <label className="flex items-center gap-2.5 text-xs font-semibold text-gray-800 cursor-pointer">
@@ -238,9 +238,9 @@ export function CatalogBrowser({
                 type="checkbox"
                 checked={openBoxOnly}
                 onChange={(e) => setOpenBoxOnly(e.target.checked)}
-                className="accent-[#064E3B] w-4 h-4"
+                className="accent-[#0B1120] w-4 h-4"
               />
-              <PackageCheck className="w-4 h-4 text-[#064E3B]" />
+              <PackageCheck className="w-4 h-4 text-[#0B1120]" />
               <span>Open-Box Delivery</span>
             </label>
           </div>
@@ -257,7 +257,7 @@ export function CatalogBrowser({
                   return (
                     <label
                       key={b.brand}
-                      className="flex items-center justify-between text-xs text-gray-700 cursor-pointer hover:text-[#064E3B]"
+                      className="flex items-center justify-between text-xs text-gray-700 cursor-pointer hover:text-[#0B1120]"
                     >
                       <span className="flex items-center gap-2">
                         <input
@@ -268,7 +268,7 @@ export function CatalogBrowser({
                               checked ? prev.filter((x) => x !== b.brand) : [...prev, b.brand]
                             )
                           }
-                          className="accent-[#064E3B] w-3.5 h-3.5"
+                          className="accent-[#0B1120] w-3.5 h-3.5"
                         />
                         {b.brand}
                       </span>
@@ -293,10 +293,10 @@ export function CatalogBrowser({
                     name="rating"
                     checked={minRating === r}
                     onChange={() => setMinRating(minRating === r ? "" : r)}
-                    className="accent-[#064E3B]"
+                    className="accent-[#0B1120]"
                   />
                   <span className="inline-flex items-center gap-0.5 font-medium">
-                    {r} <Star className="w-3 h-3 fill-[#047857] text-[#047857]" /> &amp; above
+                    {r} <Star className="w-3 h-3 fill-[#0F766E] text-[#0F766E]" /> &amp; above
                   </span>
                 </label>
               ))}
@@ -305,7 +305,7 @@ export function CatalogBrowser({
         </aside>
 
         {/* Right Product Grid Area */}
-        <div className="lg:col-span-9 bg-white rounded-[4px] border border-[#E2E8E5] p-4">
+        <div className="lg:col-span-9 bg-white rounded-2xl border border-[#E7E2DA] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-gray-200">
             <div>
               <h1 className="text-lg sm:text-xl font-bold text-gray-900">{title}</h1>
@@ -337,7 +337,7 @@ export function CatalogBrowser({
                 onClick={() => setSort(t.key)}
                 className={`shrink-0 pb-1 border-b-2 transition-colors cursor-pointer ${
                   sort === t.key
-                    ? "border-[#064E3B] text-[#064E3B] font-bold"
+                    ? "border-[#0B1120] text-[#0B1120] font-bold"
                     : "border-transparent text-gray-600 hover:text-gray-900"
                 }`}
               >
@@ -353,7 +353,7 @@ export function CatalogBrowser({
                 <button
                   key={b}
                   onClick={() => setSelectedBrands((prev) => prev.filter((x) => x !== b))}
-                  className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-[#064E3B]"
+                  className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-[#0B1120]"
                 >
                   {b} ✕
                 </button>
@@ -364,7 +364,7 @@ export function CatalogBrowser({
                     setMinPrice("");
                     setMaxPrice("");
                   }}
-                  className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-[#064E3B]"
+                  className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-medium text-[#0B1120]"
                 >
                   {minPrice ? formatINR(Number(minPrice)) : "₹0"} –{" "}
                   {maxPrice ? formatINR(Number(maxPrice)) : "Any"} ✕
@@ -396,7 +396,7 @@ export function CatalogBrowser({
               </p>
               <button
                 onClick={clearFilters}
-                className="px-4 py-2 rounded bg-[#064E3B] text-white text-xs font-semibold"
+                className="px-4 py-2 rounded bg-[#0B1120] text-white text-xs font-semibold"
               >
                 Reset Filters
               </button>
@@ -437,7 +437,7 @@ export function CatalogBrowser({
                       }}
                       className={`w-8 h-8 rounded font-bold cursor-pointer ${
                         page === pNum
-                          ? "bg-[#064E3B] text-white"
+                          ? "bg-[#0B1120] text-white"
                           : "hover:bg-gray-100 text-gray-700"
                       }`}
                     >
