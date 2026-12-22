@@ -109,7 +109,7 @@ export default function HomePage() {
             <Link
               key={cat.slug}
               href={`/category/${cat.slug}`}
-              className="group luxury-card rounded-2xl p-3 flex flex-col items-center text-center hover:-translate-y-1 transition-all duration-300"
+              className="group luxury-card rounded-2xl p-3 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4A853] hover:shadow-[0_14px_34px_-10px_rgba(212,168,83,0.45)]"
             >
               <div className="w-full aspect-square rounded-xl bg-[#FAF8F5] flex items-center justify-center p-3 mb-2.5 overflow-hidden">
                 <img
@@ -118,7 +118,7 @@ export default function HomePage() {
                   className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <div className="font-display text-xs font-bold text-[#0F172A] group-hover:text-[#312E81] line-clamp-1">
+              <div className="font-display text-xs font-bold text-[#0F172A] group-hover:text-[#8B651B] transition-colors line-clamp-1">
                 {cat.name}
               </div>
               <div className="text-[10.5px] font-semibold text-[#C59B49] mt-0.5">
@@ -211,7 +211,10 @@ export default function HomePage() {
             labelFn: (p: typeof homePicks[number]) => `Up to ${p.discount_percent}% Off`,
           },
         ].map((col) => (
-          <div key={col.title} className="luxury-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+          <div
+            key={col.title}
+            className="luxury-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:border-[#D4A853] hover:shadow-[0_16px_38px_-12px_rgba(212,168,83,0.4)]"
+          >
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#C59B49]">
@@ -223,7 +226,7 @@ export default function HomePage() {
               </div>
               <Link
                 href={col.href}
-                className="w-9 h-9 rounded-full bg-[#0B1120] hover:bg-[#312E81] text-[#D4A853] flex items-center justify-center transition-colors shrink-0"
+                className="w-9 h-9 rounded-full bg-[#0B1120] hover:bg-[#312E81] text-[#D4A853] flex items-center justify-center transition-all hover:scale-110 hover:shadow-[0_0_16px_rgba(212,168,83,0.5)] shrink-0"
                 aria-label={col.title}
               >
                 <ArrowUpRight className="w-4 h-4" />
@@ -234,7 +237,7 @@ export default function HomePage() {
                 <Link
                   key={p.id}
                   href={`/product/${p.slug}`}
-                  className="group border border-[#E7E2DA] rounded-2xl p-2.5 hover:border-[#C59B49] hover:shadow-md transition-all bg-[#FAF8F5]/60"
+                  className="group border border-[#E7E2DA] rounded-2xl p-2.5 bg-[#FAF8F5]/60 transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:border-[#D4A853] hover:shadow-[0_10px_24px_-6px_rgba(212,168,83,0.45)]"
                 >
                   <div className="aspect-square flex items-center justify-center overflow-hidden rounded-xl bg-white p-2 mb-2">
                     <img
@@ -243,7 +246,7 @@ export default function HomePage() {
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
                     />
                   </div>
-                  <div className="text-xs font-semibold text-[#0F172A] truncate">{p.brand}</div>
+                  <div className="text-xs font-semibold text-[#0F172A] group-hover:text-[#8B651B] transition-colors truncate">{p.brand}</div>
                   <div className="text-xs font-bold text-[#0F766E] tabular-nums">{col.labelFn(p)}</div>
                 </Link>
               ))}

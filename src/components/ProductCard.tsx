@@ -19,7 +19,7 @@ export function ProductCard({
 
   return (
     <div
-      className={`group luxury-card rounded-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col relative overflow-hidden ${
+      className={`group luxury-card rounded-2xl transition-all duration-300 hover:-translate-y-1.5 hover:border-[#D4A853] hover:shadow-[0_14px_34px_-10px_rgba(212,168,83,0.42)] flex flex-col relative overflow-hidden ${
         compact ? "w-[210px] sm:w-[232px] shrink-0" : "w-full"
       }`}
     >
