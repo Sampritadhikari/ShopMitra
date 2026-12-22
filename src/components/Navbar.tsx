@@ -60,6 +60,8 @@ export function Navbar() {
     cartSummary,
     wishlistIds,
     setAuthModalOpen,
+    loginPromptOpen,
+    dismissLoginPrompt,
     logout,
     deliveryLocation,
     setDeliveryLocation,
@@ -336,12 +338,63 @@ export function Navbar() {
               ) : (
                 <button
                   type="button"
-                  onClick={() => setAuthModalOpen(true)}
+                  onClick={() => {
+                    dismissLoginPrompt();
+                    setAuthModalOpen(true);
+                  }}
                   className="flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
                 >
                   <UserCircle2 className="w-4 h-4 text-[#D4A853]" />
                   <span>Sign In</span>
                 </button>
+              )}
+
+              {!user && loginPromptOpen && !userMenuOpen && (
+                <div className="absolute right-0 top-full pt-3 w-72 z-50">
+                  <div className="relative bg-[#0B1120]/95 backdrop-blur-xl text-white border border-[#D4A853]/55 rounded-2xl p-4 shadow-[0_20px_50px_-10px_rgba(11,17,32,0.65),0_0_24px_rgba(212,168,83,0.28)]">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-1.5 right-6 w-3 h-3 rotate-45 bg-[#0B1120] border-l border-t border-[#D4A853]/55"
+                    />
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <div className="font-display font-bold text-xs sm:text-sm text-white">
+                          Sign in to Shop<span className="text-[#D4A853]">Mitra</span>
+                        </div>
+                        <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
+                          Unlock MitraCoins, faster checkout &amp; live order tracking.
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={dismissLoginPrompt}
+                        aria-label="Close login notification"
+                        className="text-slate-400 hover:text-white text-xs px-1.5 py-0.5 rounded-full hover:bg-white/10 cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="mt-3 flex items-center justify-end gap-2">
+                      <button
+                        type="button"
+                        onClick={dismissLoginPrompt}
+                        className="px-3 py-1 rounded-full text-[11px] font-semibold text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                      >
+                        Later
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          dismissLoginPrompt();
+                          setAuthModalOpen(true);
+                        }}
+                        className="px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] text-[11px] font-bold shadow-md transition-all cursor-pointer"
+                      >
+                        Sign In / Join
+                      </button>
+                    </div>
+                  </div>
+                </div>
               )}
 
               {userMenuOpen && (
