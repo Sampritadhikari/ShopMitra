@@ -232,9 +232,6 @@ export function Navbar() {
                 <div className="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white">
                   Shop<span className="text-[#D4A853]">Mitra</span>
                 </div>
-                <div className="text-[9.5px] font-semibold uppercase tracking-[0.22em] text-slate-400">
-                  Luxury Edit
-                </div>
               </div>
             </Link>
 
