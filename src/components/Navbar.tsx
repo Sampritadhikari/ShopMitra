@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Search,
   ShoppingBag,
@@ -16,7 +16,6 @@ import {
   Store,
   Truck,
   Coins,
-  Plane,
   Sparkles,
   Headphones,
   X,
@@ -69,9 +68,7 @@ export function Navbar() {
     showToast,
   } = useShop();
 
-  const pathname = usePathname();
   const router = useRouter();
-  const isTravel = pathname.startsWith("/travel");
 
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<SuggestionItem[]>([]);
@@ -215,9 +212,6 @@ export function Navbar() {
               <Link href="/orders" className="hidden md:inline hover:text-[#D4A853] transition-colors">
                 Track Order
               </Link>
-              <Link href="/travel" className="hidden md:inline-flex items-center gap-1 text-[#D4A853] hover:underline">
-                <Plane className="w-3 h-3" /> Travel Concierge
-              </Link>
             </div>
           </div>
         </div>
@@ -235,18 +229,6 @@ export function Navbar() {
                   Shop<span className="text-[#D4A853]">Mitra</span>
                 </div>
               </div>
-            </Link>
-
-            <Link
-              href="/travel"
-              className={`hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ml-1 border ${
-                isTravel
-                  ? "bg-[#D4A853] text-[#0B1120] border-[#D4A853]"
-                  : "bg-white/5 text-slate-200 border-white/15 hover:bg-white/10"
-              }`}
-            >
-              <Plane className="w-3.5 h-3.5 -rotate-12" />
-              <span>Flights</span>
             </Link>
           </div>
 
@@ -490,10 +472,6 @@ export function Navbar() {
                     <Link href="/orders" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
                       <Package className="w-4 h-4 text-[#312E81]" />
                       <span>Track Any AWB / Order</span>
-                    </Link>
-                    <Link href="/travel" className="flex items-center gap-3 px-4 py-2.5 hover:bg-[#FAF8F5]">
-                      <Plane className="w-4 h-4 text-[#C59B49]" />
-                      <span>ShopMitra Travel &amp; Flights</span>
                     </Link>
                     <div className="border-t border-[#E7E2DA] mt-1.5 pt-2 px-4 py-1.5 flex items-center gap-2 text-slate-600">
                       <Headphones className="w-4 h-4 text-[#312E81]" />
