@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { Tag, Percent, CreditCard, Sparkles, X, Check } from "lucide-react";
+import { X, Check, Copy } from "lucide-react";
 import { formatINR } from "@/lib/format";
 
 interface OfferCoupon {
@@ -15,28 +15,28 @@ interface OfferCoupon {
 
 const FALLBACK_OFFERS: OfferCoupon[] = [
   {
-    code: "MITRA10",
-    title: "10% Instant Savings on Flagship Tech & Fashion",
-    discount_type: "percent",
-    discount_value: 10,
-    min_order: 1999,
-    max_discount: 2500,
-  },
-  {
-    code: "WELCOME500",
-    title: "Flat ₹500 Off on Your First Curated Order",
+    code: "MITRA500",
+    title: "Flat ₹500 Off on Orders Above ₹2,999",
     discount_type: "flat",
     discount_value: 500,
     min_order: 2999,
     max_discount: 500,
   },
   {
-    code: "FESTIVE15",
-    title: "15% Off on Home, Appliances & Luxury Lifestyle",
+    code: "CROWN10",
+    title: "10% Instant Off (Up to ₹2,000) for Crown Shoppers",
     discount_type: "percent",
-    discount_value: 15,
-    min_order: 4999,
-    max_discount: 3500,
+    discount_value: 10,
+    min_order: 1999,
+    max_discount: 2000,
+  },
+  {
+    code: "FIRST200",
+    title: "Flat ₹200 Off on Your Order Above ₹999",
+    discount_type: "flat",
+    discount_value: 200,
+    min_order: 999,
+    max_discount: 200,
   },
 ];
 
@@ -75,93 +75,100 @@ export function OffersPopup({
   };
 
   return (
-    <div className="fixed inset-0 z-[120] bg-[#0B1120]/70 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="relative bg-white text-[#0F172A] rounded-3xl shadow-[0_30px_90px_-15px_rgba(11,17,32,0.7)] border border-[#D4A853]/60 max-w-lg w-full overflow-hidden">
-        {/* Top Obsidian & Gold Header */}
-        <div className="bg-gradient-to-r from-[#0B1120] via-[#131C33] to-[#1E1B4B] text-white px-6 py-5 flex items-start justify-between gap-4 border-b border-[#D4A853]/30">
+    <div className="fixed inset-0 z-[120] bg-[#070B14]/75 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="relative bg-[#0B1120]/95 backdrop-blur-2xl text-white rounded-3xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(212,168,83,0.16)] border border-[#D4A853]/35 max-w-[460px] w-full overflow-hidden">
+        {/* Subtle Champagne Ambient Glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-[#D4A853]/15 blur-3xl"
+        />
+
+        {/* Header */}
+        <div className="relative px-7 pt-7 pb-5 border-b border-white/10 flex items-start justify-between gap-4">
           <div>
-            <div className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-[#D4A853] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> Exclusive Offers
+            <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4A853]">
+              Welcome Privileges
             </div>
-            <h2 className="font-display font-extrabold text-xl sm:text-2xl tracking-tight mt-0.5">
-              Today&apos;s Curated Deals
+            <h2 className="font-display font-bold text-2xl tracking-tight text-white mt-1.5">
+              Curated Member Offers
             </h2>
-            <p className="text-xs text-slate-300 mt-0.5">
-              Apply these promo codes at checkout for instant INR savings
+            <p className="text-xs text-slate-400 mt-1">
+              Tap any code below to copy &amp; redeem at checkout.
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close offers"
-            className="p-1.5 rounded-full text-slate-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* 3 Offer Cards */}
-        <div className="p-5 sm:p-6 space-y-3 bg-[#FAF8F5]">
-          {offers.map((offer, idx) => {
-            const Icon = idx === 0 ? Percent : idx === 1 ? Tag : CreditCard;
-            const discountLabel =
+        {/* Architectural Offer Rows */}
+        <div className="relative p-6 space-y-3">
+          {offers.map((offer) => {
+            const heroValue =
               offer.discount_type === "flat"
-                ? `${formatINR(offer.discount_value)} OFF`
-                : `${offer.discount_value}% OFF`;
+                ? formatINR(offer.discount_value)
+                : `${offer.discount_value}%`;
+            const isCopied = copiedCode === offer.code;
 
             return (
-              <div
+              <button
                 key={offer.code}
-                className="group bg-white rounded-2xl border border-[#E7E2DA] hover:border-[#D4A853] hover:shadow-[0_10px_26px_-8px_rgba(212,168,83,0.42)] p-4 flex items-center justify-between gap-3 transition-all duration-200"
+                type="button"
+                onClick={() => copyCode(offer.code)}
+                className="w-full text-left group rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#D4A853]/60 hover:shadow-[0_10px_28px_-10px_rgba(212,168,83,0.35)] px-4 py-3.5 flex items-center gap-4 transition-all duration-200 cursor-pointer"
               >
-                <div className="flex items-start gap-3 min-w-0">
-                  <div className="w-10 h-10 rounded-xl bg-[#0B1120] text-[#D4A853] flex items-center justify-center shrink-0">
-                    <Icon className="w-4 h-4" />
+                {/* Left: Bold Typographic Value */}
+                <div className="w-20 shrink-0 text-center pr-3 border-r border-white/10">
+                  <div className="font-display font-extrabold text-lg text-[#D4A853] tabular-nums leading-none">
+                    {heroValue}
                   </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-display font-extrabold text-sm text-[#0F766E]">
-                        {discountLabel}
-                      </span>
-                      <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#FBF5E6] border border-[#C59B49]/40 text-[#8B651B]">
-                        {offer.code}
-                      </span>
-                    </div>
-                    <div className="text-xs font-semibold text-[#0F172A] mt-1 line-clamp-1">
-                      {offer.title}
-                    </div>
-                    <div className="text-[11px] text-slate-500 mt-0.5">
-                      Min. order {formatINR(offer.min_order)}
-                      {offer.discount_type !== "flat" && offer.max_discount > 0
-                        ? ` • Up to ${formatINR(offer.max_discount)}`
-                        : ""}
-                    </div>
+                  <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-slate-400 mt-1">
+                    Instant Off
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => copyCode(offer.code)}
-                  className="px-3 py-1.5 rounded-full border border-[#E7E2DA] hover:border-[#0B1120] text-[11px] font-bold text-[#0B1120] bg-[#FAF8F5] hover:bg-white shrink-0 transition-colors cursor-pointer inline-flex items-center gap-1"
-                >
-                  {copiedCode === offer.code ? (
+                {/* Center: Details */}
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-semibold text-white group-hover:text-[#E7C677] transition-colors line-clamp-1">
+                    {offer.title}
+                  </div>
+                  <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
+                    Min. spend {formatINR(offer.min_order)}
+                    {offer.discount_type !== "flat" && offer.max_discount > 0
+                      ? ` • Max ${formatINR(offer.max_discount)}`
+                      : ""}
+                  </div>
+                </div>
+
+                {/* Right: Minimalist Code Pill */}
+                <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#070B14] border border-[#D4A853]/35 group-hover:border-[#D4A853] font-mono text-[11px] font-semibold text-[#E7C677] transition-colors">
+                  {isCopied ? (
                     <>
-                      <Check className="w-3 h-3 text-[#0F766E]" /> Copied
+                      <Check className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-300">Copied</span>
                     </>
                   ) : (
-                    "Copy"
+                    <>
+                      <span>{offer.code}</span>
+                      <Copy className="w-3 h-3 text-slate-400 group-hover:text-[#D4A853]" />
+                    </>
                   )}
-                </button>
-              </div>
+                </span>
+              </button>
             );
           })}
 
-          {/* Got It Button */}
-          <div className="pt-2">
+          {/* Got It Action */}
+          <div className="pt-3">
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-3 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] font-display font-extrabold text-sm shadow-lg transition-all cursor-pointer"
+              className="w-full py-3 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] font-display font-bold text-sm tracking-wide shadow-[0_10px_28px_-6px_rgba(212,168,83,0.45)] transition-all cursor-pointer"
             >
               Got it
             </button>
