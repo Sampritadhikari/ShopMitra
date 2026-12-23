@@ -171,10 +171,30 @@ export function queryProducts(params: ProductQueryParams) {
     where.push("subcategory_slug = ?");
     args.push(params.subcategory);
   }
-  if (params.q && params.q.trim()) {
-    const term = `%${params.q.trim()}%`;
-    where.push("(title LIKE ? OR brand LIKE ? OR tags LIKE ? OR sku LIKE ?)");
-    args.push(term, term, term, term);
+  const rawQ = (params.q || "").trim();
+  const qLower = rawQ.toLowerCase();
+  const tokens = rawQ.split(/\s+/).filter(Boolean);
+  const accessoryIntent = /\b(charger|case|cover|cable|lamp|adapter|stand|protector|glass|accessory|accessories|selfie|earbud|pouch)\b/i.test(
+    rawQ
+  );
+  const deviceKeywordIntent = /\b(iphone|ipad|macbook|watch|airpods|galaxy|pixel|oneplus|redmi|xiaomi|realme|vivo|oppo|nothing|motorola|laptop|smartphone|phone|mobile)\b/i.test(
+    rawQ
+  );
+
+  if (tokens.length > 0) {
+    for (const tok of tokens) {
+      const term = `%${tok}%`;
+      where.push("(title LIKE ? OR brand LIKE ? OR tags LIKE ? OR sku LIKE ?)");
+      args.push(term, term, term, term);
+    }
+    if (deviceKeywordIntent && !accessoryIntent) {
+      where.push("subcategory_slug != 'mobile-accessories'");
+      where.push("LOWER(title) NOT LIKE '%charger%'");
+      where.push("LOWER(title) NOT LIKE '%case%'");
+      where.push("LOWER(title) NOT LIKE '%cover%'");
+      where.push("LOWER(title) NOT LIKE '%lamp%'");
+      where.push("LOWER(title) NOT LIKE '%cable%'");
+    }
   }
   if (params.brands && params.brands.length > 0) {
     const placeholders = params.brands.map(() => "?").join(",");
@@ -201,7 +221,32 @@ export function queryProducts(params: ProductQueryParams) {
   }
 
   const whereSql = where.join(" AND ");
+  const orderArgs: (string | number)[] = [];
   let orderSql = "featured_rank DESC, rating DESC, id ASC";
+  if (tokens.length > 0 && (!params.sort || params.sort === "relevance")) {
+    const prefix = `${qLower}%`;
+    const wordBoundary = `% ${qLower}%`;
+    const contains = `%${qLower}%`;
+    orderSql = `
+      (CASE
+        WHEN LOWER(title) LIKE ? THEN 0
+        WHEN LOWER(brand) LIKE ? THEN 1
+        WHEN LOWER(title) LIKE ? THEN 2
+        WHEN LOWER(title) LIKE ? THEN 3
+        ELSE 4
+      END) ASC,
+      (CASE
+        WHEN subcategory_slug = 'smartphones' THEN 0
+        WHEN category_slug IN ('mobiles', 'electronics', 'appliances') THEN 1
+        WHEN category_slug = 'grocery' THEN 3
+        ELSE 2
+      END) ASC,
+      featured_rank DESC,
+      rating DESC,
+      id ASC
+    `;
+    orderArgs.push(prefix, prefix, wordBoundary, contains);
+  }
   switch (params.sort) {
     case "price_asc":
       orderSql = "price ASC, id ASC";
@@ -231,7 +276,7 @@ export function queryProducts(params: ProductQueryParams) {
   const items = toPlainList(
     db
       .prepare(`SELECT * FROM products WHERE ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`)
-      .all(...args, limit, offset) as unknown as ProductRow[]
+      .all(...args, ...orderArgs, limit, offset) as unknown as ProductRow[]
   );
 
   // Available brands in current scope (ignoring brand filter so checkboxes stay visible)
@@ -252,10 +297,15 @@ export function queryProducts(params: ProductQueryParams) {
     scopeWhere.push("subcategory_slug = ?");
     scopeArgs.push(params.subcategory);
   }
-  if (params.q && params.q.trim()) {
-    const term = `%${params.q.trim()}%`;
-    scopeWhere.push("(title LIKE ? OR brand LIKE ? OR tags LIKE ?)");
-    scopeArgs.push(term, term, term);
+  if (tokens.length > 0) {
+    for (const tok of tokens) {
+      const term = `%${tok}%`;
+      scopeWhere.push("(title LIKE ? OR brand LIKE ? OR tags LIKE ?)");
+      scopeArgs.push(term, term, term);
+    }
+    if (deviceKeywordIntent && !accessoryIntent) {
+      scopeWhere.push("subcategory_slug != 'mobile-accessories'");
+    }
   }
   const availableBrands = toPlainList(
     db

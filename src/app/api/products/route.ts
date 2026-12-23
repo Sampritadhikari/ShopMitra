@@ -47,15 +47,71 @@ export async function GET(req: NextRequest) {
         .all();
       return NextResponse.json({ suggestions: trending, trending: true });
     }
-    const term = `%${q}%`;
+    const qLower = q.toLowerCase();
+    const tokens = q.split(/\s+/).filter(Boolean);
+    const accessoryIntent = /\b(charger|case|cover|cable|lamp|adapter|stand|protector|glass|accessory|accessories|selfie|earbud|pouch)\b/i.test(
+      q
+    );
+    const deviceKeywordIntent = /\b(iphone|ipad|macbook|watch|airpods|galaxy|pixel|oneplus|redmi|xiaomi|realme|vivo|oppo|nothing|motorola|laptop|smartphone|phone|mobile)\b/i.test(
+      q
+    );
+
+    const whereParts: string[] = ["active = 1"];
+    const args: (string | number)[] = [];
+    for (const tok of tokens) {
+      const term = `%${tok}%`;
+      // For single-letter queries, match title/brand starting with that letter or word starting with it
+      if (tokens.length === 1 && tok.length === 1) {
+        const startsWith = `${tok.toLowerCase()}%`;
+        const wordStarts = `% ${tok.toLowerCase()}%`;
+        whereParts.push("(LOWER(title) LIKE ? OR LOWER(brand) LIKE ? OR LOWER(title) LIKE ?)");
+        args.push(startsWith, startsWith, wordStarts);
+      } else {
+        whereParts.push("(title LIKE ? OR brand LIKE ? OR tags LIKE ?)");
+        args.push(term, term, term);
+      }
+    }
+    if (deviceKeywordIntent && !accessoryIntent) {
+      whereParts.push("subcategory_slug != 'mobile-accessories'");
+      whereParts.push("LOWER(title) NOT LIKE '%charger%'");
+      whereParts.push("LOWER(title) NOT LIKE '%case%'");
+      whereParts.push("LOWER(title) NOT LIKE '%cover%'");
+      whereParts.push("LOWER(title) NOT LIKE '%lamp%'");
+      whereParts.push("LOWER(title) NOT LIKE '%cable%'");
+    }
+
+    const prefix = `${qLower}%`;
+    const wordBoundary = `% ${qLower}%`;
+    const contains = `%${qLower}%`;
     const items = db
       .prepare(
-        "SELECT slug, title, brand, price, mrp, discount_percent, image, subcategory_slug FROM products WHERE active = 1 AND (title LIKE ? OR brand LIKE ? OR tags LIKE ?) ORDER BY featured_rank DESC, rating DESC LIMIT 8"
+        `SELECT slug, title, brand, price, mrp, discount_percent, image, subcategory_slug
+         FROM products
+         WHERE ${whereParts.join(" AND ")}
+         ORDER BY
+           (CASE
+             WHEN LOWER(title) LIKE ? THEN 0
+             WHEN LOWER(brand) LIKE ? THEN 1
+             WHEN LOWER(title) LIKE ? THEN 2
+             WHEN LOWER(title) LIKE ? THEN 3
+             ELSE 4
+           END) ASC,
+           (CASE
+             WHEN subcategory_slug = 'smartphones' THEN 0
+             WHEN category_slug IN ('mobiles', 'electronics', 'appliances') THEN 1
+             WHEN category_slug = 'grocery' THEN 3
+             ELSE 2
+           END) ASC,
+           featured_rank DESC,
+           rating DESC
+         LIMIT 12`
       )
-      .all(term, term, term);
+      .all(...args, prefix, prefix, wordBoundary, contains);
+
+    const catTerm = `%${q}%`;
     const cats = db
       .prepare("SELECT slug, name, category_slug FROM subcategories WHERE name LIKE ? LIMIT 4")
-      .all(term);
+      .all(catTerm);
     return NextResponse.json({ suggestions: items, subcategories: cats });
   }
 

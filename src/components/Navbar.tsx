@@ -124,7 +124,7 @@ export function Navbar() {
       } catch {
         /* aborted */
       }
-    }, 150);
+    }, 80);
     return () => {
       clearTimeout(timer);
       ctrl.abort();
