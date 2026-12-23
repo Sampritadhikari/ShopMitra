@@ -158,8 +158,13 @@ function OrdersContent() {
       setOrders(cached);
     }
     setLoading(cached.length === 0);
+    const ctrl = new AbortController();
+    const timeoutId = setTimeout(() => ctrl.abort(), 6000);
     try {
-      const res = await fetch("/api/orders?scope=mine", { cache: "no-store" });
+      const res = await fetch("/api/orders?scope=mine", {
+        cache: "no-store",
+        signal: ctrl.signal,
+      });
       if (res.ok) {
         const data = await res.json();
         const serverOrders: OrderRecord[] = Array.isArray(data.orders) ? data.orders : [];
@@ -168,8 +173,9 @@ function OrdersContent() {
         setOrders(merged);
       }
     } catch {
-      /* keep cached orders on transient failure */
+      /* keep cached orders on transient failure or timeout */
     } finally {
+      clearTimeout(timeoutId);
       setLoading(false);
     }
   };
@@ -195,6 +201,24 @@ function OrdersContent() {
         const data = await res.json();
         if (data.order) {
           setTrackedOrder(data.order);
+          if (typeof window !== "undefined" && user?.id) {
+            try {
+              const key = `shopmitra_orders_${user.id}`;
+              const prev = getCachedOrders(user.id);
+              const next = [
+                data.order,
+                ...prev.filter((o) => o.order_number !== data.order.order_number),
+              ].slice(0, 20);
+              localStorage.setItem(key, JSON.stringify(next));
+            } catch {
+              /* ignore */
+            }
+          }
+          setOrders((prev) =>
+            prev.some((o) => o.order_number === data.order.order_number)
+              ? prev
+              : [data.order, ...prev]
+          );
           return;
         }
       }
@@ -350,13 +374,13 @@ function OrdersContent() {
                 <div className="text-xs">
                   <div className="font-bold text-gray-900 text-sm">
                     {ord.obd_verified
-                      ? "Open-Box Delivery Verified & Completed"
-                      : "Open-Box Delivery (OBD) Protection Active"}
+                      ? "Doorstep Delivery Verified & Completed"
+                      : "Doorstep Delivery OTP Protection Active"}
                   </div>
                   <p className="text-gray-700 mt-0.5">
                     {ord.obd_verified
-                      ? ord.obd_notes || "Product physically inspected at doorstep and OTP verified."
-                      : "Inspect outer seal, product model & accessories when Wishmaster opens box. Share OTP ONLY if satisfied."}
+                      ? ord.obd_notes || "Product delivered and customer OTP verified."
+                      : "Share this 4-digit delivery OTP with the MitraKart agent at your doorstep."}
                   </p>
                   {ord.assigned_agent_name && (
                     <div className="mt-1 font-semibold text-[#0B1120] flex items-center gap-2">
