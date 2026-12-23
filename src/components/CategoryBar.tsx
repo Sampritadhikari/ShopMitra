@@ -44,6 +44,7 @@ export function CategoryBar({ categories }: { categories: CategoryRow[] }) {
 
   return (
     <nav
+      data-tour="categories"
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setGlowPos((prev) => ({ ...prev, visible: false }))}
       className="bg-[#FAF8F5]/95 backdrop-blur-md border-b border-[#E7E2DA] relative z-30"

@@ -199,6 +199,7 @@ export function Navbar() {
             <div className="flex items-center gap-4">
               <button
                 type="button"
+                data-tour="pincode"
                 onClick={() => setLocModalOpen(true)}
                 className="flex items-center gap-1.5 text-slate-200 hover:text-[#D4A853] transition-colors cursor-pointer"
               >
@@ -242,7 +243,7 @@ export function Navbar() {
           </div>
 
           {/* Sleek Pill Search Bar */}
-          <div ref={searchRef} className="relative flex-1 max-w-2xl mx-auto">
+          <div ref={searchRef} data-tour="search" className="relative flex-1 max-w-2xl mx-auto">
             <form
               onSubmit={handleSearchSubmit}
               className="group flex items-center bg-white/10 hover:bg-white/15 focus-within:bg-white rounded-full border border-white/15 focus-within:border-[#D4A853] px-4 py-2 transition-all"
@@ -331,6 +332,7 @@ export function Navbar() {
               ) : (
                 <button
                   type="button"
+                  data-tour="signin"
                   onClick={() => {
                     dismissLoginPrompt();
                     setAuthModalOpen(true);
@@ -494,6 +496,7 @@ export function Navbar() {
             {/* Shopping Bag */}
             <Link
               href="/cart"
+              data-tour="bag"
               className="relative flex items-center gap-2 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#DFB664] hover:to-[#CE9F45] text-[#0B1120] font-bold shadow-md transition-all"
             >
               <ShoppingBag className="w-4 h-4" />
