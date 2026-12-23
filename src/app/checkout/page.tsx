@@ -678,46 +678,15 @@ function CheckoutContent() {
             {step === 1 && !user && (
               <div className="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <p className="text-sm text-gray-600">
-                  Please log in with Mobile/Email OTP or use 1-Click Customer Sign-In to continue checkout.
+                  Please sign in or create an account to continue checkout.
                 </p>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    disabled={quickSigningIn}
-                    onClick={async () => {
-                      setQuickSigningIn(true);
-                      try {
-                        const r = await fetch("/api/auth", {
-                          method: "POST",
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({
-                            action: "password_login",
-                            identifier: "aarav@shopmitra.in",
-                            password: "mitra123",
-                          }),
-                        });
-                        const d = await r.json();
-                        if (r.ok && d.user) {
-                          applyAuthData(d);
-                          showToast(`Signed in as ${d.user.name}`);
-                          refreshAll().catch(() => {});
-                        } else {
-                          showToast(d.error || "Sign-in failed");
-                        }
-                      } finally {
-                        setQuickSigningIn(false);
-                      }
-                    }}
-                    className="px-4 py-2.5 rounded border border-[#0B1120] text-[#0B1120] hover:bg-emerald-50 text-xs font-bold cursor-pointer disabled:opacity-60"
-                  >
-                    {quickSigningIn ? "Signing in..." : "1-Click Demo Login"}
-                  </button>
                   <button
                     type="button"
                     onClick={() => setAuthModalOpen(true)}
                     className="px-6 py-2.5 rounded bg-[#0B1120] hover:bg-[#1E293B] text-white text-xs font-bold cursor-pointer"
                   >
-                    Continue to Login
+                    Sign In / Create Account
                   </button>
                 </div>
               </div>

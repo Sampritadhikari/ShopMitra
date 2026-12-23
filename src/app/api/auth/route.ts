@@ -8,6 +8,7 @@ import {
   createUserSession,
   getSessionUser,
   GUEST_CART_COOKIE,
+  hashPassword,
   revokeSessionToken,
   SESSION_COOKIE,
   verifyOtpChallengeToken,
@@ -321,6 +322,78 @@ export async function POST(req: NextRequest) {
     logSecurityAudit("LOGIN_PASSWORD_SUCCESS", safeUser.id, safeUser.role, ip);
 
     const res = NextResponse.json({ ok: true, user: safeUser, addresses, wishlistIds });
+    res.cookies.set(SESSION_COOKIE, token, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: secureCookie,
+      path: "/",
+      maxAge: 14 * 24 * 60 * 60,
+    });
+    return res;
+  }
+
+  if (action === "signup") {
+    const fullName = sanitizeText(body.name, 80);
+    const { cleanEmail } = normalizeIdentifier(body.email);
+    const { cleanPhone } = normalizeIdentifier(body.phone);
+    const password = String(body.password || "");
+
+    const rl = checkRateLimit(`signup:${ip}`, 10, 10 * 60 * 1000);
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: `Too many signup attempts. Retry in ${rl.retryAfterSec}s.` },
+        { status: 429 }
+      );
+    }
+
+    if (fullName.length < 2) {
+      return NextResponse.json({ error: "Please enter your full name." }, { status: 400 });
+    }
+    if (!cleanEmail) {
+      return NextResponse.json({ error: "Please enter a valid email address." }, { status: 400 });
+    }
+    if (!cleanPhone) {
+      return NextResponse.json({ error: "Please enter a valid 10-digit Indian mobile number." }, { status: 400 });
+    }
+    if (password.length < 6) {
+      return NextResponse.json({ error: "Password must be at least 6 characters." }, { status: 400 });
+    }
+
+    const existing = db
+      .prepare("SELECT id FROM users WHERE lower(email) = ? OR phone = ?")
+      .get(cleanEmail, cleanPhone) as { id: number } | undefined;
+    if (existing) {
+      return NextResponse.json(
+        { error: "An account with this email or mobile number already exists. Please sign in." },
+        { status: 409 }
+      );
+    }
+
+    const passwordHash = hashPassword(password);
+    const ins = db
+      .prepare(
+        "INSERT INTO users (name, phone, email, password_hash, role, mitra_coins, is_crown_member) VALUES (?, ?, ?, ?, 'customer', 250, 1)"
+      )
+      .run(fullName, cleanPhone, cleanEmail, passwordHash);
+
+    const safeUser = db
+      .prepare("SELECT id, name, phone, email, role, mitra_coins, is_crown_member FROM users WHERE id = ?")
+      .get(Number(ins.lastInsertRowid)) as {
+      id: number;
+      name: string;
+      phone: string | null;
+      email: string | null;
+      role: "customer" | "admin" | "delivery";
+      mitra_coins: number;
+      is_crown_member: number;
+    };
+
+    mergeGuestCart(safeUser.id, guestKey);
+    const { token } = createUserSession(safeUser);
+    const { addresses, wishlistIds } = getUserAuthState(safeUser.id);
+    logSecurityAudit("SIGNUP_SUCCESS", safeUser.id, cleanEmail, ip);
+
+    const res = NextResponse.json({ ok: true, user: safeUser, addresses, wishlistIds }, { status: 201 });
     res.cookies.set(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",

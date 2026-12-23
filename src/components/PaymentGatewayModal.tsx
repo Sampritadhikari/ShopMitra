@@ -442,7 +442,7 @@ export function PaymentGatewayModal({
                 />
               </div>
               <div className="text-[11px] text-gray-500">
-                Demo Luhn-valid Visa card pre-filled: 4242 4242 4242 4242
+                256-bit encrypted card tokenization • Visa, MasterCard, RuPay &amp; Amex supported
               </div>
             </div>
           )}
