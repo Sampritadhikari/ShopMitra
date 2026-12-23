@@ -109,7 +109,7 @@ export function OnboardingGuide({
 
   return (
     <div className="fixed inset-0 z-[110] bg-[#0B1120]/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="relative bg-white text-[#0F172A] rounded-3xl shadow-[0_28px_80px_-15px_rgba(11,17,32,0.65)] border border-[#D4A853]/50 max-w-xl w-full overflow-hidden">
+      <div className="animate-welcome-up relative bg-white text-[#0F172A] rounded-3xl shadow-[0_28px_80px_-15px_rgba(11,17,32,0.65)] border border-[#D4A853]/50 max-w-xl w-full overflow-hidden">
         {/* Header */}
         <div className="bg-[#0B1120] text-white px-6 py-5 flex items-start justify-between gap-4 border-b border-[#D4A853]/30">
           <div className="flex items-center gap-3">
