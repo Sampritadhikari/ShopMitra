@@ -23,6 +23,7 @@ import {
   CheckCircle2,
   Loader2,
   Crown,
+  Compass,
 } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { formatINR } from "@/lib/format";
@@ -61,6 +62,7 @@ export function Navbar() {
     setAuthModalOpen,
     loginPromptOpen,
     dismissLoginPrompt,
+    openSiteGuide,
     logout,
     deliveryLocation,
     setDeliveryLocation,
@@ -212,6 +214,13 @@ export function Navbar() {
               <Link href="/orders" className="hidden md:inline hover:text-[#D4A853] transition-colors">
                 Track Order
               </Link>
+              <button
+                type="button"
+                onClick={openSiteGuide}
+                className="inline-flex items-center gap-1 text-[#D4A853] hover:underline cursor-pointer"
+              >
+                <Compass className="w-3 h-3" /> Site Guide
+              </button>
             </div>
           </div>
         </div>

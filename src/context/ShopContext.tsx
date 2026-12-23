@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { OnboardingGuide } from "@/components/OnboardingGuide";
 import type { AuthUser } from "@/lib/auth";
 
 export interface CartItemUI {
@@ -59,6 +60,7 @@ interface ShopContextValue {
   setAuthModalOpen: (v: boolean) => void;
   loginPromptOpen: boolean;
   dismissLoginPrompt: () => void;
+  openSiteGuide: () => void;
   toast: string | null;
   showToast: (msg: string) => void;
   applyAuthData: (data: {
@@ -101,6 +103,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [pincode, setPincode] = useState("560038");
   const [deliveryLocation, setDeliveryLocationState] = useState<{ city: string; pincode: string } | null>(null);
@@ -211,8 +214,35 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [applyAuthData]);
 
   useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
+        const t = setTimeout(() => setGuideOpen(true), 900);
+        return () => clearTimeout(t);
+      }
+    } catch {
+      /* ignore */
+    }
+  }, []);
+
+  const closeSiteGuide = useCallback(() => {
+    setGuideOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        localStorage.setItem("shopmitra_guide_seen", "1");
+      } catch {
+        /* ignore */
+      }
+    }
+  }, []);
+
+  const openSiteGuide = useCallback(() => {
+    setGuideOpen(true);
+  }, []);
+
+  useEffect(() => {
     if (!authChecked) return;
-    if (user || authModalOpen) {
+    if (user || authModalOpen || guideOpen) {
       setLoginPromptOpen(false);
       return;
     }
@@ -229,7 +259,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       setLoginPromptOpen(true);
     }, 1200);
     return () => clearTimeout(timer);
-  }, [authChecked, user, authModalOpen]);
+  }, [authChecked, user, authModalOpen, guideOpen]);
 
   const dismissLoginPrompt = useCallback(() => {
     setLoginPromptOpen(false);
@@ -351,6 +381,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         setAuthModalOpen,
         loginPromptOpen,
         dismissLoginPrompt,
+        openSiteGuide,
         toast,
         showToast,
         applyAuthData,
@@ -368,6 +399,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <OnboardingGuide open={guideOpen} onClose={closeSiteGuide} />
       {toast && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0B1120] text-white border border-[#D4A853]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-[#D4A853]" />
