@@ -229,40 +229,40 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   }, [applyAuthData]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (!authChecked || typeof window === "undefined") return;
     try {
       if (sessionStorage.getItem("shopmitra_offers_seen") !== "1") {
         setOffersOpen(true);
         return;
       }
-      if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
-        const t = setTimeout(() => setGuideOpen(true), 900);
+      if (!user && sessionStorage.getItem("shopmitra_guest_guide_seen") !== "1") {
+        const t = setTimeout(() => setGuideOpen(true), 600);
         return () => clearTimeout(t);
       }
     } catch {
       /* ignore */
     }
-  }, []);
+  }, [authChecked, user]);
 
   const closeOffersPopup = useCallback(() => {
     setOffersOpen(false);
     if (typeof window !== "undefined") {
       try {
         sessionStorage.setItem("shopmitra_offers_seen", "1");
-        if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
-          setTimeout(() => setGuideOpen(true), 400);
+        if (!user && sessionStorage.getItem("shopmitra_guest_guide_seen") !== "1") {
+          setTimeout(() => setGuideOpen(true), 350);
         }
       } catch {
         /* ignore */
       }
     }
-  }, []);
+  }, [user]);
 
   const closeSiteGuide = useCallback(() => {
     setGuideOpen(false);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("shopmitra_guide_seen", "1");
+        sessionStorage.setItem("shopmitra_guest_guide_seen", "1");
       } catch {
         /* ignore */
       }
