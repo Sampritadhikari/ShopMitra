@@ -48,10 +48,12 @@ export function OffersPopup({
   onClose: () => void;
 }) {
   const [offers, setOffers] = useState<OfferCoupon[]>(FALLBACK_OFFERS);
+  const [offerIdx, setOfferIdx] = useState(0);
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!open) return;
+    setOfferIdx(0);
     fetch("/api/coupons")
       .then((r) => r.json())
       .then((d) => {
@@ -62,7 +64,15 @@ export function OffersPopup({
       .catch(() => {});
   }, [open]);
 
-  if (!open) return null;
+  if (!open || offers.length === 0) return null;
+
+  const active = offers[Math.min(offerIdx, offers.length - 1)];
+  const isLast = offerIdx >= offers.length - 1;
+  const heroValue =
+    active.discount_type === "flat"
+      ? `${formatINR(active.discount_value)} OFF`
+      : `${active.discount_value}% OFF`;
+  const isCopied = copiedCode === active.code;
 
   const copyCode = (code: string) => {
     try {
@@ -74,103 +84,102 @@ export function OffersPopup({
     }
   };
 
+  const handleGotIt = () => {
+    if (!isLast) {
+      setOfferIdx((i) => i + 1);
+    } else {
+      onClose();
+    }
+  };
+
   return (
     <div className="fixed inset-0 z-[120] bg-[#070B14]/75 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="relative bg-[#0B1120]/95 backdrop-blur-2xl text-white rounded-3xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85),0_0_40px_rgba(212,168,83,0.16)] border border-[#D4A853]/35 max-w-[460px] w-full overflow-hidden">
-        {/* Subtle Champagne Ambient Glow */}
+      <div className="relative bg-[#0B1120]/95 backdrop-blur-2xl text-white rounded-3xl shadow-[0_32px_90px_-15px_rgba(0,0,0,0.85),0_0_45px_rgba(212,168,83,0.18)] border border-[#D4A853]/40 max-w-md w-full overflow-hidden">
+        {/* Ambient Champagne Glow */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-44 rounded-full bg-[#D4A853]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-72 h-44 rounded-full bg-[#D4A853]/20 blur-3xl"
         />
 
-        {/* Header */}
-        <div className="relative px-7 pt-7 pb-5 border-b border-white/10 flex items-start justify-between gap-4">
-          <div>
-            <div className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D4A853]">
-              Welcome Privileges
-            </div>
-            <h2 className="font-display font-bold text-2xl tracking-tight text-white mt-1.5">
-              Curated Member Offers
-            </h2>
-            <p className="text-xs text-slate-400 mt-1">
-              Tap any code below to copy &amp; redeem at checkout.
-            </p>
+        {/* Top Bar: Step Dots + Close */}
+        <div className="relative px-6 pt-5 pb-3 flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {offers.map((o, idx) => (
+              <span
+                key={o.code}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  idx === offerIdx
+                    ? "w-7 bg-[#D4A853]"
+                    : idx < offerIdx
+                    ? "w-2.5 bg-[#D4A853]/50"
+                    : "w-2.5 bg-white/20"
+                }`}
+              />
+            ))}
+            <span className="ml-2 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-slate-400">
+              Offer {offerIdx + 1} of {offers.length}
+            </span>
           </div>
+
           <button
             type="button"
             onClick={onClose}
             aria-label="Close offers"
-            className="p-2 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="p-1.5 rounded-full text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Architectural Offer Rows */}
-        <div className="relative p-6 space-y-3">
-          {offers.map((offer) => {
-            const heroValue =
-              offer.discount_type === "flat"
-                ? formatINR(offer.discount_value)
-                : `${offer.discount_value}%`;
-            const isCopied = copiedCode === offer.code;
+        {/* Centered Single Offer Spotlight */}
+        <div className="relative px-7 pt-3 pb-7 text-center space-y-5">
+          <div className="space-y-2">
+            <div className="text-[10.5px] font-bold uppercase tracking-[0.24em] text-[#D4A853]">
+              Exclusive Welcome Privilege
+            </div>
+            <div className="font-display font-extrabold text-4xl sm:text-5xl tracking-tight text-white">
+              {heroValue}
+            </div>
+            <p className="text-sm text-slate-200 leading-relaxed max-w-xs mx-auto pt-1">
+              {active.title}
+            </p>
+            <p className="text-xs text-slate-400 tabular-nums">
+              Minimum order {formatINR(active.min_order)}
+              {active.discount_type !== "flat" && active.max_discount > 0
+                ? ` • Up to ${formatINR(active.max_discount)} savings`
+                : ""}
+            </p>
+          </div>
 
-            return (
-              <button
-                key={offer.code}
-                type="button"
-                onClick={() => copyCode(offer.code)}
-                className="w-full text-left group rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 hover:border-[#D4A853]/60 hover:shadow-[0_10px_28px_-10px_rgba(212,168,83,0.35)] px-4 py-3.5 flex items-center gap-4 transition-all duration-200 cursor-pointer"
-              >
-                {/* Left: Bold Typographic Value */}
-                <div className="w-20 shrink-0 text-center pr-3 border-r border-white/10">
-                  <div className="font-display font-extrabold text-lg text-[#D4A853] tabular-nums leading-none">
-                    {heroValue}
-                  </div>
-                  <div className="text-[9.5px] font-semibold uppercase tracking-[0.18em] text-slate-400 mt-1">
-                    Instant Off
-                  </div>
-                </div>
-
-                {/* Center: Details */}
-                <div className="flex-1 min-w-0">
-                  <div className="text-xs font-semibold text-white group-hover:text-[#E7C677] transition-colors line-clamp-1">
-                    {offer.title}
-                  </div>
-                  <div className="text-[11px] text-slate-400 mt-0.5 tabular-nums">
-                    Min. spend {formatINR(offer.min_order)}
-                    {offer.discount_type !== "flat" && offer.max_discount > 0
-                      ? ` • Max ${formatINR(offer.max_discount)}`
-                      : ""}
-                  </div>
-                </div>
-
-                {/* Right: Minimalist Code Pill */}
-                <span className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#070B14] border border-[#D4A853]/35 group-hover:border-[#D4A853] font-mono text-[11px] font-semibold text-[#E7C677] transition-colors">
-                  {isCopied ? (
-                    <>
-                      <Check className="w-3 h-3 text-emerald-400" />
-                      <span className="text-emerald-300">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <span>{offer.code}</span>
-                      <Copy className="w-3 h-3 text-slate-400 group-hover:text-[#D4A853]" />
-                    </>
-                  )}
-                </span>
-              </button>
-            );
-          })}
-
-          {/* Got It Action */}
-          <div className="pt-3">
+          {/* Minimalist Promo Code Pill */}
+          <div>
             <button
               type="button"
-              onClick={onClose}
+              onClick={() => copyCode(active.code)}
+              className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-[#D4A853]/45 hover:border-[#D4A853] font-mono text-xs font-bold text-[#E7C677] tracking-wider transition-all cursor-pointer"
+            >
+              {isCopied ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-300">COPIED: {active.code}</span>
+                </>
+              ) : (
+                <>
+                  <span>CODE: {active.code}</span>
+                  <Copy className="w-3.5 h-3.5 text-slate-400" />
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Got It Button */}
+          <div className="pt-1">
+            <button
+              type="button"
+              onClick={handleGotIt}
               className="w-full py-3 rounded-full bg-gradient-to-r from-[#D4A853] to-[#C59B49] hover:from-[#E1BA68] hover:to-[#CFA34E] text-[#0B1120] font-display font-bold text-sm tracking-wide shadow-[0_10px_28px_-6px_rgba(212,168,83,0.45)] transition-all cursor-pointer"
             >
-              Got it
+              {isLast ? "Got it" : "Got it → Next Offer"}
             </button>
           </div>
         </div>

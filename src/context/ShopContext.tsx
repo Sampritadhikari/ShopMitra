@@ -236,9 +236,6 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     if (typeof window !== "undefined") {
       try {
         sessionStorage.setItem("shopmitra_offers_seen", "1");
-        if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
-          setTimeout(() => setGuideOpen(true), 350);
-        }
       } catch {
         /* ignore */
       }
