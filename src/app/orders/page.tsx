@@ -125,18 +125,50 @@ function OrdersContent() {
     }
   };
 
+  const getCachedOrders = (uid?: number): OrderRecord[] => {
+    if (typeof window === "undefined") return [];
+    try {
+      if (uid) {
+        const raw = localStorage.getItem(`shopmitra_orders_${uid}`);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      }
+      const all: OrderRecord[] = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("shopmitra_orders_")) {
+          const parsed = JSON.parse(localStorage.getItem(k) || "[]");
+          if (Array.isArray(parsed)) all.push(...parsed);
+        }
+      }
+      return all;
+    } catch {
+      return [];
+    }
+  };
+
   const loadOrders = async () => {
     if (!user) {
+      setOrders([]);
       setLoading(false);
       return;
     }
-    setLoading(true);
+    const cached = getCachedOrders(user.id);
+    if (cached.length > 0) {
+      setOrders(cached);
+    }
+    setLoading(cached.length === 0);
     try {
       const res = await fetch("/api/orders?scope=mine", { cache: "no-store" });
       if (res.ok) {
         const data = await res.json();
-        setOrders(data.orders || []);
+        const serverOrders: OrderRecord[] = Array.isArray(data.orders) ? data.orders : [];
+        const seen = new Set(serverOrders.map((o) => o.order_number));
+        const merged = [...serverOrders, ...cached.filter((c) => c?.order_number && !seen.has(c.order_number))];
+        setOrders(merged);
       }
+    } catch {
+      /* keep cached orders on transient failure */
     } finally {
       setLoading(false);
     }
@@ -155,15 +187,33 @@ function OrdersContent() {
 
   async function lookupOrder(code: string) {
     setTrackErr("");
-    if (!code.trim()) return;
-    const res = await fetch(`/api/orders/${encodeURIComponent(code.trim())}`, { cache: "no-store" });
-    if (!res.ok) {
-      setTrackedOrder(null);
-      setTrackErr("No shipment found with that Order ID or MitraKart AWB number.");
+    const clean = code.trim();
+    if (!clean) return;
+    try {
+      const res = await fetch(`/api/orders/${encodeURIComponent(clean)}`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.order) {
+          setTrackedOrder(data.order);
+          return;
+        }
+      }
+    } catch {
+      /* fallback to local cache */
+    }
+    const needle = clean.toUpperCase();
+    const localPool = [...orders, ...getCachedOrders(user?.id)];
+    const matched = localPool.find(
+      (o) =>
+        String(o.order_number || "").toUpperCase() === needle ||
+        String(o.awb_number || "").toUpperCase() === needle
+    );
+    if (matched) {
+      setTrackedOrder(matched);
       return;
     }
-    const data = await res.json();
-    setTrackedOrder(data.order);
+    setTrackedOrder(null);
+    setTrackErr("No shipment found with that Order ID or MitraKart AWB number.");
   }
 
   async function updateCustomerAction(orderNumber: string, action: "CANCELLED" | "RETURN_REQUESTED") {

@@ -344,6 +344,20 @@ function CheckoutContent() {
       }
       setGatewayModalOpen(false);
       setGatewaySession(null);
+      if (typeof window !== "undefined" && user?.id && data.order) {
+        try {
+          const key = `shopmitra_orders_${user.id}`;
+          const prev = JSON.parse(localStorage.getItem(key) || "[]");
+          const list = Array.isArray(prev) ? prev : [];
+          const next = [
+            data.order,
+            ...list.filter((o: { order_number?: string }) => o?.order_number !== data.order.order_number),
+          ].slice(0, 20);
+          localStorage.setItem(key, JSON.stringify(next));
+        } catch {
+          /* ignore */
+        }
+      }
       setPlacedOrder({
         ...data.order,
         earnedCoins: data.earnedCoins || 25,
