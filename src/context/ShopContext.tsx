@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { OnboardingGuide } from "@/components/OnboardingGuide";
 import { OffersPopup } from "@/components/OffersPopup";
 import { WelcomeSplash } from "@/components/WelcomeSplash";
@@ -97,6 +98,7 @@ const EMPTY_SUMMARY: CartSummaryUI = {
 const ShopContext = createContext<ShopContextValue | null>(null);
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
+  const router = useRouter();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [addresses, setAddresses] = useState<AddressUI[]>([]);
   const [wishlistIds, setWishlistIds] = useState<number[]>([]);
@@ -400,7 +402,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     });
     await refreshAll();
     showToast("Logged out successfully");
-  }, [refreshAll, showToast]);
+    router.push("/");
+  }, [refreshAll, showToast, router]);
 
   return (
     <ShopContext.Provider
