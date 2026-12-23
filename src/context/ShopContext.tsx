@@ -1,8 +1,9 @@
 "use client";
 
-import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { OnboardingGuide } from "@/components/OnboardingGuide";
 import { OffersPopup } from "@/components/OffersPopup";
+import { WelcomeSplash } from "@/components/WelcomeSplash";
 import type { AuthUser } from "@/lib/auth";
 
 export interface CartItemUI {
@@ -106,6 +107,8 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [loginPromptOpen, setLoginPromptOpen] = useState(false);
   const [offersOpen, setOffersOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [welcomeName, setWelcomeName] = useState<string | null>(null);
+  const hasInitializedAuthRef = useRef(false);
   const [toast, setToast] = useState<string | null>(null);
   const [pincode, setPincode] = useState("560038");
   const [deliveryLocation, setDeliveryLocationState] = useState<{ city: string; pincode: string } | null>(null);
@@ -121,6 +124,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
+  const clearWelcome = useCallback(() => {
+    setWelcomeName(null);
+  }, []);
+
   const showToast = useCallback((msg: string) => {
     setToast(msg);
     setTimeout(() => {
@@ -130,7 +137,12 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const applyAuthData = useCallback(
     (authData: { user?: AuthUser | null; addresses?: AddressUI[]; wishlistIds?: number[] }) => {
-      if (authData.user !== undefined) setUser(authData.user || null);
+      if (authData.user !== undefined) {
+        if (hasInitializedAuthRef.current && !user && authData.user) {
+          setWelcomeName(authData.user.name);
+        }
+        setUser(authData.user || null);
+      }
       const effectiveUserId = authData.user !== undefined ? authData.user?.id : user?.id;
 
       if (authData.user === null) {
@@ -171,7 +183,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }
       if (Array.isArray(authData.wishlistIds)) setWishlistIds(authData.wishlistIds);
     },
-    [user?.id]
+    [user]
   );
 
   const upsertAddress = useCallback(
@@ -190,7 +202,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
         return next;
       });
     },
-    [user?.id]
+    [user]
   );
 
   const refreshAll = useCallback(async () => {
@@ -211,6 +223,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     } catch (e) {
       console.error("Failed refreshing shop state", e);
     } finally {
+      hasInitializedAuthRef.current = true;
       setAuthChecked(true);
     }
   }, [applyAuthData]);
@@ -418,6 +431,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       {children}
       <OffersPopup open={offersOpen} onClose={closeOffersPopup} />
       <OnboardingGuide open={guideOpen} onClose={closeSiteGuide} />
+      <WelcomeSplash userName={welcomeName} onDone={clearWelcome} />
       {toast && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0B1120] text-white border border-[#D4A853]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
           <span className="w-2 h-2 rounded-full bg-[#D4A853]" />

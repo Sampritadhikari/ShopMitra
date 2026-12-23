@@ -68,3 +68,58 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+@keyframes welcomeFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes welcomeProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes welcomeGlow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.08);
+  }
+}
+
+.animate-welcome-up {
+  animation: welcomeFadeUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-welcome-up-delay {
+  opacity: 0;
+  animation: welcomeFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+}
+
+.animate-welcome-up-delay-2 {
+  opacity: 0;
+  animation: welcomeFadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.34s forwards;
+}
+
+.animate-welcome-bar {
+  transform-origin: left center;
+  animation: welcomeProgress 3s linear forwards;
+}
+
+.animate-welcome-glow {
+  animation: welcomeGlow 2.4s ease-in-out infinite;
+}
