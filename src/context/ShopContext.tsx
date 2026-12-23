@@ -2,6 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { OnboardingGuide } from "@/components/OnboardingGuide";
+import { OffersPopup } from "@/components/OffersPopup";
 import type { AuthUser } from "@/lib/auth";
 
 export interface CartItemUI {
@@ -103,6 +104,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authChecked, setAuthChecked] = useState(false);
   const [loginPromptOpen, setLoginPromptOpen] = useState(false);
+  const [offersOpen, setOffersOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [pincode, setPincode] = useState("560038");
@@ -216,12 +218,30 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
     try {
+      if (sessionStorage.getItem("shopmitra_offers_seen") !== "1") {
+        setOffersOpen(true);
+        return;
+      }
       if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
         const t = setTimeout(() => setGuideOpen(true), 900);
         return () => clearTimeout(t);
       }
     } catch {
       /* ignore */
+    }
+  }, []);
+
+  const closeOffersPopup = useCallback(() => {
+    setOffersOpen(false);
+    if (typeof window !== "undefined") {
+      try {
+        sessionStorage.setItem("shopmitra_offers_seen", "1");
+        if (localStorage.getItem("shopmitra_guide_seen") !== "1") {
+          setTimeout(() => setGuideOpen(true), 350);
+        }
+      } catch {
+        /* ignore */
+      }
     }
   }, []);
 
@@ -242,7 +262,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!authChecked) return;
-    if (user || authModalOpen || guideOpen) {
+    if (user || authModalOpen || guideOpen || offersOpen) {
       setLoginPromptOpen(false);
       return;
     }
@@ -259,7 +279,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       setLoginPromptOpen(true);
     }, 1200);
     return () => clearTimeout(timer);
-  }, [authChecked, user, authModalOpen, guideOpen]);
+  }, [authChecked, user, authModalOpen, guideOpen, offersOpen]);
 
   const dismissLoginPrompt = useCallback(() => {
     setLoginPromptOpen(false);
@@ -399,6 +419,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+      <OffersPopup open={offersOpen} onClose={closeOffersPopup} />
       <OnboardingGuide open={guideOpen} onClose={closeSiteGuide} />
       {toast && (
         <div className="fixed bottom-5 left-1/2 -translate-x-1/2 z-[100] bg-[#0B1120] text-white border border-[#D4A853]/40 px-5 py-2.5 rounded-md shadow-2xl text-sm font-medium flex items-center gap-2.5 animate-fade-in">
